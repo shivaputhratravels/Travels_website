@@ -796,8 +796,8 @@
             Chennai.
           </p>
           <div class="hero-btn-group">
-            <a href="#fleet-section" class="btn btn-accent">
-              <i class="fas fa-car"></i> Explore City Fleet
+            <a href="pages/local-rental-chennai.html" class="btn btn-accent">
+              <i class="fas fa-car"></i> Explore Local Rentals
             </a>
             <button class="btn btn-whatsapp" onclick="openDirectWhatsApp('Local Chennai City Rental Enquiry')">
               <i class="fab fa-whatsapp"></i> Book City Car
@@ -1111,124 +1111,6 @@
       </div>
     </section>
 
-    <section class="section" id="fleet-section">
-      <div class="container">
-        <div class="section-head">
-          <span class="sub">Explore Our Vehicles</span>
-          <h2 class="brand-font">Our Fleet & Specifications</h2>
-        </div>
-
-        <div class="fleet-filter-bar">
-          <button class="fleet-tab-btn active" onclick="filterFleet('all', this)">All Vehicles (4)</button>
-          <button class="fleet-tab-btn" onclick="filterFleet('sedan', this)">Sedan</button>
-          <button class="fleet-tab-btn" onclick="filterFleet('suv', this)">SUV/MPV</button>
-          <button class="fleet-tab-btn" onclick="filterFleet('premium-mpv', this)">Premium MPV's</button>
-          <button class="fleet-tab-btn" onclick="filterFleet('vans', this)">Vans</button>
-        </div>
-
-        <div class="fleet-grid-updated">
-          <!-- 1. Sedan -->
-          <div class="vehicle-card fleet-item fleet-sedan">
-            <div class="vehicle-img-wrap">
-              <img src="images/fleet/honda_city.webp" alt="AC Sedan cab rental - Honda City Chennai" width="1024" height="600" loading="lazy" />
-            </div>
-            <div class="vehicle-header">
-              <div class="vehicle-badge-row" style="margin-bottom: 0;">
-                <span class="cat-pill">Sedan</span>
-                <span class="seat-pill"><i class="fas fa-user-friends"></i> 4 Seater</span>
-              </div>
-            </div>
-            <div class="tariff-table-wrap">
-              <ul class="vehicle-highlights-list">
-                <li><i class="fas fa-check-circle"></i> Fuel efficient & spacious boot space</li>
-                <li><i class="fas fa-snowflake"></i> Fully Air Conditioned (AC) & clean interiors</li>
-                <li><i class="fas fa-route"></i> Ideal for local city rides & outstation trips</li>
-              </ul>
-            </div>
-            <div class="vehicle-card-footer" style="padding: 16px 20px; background: #fff; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px;">
-              <button class="btn btn-whatsapp" style="width: 100%; font-size: 13px;" onclick="bookFleetVehicle('Sedan (4 Seater)')">
-                <i class="fab fa-whatsapp"></i> Book Sedan
-              </button>
-            </div>
-          </div>
-
-          <!-- 2. SUV / MPV -->
-          <div class="vehicle-card fleet-item fleet-suv">
-            <div class="vehicle-img-wrap">
-              <img src="images/fleet/innova_crysta.webp" alt="Toyota Innova Crysta 7 Seater SUV MPV rental Chennai" width="1024" height="600" loading="lazy" />
-            </div>
-            <div class="vehicle-header">
-              <div class="vehicle-badge-row" style="margin-bottom: 0;">
-                <span class="cat-pill">SUV / MPV</span>
-                <span class="seat-pill"><i class="fas fa-users"></i> 7 Seater</span>
-              </div>
-            </div>
-            <div class="tariff-table-wrap">
-              <ul class="vehicle-highlights-list">
-                <li><i class="fas fa-check-circle"></i> Premium captain seat comfort & dual AC</li>
-                <li><i class="fas fa-mountain"></i> Smooth outstation & long-distance travel</li>
-                <li><i class="fas fa-suitcase"></i> Extra luggage space for families & pilgrims</li>
-              </ul>
-            </div>
-            <div class="vehicle-card-footer" style="padding: 16px 20px; background: #fff; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px;">
-              <button class="btn btn-whatsapp" style="width: 100%; font-size: 13px;" onclick="bookFleetVehicle('SUV / MPV (7 Seater)')">
-                <i class="fab fa-whatsapp"></i> Book SUV / MPV
-              </button>
-            </div>
-          </div>
-
-          <!-- 3. Premium MPV's -->
-          <div class="vehicle-card fleet-item fleet-premium-mpv">
-            <div class="vehicle-img-wrap">
-              <img src="images/fleet/kia_carnival.webp" alt="Kia Carnival luxury VIP MPV rental Chennai" width="1024" height="600" loading="lazy" />
-            </div>
-            <div class="vehicle-header">
-              <div class="vehicle-badge-row" style="margin-bottom: 0;">
-                <span class="cat-pill"><i class="fas fa-crown"></i> Premium MPV</span>
-                <span class="seat-pill"><i class="fas fa-chair"></i> 7-9 Seater VIP</span>
-              </div>
-            </div>
-            <div class="tariff-table-wrap">
-              <ul class="vehicle-highlights-list">
-                <li><i class="fas fa-check-circle"></i> Ultra-luxury VIP seating & dual sunroof</li>
-                <li><i class="fas fa-tv"></i> Rear entertainment screens & ambient lighting</li>
-                <li><i class="fas fa-gem"></i> Ultimate comfort for corporate & VIP travel</li>
-              </ul>
-            </div>
-            <div class="vehicle-card-footer" style="padding: 16px 20px; background: #fff; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px;">
-              <button class="btn btn-whatsapp" style="width: 100%; font-size: 13px;" onclick="bookFleetVehicle('Premium MPV (7-9 Seater)')">
-                <i class="fab fa-whatsapp"></i> Book Premium MPV
-              </button>
-            </div>
-          </div>
-
-          <!-- 4. Vans -->
-          <div class="vehicle-card fleet-item fleet-vans">
-            <div class="vehicle-img-wrap">
-              <img src="images/urbania/force_urbania.webp" alt="Force Urbania and Tempo Traveller luxury vans Chennai" width="1024" height="640" loading="lazy" />
-            </div>
-            <div class="vehicle-header">
-              <div class="vehicle-badge-row" style="margin-bottom: 0;">
-                <span class="cat-pill">Vans</span>
-                <span class="seat-pill"><i class="fas fa-shuttle-van"></i> 12 & 16 Seater Available</span>
-              </div>
-            </div>
-            <div class="tariff-table-wrap">
-              <ul class="vehicle-highlights-list">
-                <li><i class="fas fa-check-circle"></i> High-roof luxury cabin with pushback seats</li>
-                <li><i class="fas fa-plug"></i> Individual AC vents, USB ports & charging</li>
-                <li><i class="fas fa-users"></i> Perfect for large group temple tours & family trips</li>
-              </ul>
-            </div>
-            <div class="vehicle-card-footer" style="padding: 16px 20px; background: #fff; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px;">
-              <button class="btn btn-whatsapp" style="width: 100%; font-size: 13px;" onclick="bookFleetVehicle('Force Urbania (12 & 16 Seater)')">
-                <i class="fab fa-whatsapp"></i> Book Van
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <section class="section" style="background: #fff;">
       <div class="container">
