@@ -6225,6 +6225,133 @@
     .urbania-thumb-btn span {
       font-size: 11px;
     }
+
+    #page-home .urbania-card-wrap {
+      padding: 16px clamp(12px, 4vw, 22px) 22px;
+    }
+
+    #page-home .urbania-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 26px;
+    }
+
+    #page-home .urbania-media-col,
+    #page-home .urbania-info-col,
+    #page-home .urbania-feat-item .feat-content {
+      min-width: 0;
+    }
+
+    #page-home .urbania-slider-wrapper {
+      min-height: 0;
+    }
+
+    #page-home .urbania-ribbon-badge {
+      top: 10px;
+      left: 10px;
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    #page-home .urbania-slider-arrow {
+      width: 44px;
+      height: 44px;
+    }
+
+    #page-home .urbania-slide-caption {
+      bottom: 10px;
+      left: 10px;
+      max-width: calc(100% - 20px);
+      padding: 6px 9px;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    #page-home .urbania-thumbnails-strip {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(88px, 1fr);
+      max-width: 100%;
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      padding: 4px 3px 8px;
+    }
+
+    #page-home .urbania-thumb-btn {
+      min-width: 0;
+    }
+
+    #page-home .urbania-thumb-btn span {
+      max-width: 100%;
+      white-space: normal;
+    }
+
+    #page-home .urbania-sub-tag-line {
+      display: none;
+    }
+
+    #page-home .urbania-sub-tag {
+      align-items: baseline;
+      line-height: 1.45;
+      letter-spacing: .075em;
+    }
+
+    #page-home .urbania-main-title {
+      font-size: clamp(25px, 6.5vw, 32px);
+      line-height: 1.2;
+      margin-bottom: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    #page-home .urbania-main-title .urbania-title-accent {
+      display: inline;
+    }
+
+    #page-home .urbania-main-title .urbania-title-accent::after {
+      display: none;
+    }
+
+    #page-home .urbania-lead-desc {
+      font-size: 15px;
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+
+    #page-home .urbania-features-grid,
+    #page-home .urbania-action-group {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    #page-home .urbania-features-grid {
+      margin-bottom: 20px;
+    }
+
+    #page-home .urbania-feat-item {
+      align-items: flex-start;
+      padding: 14px;
+      gap: 12px;
+    }
+
+    #page-home .urbania-feat-item h4 {
+      font-size: 15px;
+      line-height: 1.35;
+    }
+
+    #page-home .urbania-feat-item p {
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    #page-home .urbania-action-group .btn {
+      width: 100%;
+      min-width: 0;
+      min-height: 48px;
+      height: auto;
+      padding: 10px 14px;
+      white-space: normal;
+      text-align: center;
+    }
   }
 
   /* ==========================================================================
