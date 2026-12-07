@@ -59,6 +59,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cinzel:wght@600;700;800&family=Oregano:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/corporate.css">
 
   <!-- Schema.org Structured Data -->
   <script type="application/ld+json">
@@ -84,7 +85,8 @@
   </script>
 </head>
 
-<body>  <header>
+<body class="corporate-page">
+  <header class="site-header">
     <div class="container nav-container">
       <div class="logo-wrapper" style="cursor: pointer;" title="Shivaputhra Travels">
         <a href="../index.html" style="display: block; text-decoration: none;">
@@ -94,11 +96,11 @@
 
       <!-- Desktop Links -->
       <ul class="nav-links">
-        <li><a href="../index.html" id="nav-home" ><i class="fas fa-home" style="font-size: 13px;"></i> Home</a></li>
-        <li><a href="urbania-rental-chennai.html" id="nav-urbania" ><i class="fas fa-crown" style="font-size: 13px;"></i> Urbania Rental</a></li>
+        <li><a href="../index.html" id="nav-home"><i class="fas fa-home" style="font-size: 13px;"></i> Home</a></li>
+        <li><a href="urbania-rental-chennai.html" id="nav-urbania"><i class="fas fa-crown" style="font-size: 13px;"></i> Urbania Rental</a></li>
 
         <li class="nav-item-dropdown">
-          <a href="local-rental-chennai.html" id="nav-cab-rental" >
+          <a href="local-rental-chennai.html" id="nav-cab-rental">
             <i class="fas fa-taxi" style="font-size: 13px;"></i> Cab Rental <i class="fas fa-chevron-down dropdown-arrow" style="font-size: 10px; margin-left: 2px;"></i>
           </a>
           <ul class="dropdown-menu">
@@ -116,7 +118,7 @@
         </li>
 
         <li class="nav-item-dropdown">
-          <a href="tour-packages-chennai.html" id="nav-packages" >
+          <a href="tour-packages-chennai.html" id="nav-packages">
             <i class="fas fa-map-marked-alt" style="font-size: 13px;"></i> Tour Packages <i class="fas fa-chevron-down dropdown-arrow" style="font-size: 10px; margin-left: 2px;"></i>
           </a>
           <ul class="dropdown-menu">
@@ -138,9 +140,9 @@
           </ul>
         </li>
 
-        <li><a href="corporate-car-rental-chennai.html" id="nav-corporate" class="active"><i class="fas fa-briefcase" style="font-size: 13px;"></i> Corporate Bookings</a></li>
-        <li><a href="about-us.html" id="nav-about" ><i class="fas fa-info-circle" style="font-size: 13px;"></i> About Us</a></li>
-        <li><a href="contact-us.html" id="nav-contact" ><i class="fas fa-envelope" style="font-size: 13px;"></i> Contact Us</a></li>
+        <li><a href="corporate-car-rental-chennai.html" id="nav-corporate" class="active" aria-current="page"><i class="fas fa-briefcase" style="font-size: 13px;"></i> Corporate Bookings</a></li>
+        <li><a href="about-us.html" id="nav-about"><i class="fas fa-info-circle" style="font-size: 13px;"></i> About Us</a></li>
+        <li><a href="contact-us.html" id="nav-contact"><i class="fas fa-envelope" style="font-size: 13px;"></i> Contact Us</a></li>
       </ul>
 
       <!-- Desktop CTA Button Group -->
@@ -151,7 +153,7 @@
       </div>
 
       <!-- Mobile Hamburger Button -->
-      <button class="mobile-menu-btn" onclick="toggleMobileMenu(true)" aria-label="Open Navigation Menu">
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu(true)" aria-label="Open Navigation Menu" aria-controls="side-drawer" aria-expanded="false">
         <i class="fas fa-bars"></i>
       </button>
     </div>
@@ -159,7 +161,7 @@
 
   <!-- Mobile Side Drawer & Backdrop Overlay -->
   <div class="side-drawer-overlay" id="drawer-overlay" onclick="toggleMobileMenu(false)"></div>
-  <aside class="side-drawer" id="side-drawer">
+  <aside class="side-drawer" id="side-drawer" aria-label="Mobile navigation" inert>
     <div class="drawer-header">
       <div style="cursor: pointer;" title="Shivaputhra Travels">
         <a href="../index.html" style="display: block; text-decoration: none;">
@@ -172,11 +174,11 @@
     </div>
 
     <ul class="drawer-links">
-      <li><a href="../index.html" id="drawer-home" ><i class="fas fa-home" style="color: var(--accent);"></i> Home</a></li>
-      <li><a href="urbania-rental-chennai.html" id="drawer-urbania" ><i class="fas fa-crown" style="color: var(--accent);"></i> Urbania Rental</a></li>
+      <li><a href="../index.html" id="drawer-home"><i class="fas fa-home" style="color: var(--accent);"></i> Home</a></li>
+      <li><a href="urbania-rental-chennai.html" id="drawer-urbania"><i class="fas fa-crown" style="color: var(--accent);"></i> Urbania Rental</a></li>
 
       <li class="drawer-item-dropdown" id="drawer-dropdown-cab">
-        <a href="javascript:void(0)" onclick="toggleMobileSubmenu(event)" id="drawer-cab-rental" role="button" aria-expanded="false" aria-label="Toggle Cab Rental Submenu"  style="cursor: pointer;">
+        <a href="javascript:void(0)" onclick="toggleMobileSubmenu(event)" id="drawer-cab-rental" role="button" aria-controls="drawer-submenu-cab" aria-expanded="false" aria-label="Toggle Cab Rental Submenu"  style="cursor: pointer;">
           <i class="fas fa-taxi" style="color: var(--accent);"></i>
           <span>Cab Rental</span>
           <i class="fas fa-chevron-down drawer-chevron" style="margin-left: auto; font-size: 11px; transition: transform 0.3s ease;"></i>
@@ -196,7 +198,7 @@
       </li>
 
       <li class="drawer-item-dropdown" id="drawer-dropdown-packages">
-        <a href="javascript:void(0)" onclick="toggleMobileSubmenu(event)" id="drawer-packages" role="button" aria-expanded="false" aria-label="Toggle Tour Packages Submenu"  style="cursor: pointer;">
+        <a href="javascript:void(0)" onclick="toggleMobileSubmenu(event)" id="drawer-packages" role="button" aria-controls="drawer-submenu-packages" aria-expanded="false" aria-label="Toggle Tour Packages Submenu"  style="cursor: pointer;">
           <i class="fas fa-map-marked-alt" style="color: var(--accent);"></i>
           <span>Tour Packages</span>
           <i class="fas fa-chevron-down drawer-chevron" style="margin-left: auto; font-size: 11px; transition: transform 0.3s ease;"></i>
@@ -225,9 +227,9 @@
         </ul>
       </li>
 
-      <li><a href="corporate-car-rental-chennai.html" id="drawer-corporate" class="active"><i class="fas fa-briefcase" style="color: var(--accent);"></i> Corporate Bookings</a></li>
-      <li><a href="about-us.html" id="drawer-about" ><i class="fas fa-info-circle" style="color: var(--accent);"></i> About Us</a></li>
-      <li><a href="contact-us.html" id="drawer-contact" ><i class="fas fa-envelope" style="color: var(--accent);"></i> Contact Us</a></li>
+      <li><a href="corporate-car-rental-chennai.html" id="drawer-corporate" class="active" aria-current="page"><i class="fas fa-briefcase" style="color: var(--accent);"></i> Corporate Bookings</a></li>
+      <li><a href="about-us.html" id="drawer-about"><i class="fas fa-info-circle" style="color: var(--accent);"></i> About Us</a></li>
+      <li><a href="contact-us.html" id="drawer-contact"><i class="fas fa-envelope" style="color: var(--accent);"></i> Contact Us</a></li>
     </ul>
 
     <div class="drawer-footer">
@@ -241,21 +243,20 @@
   </aside>
   <main id="main-content">
   <div id="page-corporate" class="page active-page">
-    <!-- Corporate Hero Banner -->
-    <div class="corp-hero-banner">
-      <div class="container" style="max-width: 920px;">
-        <span
-          style="display: inline-block; background: rgba(217, 119, 6, 0.18); border: 1px solid rgba(217, 119, 6, 0.4); color: var(--accent); font-weight: 800; font-size: 12px; padding: 6px 18px; border-radius: 30px; letter-spacing: 1.5px; margin-bottom: 16px; text-transform: uppercase;">
-          <i class="fas fa-building"></i> Corporate & Executive Mobility
-        </span>
-        <h1 class="brand-font" style="font-size: 38px; line-height: 1.25; margin-bottom: 14px; color: #ffffff;">
-          Enterprise Ground Fleet & Chauffeur Services</h1>
-        <p style="font-size: 16px; color: #cbd5e1; max-width: 760px; margin: 0 auto; line-height: 1.6;">
-          Streamlined transportation infrastructure for Chennai IT Corridors, MNC offices, executive delegate transfers,
-          MICE conventions, and daily employee shuttles across South India.
-        </p>
+    <section class="corporate-hero" aria-labelledby="corporate-title">
+      <img class="corporate-hero-photo" src="../images/corporate/executive-fleet.webp"
+        srcset="../images/corporate/executive-fleet-small.webp 720w, ../images/corporate/executive-fleet.webp 1600w"
+        sizes="(max-width: 650px) 100vw, 66vw" alt="" width="1600" height="900" fetchpriority="high">
+      <div class="container corporate-hero-copy">
+        <span class="corporate-kicker"><i class="fas fa-building" aria-hidden="true"></i> Corporate &amp; Executive Mobility</span>
+        <h1 class="brand-font" id="corporate-title">Enterprise Ground Fleet &amp; <span>Chauffeur Services</span></h1>
+        <p>Streamlined transportation infrastructure for Chennai IT Corridors, MNC offices, executive delegate transfers, MICE conventions, and daily employee shuttles across South India.</p>
       </div>
-    </div>
+      <svg class="corporate-wave" viewBox="0 0 1440 65" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#F5B82E" d="M0 3C218 66 491 56 759 42S1210 73 1440 21V65H0Z"/>
+        <path fill="#FDF8F1" d="M0 16C235 77 505 65 759 53S1220 85 1440 32V65H0Z"/>
+      </svg>
+    </section>
 
     <!-- Floating Trust Badges Bar -->
     <div class="container">
@@ -291,204 +292,192 @@
       </div>
     </div>
 
-    <section class="section" style="padding-top: 60px;">
-      <div class="container">
+    <div class="container corporate-content">
 
-        <!-- Corporate Clients Showcase (Placed at top with Mobile Auto-Slide) -->
-        <div style="margin-bottom: 50px;">
-          <div class="section-head" style="margin-bottom: 24px;">
+        <section aria-labelledby="corporate-clients-title">
+          <div class="section-head">
             <span class="sub">Trusted Partners</span>
-            <h2 class="brand-font" style="font-size: 26px;">Our Corporate Clients</h2>
-            <p style="color: #64748b; font-size: 14.5px; margin-top: 4px;">Proud mobility partner for leading
+            <h2 class="brand-font" id="corporate-clients-title">Our Corporate Clients</h2>
+            <div class="corporate-partner-accent" aria-hidden="true"><i class="fas fa-handshake"></i></div>
+            <p>Proud mobility partner for leading
               organizations and institutions.</p>
           </div>
 
           <div class="corp-clients-slider" id="corp-clients-slider">
 
             <div class="corp-client-card">
-              <div
-                style="width: 56px; height: 56px; border-radius: 12px; background: #fff7ed; border: 1px solid rgba(217, 119, 6, 0.2); display: flex; align-items: center; justify-content: center; margin-bottom: 14px;">
-                <i class="fas fa-building" style="font-size: 24px; color: var(--accent);"></i>
+              <div class="corporate-client-icon"><i class="fas fa-building" aria-hidden="true"></i></div>
+              <div>
+                <h3>SRC Foundations</h3>
+                <span>Infrastructure &amp; Real Estate</span>
               </div>
-              <h4 style="font-size: 18px; color: var(--primary); margin: 0 0 6px; font-weight: 800;">SRC Foundations
-              </h4>
-              <span
-                style="font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;">Infrastructure
-                & Real Estate</span>
             </div>
 
             <div class="corp-client-card">
-              <div
-                style="width: 56px; height: 56px; border-radius: 12px; background: #eff6ff; border: 1px solid rgba(37, 99, 235, 0.2); display: flex; align-items: center; justify-content: center; margin-bottom: 14px;">
-                <i class="fas fa-hard-hat" style="font-size: 24px; color: #2563eb;"></i>
+              <div class="corporate-client-icon"><i class="fas fa-hard-hat" aria-hidden="true"></i></div>
+              <div>
+                <h3>Vijaya Constructions</h3>
+                <span>Engineering &amp; Construction</span>
               </div>
-              <h4 style="font-size: 18px; color: var(--primary); margin: 0 0 6px; font-weight: 800;">Vijaya
-                Constructions</h4>
-              <span
-                style="font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;">Engineering
-                & Construction</span>
             </div>
 
             <div class="corp-client-card">
-              <div
-                style="width: 56px; height: 56px; border-radius: 12px; background: #f0fdf4; border: 1px solid rgba(5, 150, 105, 0.2); display: flex; align-items: center; justify-content: center; margin-bottom: 14px;">
-                <i class="fas fa-graduation-cap" style="font-size: 24px; color: #059669;"></i>
+              <div class="corporate-client-icon"><i class="fas fa-graduation-cap" aria-hidden="true"></i></div>
+              <div>
+                <h3>Thulir School of Educations</h3>
+                <span>Educational Institution</span>
               </div>
-              <h4 style="font-size: 18px; color: var(--primary); margin: 0 0 6px; font-weight: 800;">Thulir School of
-                Educations</h4>
-              <span
-                style="font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;">Educational
-                Institution</span>
             </div>
 
           </div>
-        </div>
+        </section>
 
-        <!-- Corporate Solutions Grid -->
+        <section aria-labelledby="corporate-programs-title">
         <div class="section-head">
           <span class="sub">Corporate Solutions</span>
-          <h2 class="brand-font">Tailored Mobility Programs</h2>
-          <p style="color: #64748b; font-size: 15px; max-width: 650px; margin: 8px auto 0;">Structured fleet packages
+          <h2 class="brand-font" id="corporate-programs-title">Tailored Mobility Programs</h2>
+          <p>Structured fleet packages
             engineered to fit corporate compliance, safety standards, and executive comfort.</p>
         </div>
 
         <div class="corp-solution-grid">
 
-          <div class="corp-card-neat">
-            <div>
-              <div class="corp-card-header">
+          <article class="corp-card-neat">
+            <div class="corp-card-header">
                 <div class="corp-card-icon"><i class="fas fa-plane-departure"></i></div>
                 <div>
-                  <span
-                    style="font-size: 11px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 1px;">Executive
+                  <span>Executive
                     Pickups</span>
-                  <h3 style="font-size: 19px; color: var(--primary); margin: 2px 0 0;">VIP Airport Transfers & Delegate
+                  <h3>VIP Airport Transfers & Delegate
                     Care</h3>
                 </div>
               </div>
-              <p style="font-size: 14px; color: #475569; line-height: 1.6; margin-bottom: 16px;">
+            <div class="corporate-program-body">
+              <img class="corporate-program-photo" src="../images/cab-rental/airport-small.webp" alt="" loading="lazy">
+              <div class="corporate-program-copy">
+                <p>
                 Flight-monitored airport receptions with professional terminal name-board greetings for visiting
                 directors, VIP delegates, and international guests.
               </p>
-              <ul style="list-style: none; padding: 0; margin: 0 0 20px; font-size: 13.5px; color: #334155;">
-                <li style="margin-bottom: 8px; display: flex; align-items: center; gap: 8px;"><i
-                    class="fas fa-check-circle" style="color: #059669;"></i> Real-Time Flight Delay Tracking</li>
-                <li style="margin-bottom: 8px; display: flex; align-items: center; gap: 8px;"><i
-                    class="fas fa-check-circle" style="color: #059669;"></i> Toyota Innova Hycross, Camry & Mercedes
+              <ul>
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i> Real-Time Flight Delay Tracking</li>
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i> Toyota Innova Hycross, Camry & Mercedes
                   E-Class</li>
-                <li style="display: flex; align-items: center; gap: 8px;"><i class="fas fa-check-circle"
-                    style="color: #059669;"></i> Bottled Mineral Water & Daily Newspapers</li>
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i> Bottled Mineral Water & Daily Newspapers</li>
               </ul>
+                <button class="btn btn-secondary"
+                  onclick="openDirectWhatsApp('Inquiring about VIP Airport Transfers')">
+                  Request Airport Transfer Rates
+                  <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
             </div>
-            <button class="btn btn-secondary" style="width: 100%; font-size: 13px; font-weight: 700;"
-              onclick="openDirectWhatsApp('Inquiring about VIP Airport Transfers')">
-              Request Airport Transfer Rates
-            </button>
-          </div>
+          </article>
 
-          <div class="corp-card-neat">
-            <div>
-              <div class="corp-card-header">
+          <article class="corp-card-neat">
+            <div class="corp-card-header">
                 <div class="corp-card-icon"><i class="fas fa-bus-alt"></i></div>
                 <div>
-                  <span
-                    style="font-size: 11px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 1px;">Shift
+                  <span>Shift
                     Mobility</span>
-                  <h3 style="font-size: 19px; color: var(--primary); margin: 2px 0 0;">Employee Transport Services (ETS)
+                  <h3>Employee Transport Services (ETS)
                   </h3>
                 </div>
               </div>
-              <p style="font-size: 14px; color: #475569; line-height: 1.6; margin-bottom: 16px;">
+            <div class="corporate-program-body">
+              <img class="corporate-program-photo" src="../images/corporate/employee-shuttles.webp" alt="" loading="lazy">
+              <div class="corporate-program-copy">
+                <p>
                 Daily doorstep pick & drop operations for IT corridors (OMR, DLF Porur, Ambattur Industrial Estate) with
                 safety compliance and GPS route optimization.
               </p>
-              <ul style="list-style: none; padding: 0; margin: 0 0 20px; font-size: 13.5px; color: #334155;">
-                <li style="margin-bottom: 8px; display: flex; align-items: center; gap: 8px;"><i
-                    class="fas fa-check-circle" style="color: #059669;"></i> Fixed Route & Roster Optimization</li>
-                <li style="margin-bottom: 8px; display: flex; align-items: center; gap: 8px;"><i
-                    class="fas fa-check-circle" style="color: #059669;"></i> Female Employee Escort Protocol Support
+              <ul>
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i> Fixed Route & Roster Optimization</li>
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i> Female Employee Escort Protocol Support
                 </li>
-                <li style="display: flex; align-items: center; gap: 8px;"><i class="fas fa-check-circle"
-                    style="color: #059669;"></i> 24/7 Control Room & Live GPS Tracking</li>
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i> 24/7 Control Room & Live GPS Tracking</li>
               </ul>
+                <button class="btn btn-secondary"
+                  onclick="openDirectWhatsApp('Inquiring about Employee Transport Services (ETS)')">
+                  Request ETS Roster Contract
+                  <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
             </div>
-            <button class="btn btn-secondary" style="width: 100%; font-size: 13px; font-weight: 700;"
-              onclick="openDirectWhatsApp('Inquiring about Employee Transport Services (ETS)')">
-              Request ETS Roster Contract
-            </button>
-          </div>
+          </article>
 
-          <div class="corp-card-neat">
-            <div>
-              <div class="corp-card-header">
+          <article class="corp-card-neat">
+            <div class="corp-card-header">
                 <div class="corp-card-icon"><i class="fas fa-users-cog"></i></div>
                 <div>
-                  <span
-                    style="font-size: 11px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 1px;">Events
+                  <span>Events
                     & Conventions</span>
-                  <h3 style="font-size: 19px; color: var(--primary); margin: 2px 0 0;">MICE & Annual Summit Transit</h3>
+                  <h3>MICE & Annual Summit Transit</h3>
                 </div>
               </div>
-              <p style="font-size: 14px; color: #475569; line-height: 1.6; margin-bottom: 16px;">
+            <div class="corporate-program-body">
+              <img class="corporate-program-photo" src="../images/corporate/conference.webp" alt="" loading="lazy">
+              <div class="corporate-program-copy">
+                <p>
                 End-to-end transport coordination for conventions, client summits, product launches, and annual offsite
                 retreats across Mahabalipuram, Puducherry & hill retreats.
               </p>
-              <ul style="list-style: none; padding: 0; margin: 0 0 20px; font-size: 13.5px; color: #334155;">
-                <li style="margin-bottom: 8px; display: flex; align-items: center; gap: 8px;"><i
-                    class="fas fa-check-circle" style="color: #059669;"></i> Force Urbania (12 Seater Luxury
+              <ul>
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i> Force Urbania (12 Seater Luxury
                   Recliners)</li>
-                <li style="margin-bottom: 8px; display: flex; align-items: center; gap: 8px;"><i
-                    class="fas fa-check-circle" style="color: #059669;"></i> Volvo & Scania Luxury Air-Suspension
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i> Volvo & Scania Luxury Air-Suspension
                   Coaches</li>
-                <li style="display: flex; align-items: center; gap: 8px;"><i class="fas fa-check-circle"
-                    style="color: #059669;"></i> On-Site Ground Dispatch Manager Provided</li>
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i> On-Site Ground Dispatch Manager Provided</li>
               </ul>
+                <button class="btn btn-secondary"
+                  onclick="openDirectWhatsApp('Inquiring about MICE & Event Transit')">
+                  Plan Event Transportation
+                  <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
             </div>
-            <button class="btn btn-secondary" style="width: 100%; font-size: 13px; font-weight: 700;"
-              onclick="openDirectWhatsApp('Inquiring about MICE & Event Transit')">
-              Plan Event Transportation
-            </button>
-          </div>
+          </article>
 
-          <div class="corp-card-neat">
-            <div>
-              <div class="corp-card-header">
+          <article class="corp-card-neat">
+            <div class="corp-card-header">
                 <div class="corp-card-icon"><i class="fas fa-calendar-alt"></i></div>
                 <div>
-                  <span
-                    style="font-size: 11px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 1px;">Monthly
+                  <span>Monthly
                     & Spot Leases</span>
-                  <h3 style="font-size: 19px; color: var(--primary); margin: 2px 0 0;">Dedicated Executive Vehicle
+                  <h3>Dedicated Executive Vehicle
                     Retainers</h3>
                 </div>
               </div>
-              <p style="font-size: 14px; color: #475569; line-height: 1.6; margin-bottom: 16px;">
+            <div class="corporate-program-body">
+              <img class="corporate-program-photo" src="../images/urbania/urbania_interior_seats.webp" alt="" loading="lazy">
+              <div class="corporate-program-copy">
+                <p>
                 Long-term dedicated luxury vehicle leases with assigned primary chauffeurs for C-suite executives,
                 visiting leadership teams, and long-term project heads.
               </p>
-              <ul style="list-style: none; padding: 0; margin: 0 0 20px; font-size: 13.5px; color: #334155;">
-                <li style="margin-bottom: 8px; display: flex; align-items: center; gap: 8px;"><i
-                    class="fas fa-check-circle" style="color: #059669;"></i> Dedicated Vehicle & Primary Chauffeur</li>
-                <li style="margin-bottom: 8px; display: flex; align-items: center; gap: 8px;"><i
-                    class="fas fa-check-circle" style="color: #059669;"></i> Instant Replacement Vehicle Guarantee</li>
-                <li style="display: flex; align-items: center; gap: 8px;"><i class="fas fa-check-circle"
-                    style="color: #059669;"></i> Customized Credit Terms & Monthly Invoicing</li>
+              <ul>
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i> Dedicated Vehicle & Primary Chauffeur</li>
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i> Instant Replacement Vehicle Guarantee</li>
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i> Customized Credit Terms & Monthly Invoicing</li>
               </ul>
+                <button class="btn btn-secondary"
+                  onclick="openDirectWhatsApp('Inquiring about Monthly Executive Leases')">
+                  Request Retainer Contract
+                  <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
             </div>
-            <button class="btn btn-secondary" style="width: 100%; font-size: 13px; font-weight: 700;"
-              onclick="openDirectWhatsApp('Inquiring about Monthly Executive Leases')">
-              Request Retainer Contract
-            </button>
-          </div>
+          </article>
 
         </div>
 
-        <!-- Corporate Fleet Selection Showcase -->
-        <div style="margin-top: 80px;">
+        </section>
+
+        <section aria-labelledby="corporate-fleet-title">
           <div class="section-head">
             <span class="sub">Fleet Architecture</span>
-            <h2 class="brand-font">Executive Fleet Options</h2>
-            <p style="color: #64748b; font-size: 14.5px;">All vehicles are late-model, sanitised daily, and fitted with
+            <h2 class="brand-font" id="corporate-fleet-title">Executive Fleet Options</h2>
+            <p>All vehicles are late-model, sanitised daily, and fitted with
               high-speed GPS tracking.</p>
           </div>
 
@@ -496,93 +485,87 @@
 
             <div class="corp-fleet-card">
               <img src="../images/fleet/innova_crysta.webp" alt="Toyota Innova Crysta and Hycross Executive SUV rental Chennai"
-                width="1024" height="1024" style="width: 100%; height: 180px; object-fit: cover;" loading="lazy" />
-              <div style="padding: 18px;">
-                <span
-                  style="font-size: 11px; font-weight: 800; color: var(--accent); text-transform: uppercase;">Executive
+                width="1024" height="1024" loading="lazy" />
+              <div class="corporate-fleet-copy">
+                <span>Executive
                   SUV</span>
-                <h4 style="font-size: 16px; margin: 4px 0 8px; color: var(--primary);">Toyota Innova Hycross / Crysta
+                <h4>Toyota Innova Hycross / Crysta
                 </h4>
-                <div style="font-size: 12.5px; color: #64748b; margin-bottom: 12px;"><i class="fas fa-user-friends"></i>
+                <div><i class="fas fa-user-friends"></i>
                   6+1 Seater | <i class="fas fa-suitcase"></i> 4 Large Bags</div>
-                <div
-                  style="font-size: 12px; background: #f8fafc; padding: 8px 10px; border-radius: 6px; color: #475569;">
+                <div class="corporate-fleet-note">
                   Ideal for C-Suite Delegates, Airport Pickups & Long Distance Trips</div>
               </div>
             </div>
 
             <div class="corp-fleet-card">
               <img src="../images/urbania/force_urbania.webp" alt="Force Urbania 12 Seater luxury recliner van Chennai"
-                width="1024" height="1024" style="width: 100%; height: 180px; object-fit: cover;" loading="lazy" />
-              <div style="padding: 18px;">
-                <span style="font-size: 11px; font-weight: 800; color: var(--accent); text-transform: uppercase;">Luxury
+                width="1024" height="1024" loading="lazy" />
+              <div class="corporate-fleet-copy">
+                <span>Luxury
                   Van</span>
-                <h4 style="font-size: 16px; margin: 4px 0 8px; color: var(--primary);">Force Urbania Luxury Recliner
+                <h4>Force Urbania Luxury Recliner
                 </h4>
-                <div style="font-size: 12.5px; color: #64748b; margin-bottom: 12px;"><i class="fas fa-user-friends"></i>
+                <div><i class="fas fa-user-friends"></i>
                   12 Seater | <i class="fas fa-wifi"></i> Recliners</div>
-                <div
-                  style="font-size: 12px; background: #f8fafc; padding: 8px 10px; border-radius: 6px; color: #475569;">
+                <div class="corporate-fleet-note">
                   Ideal for Leadership Delegations, Offsite Retreats & MICE Events</div>
               </div>
             </div>
 
             <div class="corp-fleet-card">
               <img src="../images/fleet/mercedes_eclass.webp" alt="Mercedes-Benz E-Class luxury executive sedan rental Chennai"
-                width="1024" height="1024" style="width: 100%; height: 180px; object-fit: cover;" loading="lazy" />
-              <div style="padding: 18px;">
-                <span style="font-size: 11px; font-weight: 800; color: var(--accent); text-transform: uppercase;">Ultra
+                width="1024" height="1024" loading="lazy" />
+              <div class="corporate-fleet-copy">
+                <span>Ultra
                   Luxury</span>
-                <h4 style="font-size: 16px; margin: 4px 0 8px; color: var(--primary);">Mercedes E-Class / Camry</h4>
-                <div style="font-size: 12.5px; color: #64748b; margin-bottom: 12px;"><i class="fas fa-user-friends"></i>
+                <h4>Mercedes E-Class / Camry</h4>
+                <div><i class="fas fa-user-friends"></i>
                   4+1 Seater | <i class="fas fa-star"></i> VIP Class</div>
-                <div
-                  style="font-size: 12px; background: #f8fafc; padding: 8px 10px; border-radius: 6px; color: #475569;">
+                <div class="corporate-fleet-note">
                   Ideal for Foreign Dignitaries, Board Members & VIP Executives</div>
               </div>
             </div>
 
             <div class="corp-fleet-card">
-              <img src="../images/fleet/tempo_traveller_18s.webp" alt="Tempo Traveller and luxury coach rental Chennai"
-                width="1024" height="1024" style="width: 100%; height: 180px; object-fit: cover;" loading="lazy" />
-              <div style="padding: 18px;">
-                <span
-                  style="font-size: 11px; font-weight: 800; color: var(--accent); text-transform: uppercase;">Corporate
+              <img src="../images/corporate/corporate-coach.webp" alt="Illustrative full-size corporate passenger coach"
+                width="760" height="428" loading="lazy" />
+              <div class="corporate-fleet-copy">
+                <span>Corporate
                   Coach</span>
-                <h4 style="font-size: 16px; margin: 4px 0 8px; color: var(--primary);">21 - 45 Seater Volvo Coaches</h4>
-                <div style="font-size: 12.5px; color: #64748b; margin-bottom: 12px;"><i class="fas fa-user-friends"></i>
+                <h4>21 - 45 Seater Volvo Coaches</h4>
+                <div><i class="fas fa-user-friends"></i>
                   21 to 45 Seater | Air Suspension</div>
-                <div
-                  style="font-size: 12px; background: #f8fafc; padding: 8px 10px; border-radius: 6px; color: #475569;">
+                <div class="corporate-fleet-note">
                   Ideal for Large Team Outings, Conventions & Employee Transport</div>
               </div>
             </div>
 
           </div>
-        </div>
+        </section>
 
-        <!-- Clean Corporate Inquiry Form Card -->
-        <div class="corp-form-wrap">
+        <section class="corp-form-wrap" aria-labelledby="corporate-inquiry-title">
+          <img class="corporate-inquiry-photo" src="../images/corporate/office.webp" alt="" width="720" height="1080" loading="lazy">
+          <div class="corporate-inquiry-copy">
           <div class="corp-form-header">
-            <span
-              style="display: inline-block; background: rgba(217, 119, 6, 0.12); color: var(--accent); font-weight: 800; font-size: 11px; padding: 4px 14px; border-radius: 20px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px;">Direct
+            <span>Direct
               Desk Inquiry</span>
-            <h3 class="brand-font" style="font-size: 28px; color: var(--primary); margin: 0 0 6px;">Request Corporate
-              Rate Card & Custom Quote</h3>
-            <p style="color: #64748b; font-size: 14.5px; margin: 0;">Connect directly with the Shivaputhra Corporate
+            <h2 class="brand-font" id="corporate-inquiry-title">Request Corporate
+              Rate Card & Custom Quote</h2>
+            <p>Connect directly with the Shivaputhra Corporate
               Accounts Management Desk.</p>
           </div>
 
           <form onsubmit="event.preventDefault(); submitCorporateEnquiry();">
             <div class="form-row-2col">
               <div class="form-group">
-                <label><i class="fas fa-building" style="color: var(--accent); margin-right: 6px;"></i> Company Name
+                <label for="corp-company"><i class="fas fa-building"></i> Company Name
                   *</label>
                 <input type="text" class="form-control" id="corp-company" aria-label="Corporate Company Name" placeholder="e.g. TCS / Cognizant / L&T"
                   required />
               </div>
               <div class="form-group">
-                <label><i class="fas fa-user-tie" style="color: var(--accent); margin-right: 6px;"></i> Contact Person &
+                <label for="corp-name"><i class="fas fa-user-tie"></i> Contact Person &
                   Designation *</label>
                 <input type="text" class="form-control" id="corp-name" aria-label="Corporate Contact Person"
                   placeholder="e.g. Ramesh Babu - Transport Manager" required />
@@ -591,21 +574,21 @@
 
             <div class="form-row-2col">
               <div class="form-group">
-                <label><i class="fas fa-envelope" style="color: var(--accent); margin-right: 6px;"></i> Work Email
+                <label for="corp-email"><i class="fas fa-envelope"></i> Work Email
                   Address *</label>
                 <input type="email" class="form-control" id="corp-email" aria-label="Official Email Address" placeholder="e.g. ramesh.babu@company.com"
                   required />
               </div>
               <div class="form-group">
-                <label><i class="fas fa-phone-alt" style="color: var(--accent); margin-right: 6px;"></i> Phone /
+                <label for="corp-phone"><i class="fas fa-phone-alt"></i> Phone /
                   WhatsApp Number *</label>
                 <input type="tel" class="form-control" id="corp-phone" aria-label="Corporate Phone Number" placeholder="e.g. +91 98765 43210" required />
               </div>
             </div>
 
-            <div class="form-row-2col" style="margin-bottom: 28px;">
+            <div class="form-row-2col">
               <div class="form-group">
-                <label><i class="fas fa-car" style="color: var(--accent); margin-right: 6px;"></i> Fleet Category
+                <label for="corp-fleet"><i class="fas fa-car"></i> Fleet Category
                   Required</label>
                 <select class="form-control" id="corp-fleet" aria-label="Corporate Fleet Type Preference">
                   <option value="Executive Sedans (Honda City / Corolla Altis)">Executive Sedans (Honda City / Corolla Altis)</option>
@@ -616,7 +599,7 @@
                 </select>
               </div>
               <div class="form-group">
-                <label><i class="fas fa-tasks" style="color: var(--accent); margin-right: 6px;"></i> Scope / Estimated
+                <label for="corp-req"><i class="fas fa-tasks"></i> Scope / Estimated
                   Volume</label>
                 <input type="text" class="form-control" id="corp-req" aria-label="Corporate Monthly Fleet Requirement"
                   placeholder="e.g. 15 Airport Pickups/Month or Daily ETS" />
@@ -624,20 +607,17 @@
             </div>
 
             <div class="corp-form-actions">
-              <button type="submit" class="btn btn-whatsapp"
-                style="padding: 14px 36px; font-weight: 800; font-size: 15px;">
-                <i class="fab fa-whatsapp" style="font-size: 17px;"></i> Send Inquiry to Corporate Desk
+              <button type="submit" class="btn btn-whatsapp">
+                <i class="fab fa-whatsapp"></i> Send Inquiry to Corporate Desk
               </button>
-              <a href="tel:09444320367" class="btn btn-secondary"
-                style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 28px; font-weight: 700;">
+              <a href="tel:09444320367" class="btn btn-secondary">
                 <i class="fas fa-phone-alt"></i> Call +91 94443 20367 | +91 73389 39339
               </a>
             </div>
           </form>
-        </div>
-
-      </div>
-    </section>
+          </div>
+        </section>
+    </div>
   </div>
   </main>
 
@@ -664,7 +644,7 @@
 
         <!-- Navigation Links Column -->
         <div class="footer-col">
-          <h3>Navigation</h3>
+          <h3>Quick Links</h3>
           <ul class="footer-links">
             <li><a href="../index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
             <li><a href="local-rental-chennai.html"><i class="fas fa-chevron-right"></i> Cab Rental</a></li>
@@ -674,7 +654,7 @@
             <li><a href="urbania-rental-chennai.html"><i class="fas fa-chevron-right"></i> Urbania Rental</a></li>
             <li><a href="holiday-tour-packages-chennai.html"><i class="fas fa-chevron-right"></i> Holiday Tours</a></li>
             <li><a href="outstation-cab-packages-chennai.html"><i class="fas fa-chevron-right"></i> Outstation</a></li>
-            <li><a href="corporate-car-rental-chennai.html"><i class="fas fa-chevron-right"></i> Corporate Bookings</a></li>
+            <li><a href="corporate-car-rental-chennai.html" aria-current="page"><i class="fas fa-chevron-right"></i> Corporate Bookings</a></li>
             <li><a href="about-us.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
             <li><a href="contact-us.html"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
             <li><a href="contact-us.html#terms-section"><i class="fas fa-chevron-right"></i> Terms & Conditions</a></li>
@@ -696,7 +676,7 @@
 
         <!-- Contact & Booking Card Column -->
         <div class="footer-col">
-          <h4>Office</h4>
+          <h4>Get in Touch</h4>
           <div class="footer-contact-card">
             <div class="footer-contact-item" style="margin-bottom: 12px;">
               <i class="fas fa-building" style="color: var(--accent);"></i>
@@ -730,7 +710,7 @@
 
       <!-- Copyright Bar -->
       <div class="copyright-bar">
-        <div>Â© 2026 Shivaputhra Travels. All Rights Reserved.</div>
+        <div>&copy; 2026 Shivaputhra Travels. All Rights Reserved.</div>
         <div style="color: #94a3b8;">Porur, Chennai - 600122 | Licensed & Registered Fleet Operator</div>
       </div>
     </div>

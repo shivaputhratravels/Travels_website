@@ -59,6 +59,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cinzel:wght@600;700;800&family=Oregano:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/outstation.css">
 
   <!-- Schema.org Structured Data -->
   <script type="application/ld+json">
@@ -84,7 +85,8 @@
   </script>
 </head>
 
-<body>  <header>
+<body class="outstation-page">
+  <header class="site-header">
     <div class="container nav-container">
       <div class="logo-wrapper" style="cursor: pointer;" title="Shivaputhra Travels">
         <a href="../index.html" style="display: block; text-decoration: none;">
@@ -94,8 +96,8 @@
 
       <!-- Desktop Links -->
       <ul class="nav-links">
-        <li><a href="../index.html" id="nav-home" ><i class="fas fa-home" style="font-size: 13px;"></i> Home</a></li>
-        <li><a href="urbania-rental-chennai.html" id="nav-urbania" ><i class="fas fa-crown" style="font-size: 13px;"></i> Urbania Rental</a></li>
+        <li><a href="../index.html" id="nav-home"><i class="fas fa-home" style="font-size: 13px;"></i> Home</a></li>
+        <li><a href="urbania-rental-chennai.html" id="nav-urbania"><i class="fas fa-crown" style="font-size: 13px;"></i> Urbania Rental</a></li>
 
         <li class="nav-item-dropdown">
           <a href="local-rental-chennai.html" id="nav-cab-rental" class="active">
@@ -108,7 +110,7 @@
               </a>
             </li>
             <li>
-              <a href="outstation-cab-packages-chennai.html">
+              <a href="outstation-cab-packages-chennai.html" class="active" aria-current="page">
                 <i class="fas fa-route" style="color: var(--accent); width: 18px;"></i> Outstation Cabs
               </a>
             </li>
@@ -116,7 +118,7 @@
         </li>
 
         <li class="nav-item-dropdown">
-          <a href="tour-packages-chennai.html" id="nav-packages" >
+          <a href="tour-packages-chennai.html" id="nav-packages">
             <i class="fas fa-map-marked-alt" style="font-size: 13px;"></i> Tour Packages <i class="fas fa-chevron-down dropdown-arrow" style="font-size: 10px; margin-left: 2px;"></i>
           </a>
           <ul class="dropdown-menu">
@@ -138,9 +140,9 @@
           </ul>
         </li>
 
-        <li><a href="corporate-car-rental-chennai.html" id="nav-corporate" ><i class="fas fa-briefcase" style="font-size: 13px;"></i> Corporate Bookings</a></li>
-        <li><a href="about-us.html" id="nav-about" ><i class="fas fa-info-circle" style="font-size: 13px;"></i> About Us</a></li>
-        <li><a href="contact-us.html" id="nav-contact" ><i class="fas fa-envelope" style="font-size: 13px;"></i> Contact Us</a></li>
+        <li><a href="corporate-car-rental-chennai.html" id="nav-corporate"><i class="fas fa-briefcase" style="font-size: 13px;"></i> Corporate Bookings</a></li>
+        <li><a href="about-us.html" id="nav-about"><i class="fas fa-info-circle" style="font-size: 13px;"></i> About Us</a></li>
+        <li><a href="contact-us.html" id="nav-contact"><i class="fas fa-envelope" style="font-size: 13px;"></i> Contact Us</a></li>
       </ul>
 
       <!-- Desktop CTA Button Group -->
@@ -151,7 +153,7 @@
       </div>
 
       <!-- Mobile Hamburger Button -->
-      <button class="mobile-menu-btn" onclick="toggleMobileMenu(true)" aria-label="Open Navigation Menu">
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu(true)" aria-label="Open Navigation Menu" aria-controls="side-drawer" aria-expanded="false">
         <i class="fas fa-bars"></i>
       </button>
     </div>
@@ -159,7 +161,7 @@
 
   <!-- Mobile Side Drawer & Backdrop Overlay -->
   <div class="side-drawer-overlay" id="drawer-overlay" onclick="toggleMobileMenu(false)"></div>
-  <aside class="side-drawer" id="side-drawer">
+  <aside class="side-drawer" id="side-drawer" aria-label="Mobile navigation" inert>
     <div class="drawer-header">
       <div style="cursor: pointer;" title="Shivaputhra Travels">
         <a href="../index.html" style="display: block; text-decoration: none;">
@@ -172,11 +174,11 @@
     </div>
 
     <ul class="drawer-links">
-      <li><a href="../index.html" id="drawer-home" ><i class="fas fa-home" style="color: var(--accent);"></i> Home</a></li>
-      <li><a href="urbania-rental-chennai.html" id="drawer-urbania" ><i class="fas fa-crown" style="color: var(--accent);"></i> Urbania Rental</a></li>
+      <li><a href="../index.html" id="drawer-home"><i class="fas fa-home" style="color: var(--accent);"></i> Home</a></li>
+      <li><a href="urbania-rental-chennai.html" id="drawer-urbania"><i class="fas fa-crown" style="color: var(--accent);"></i> Urbania Rental</a></li>
 
       <li class="drawer-item-dropdown" id="drawer-dropdown-cab">
-        <a href="javascript:void(0)" onclick="toggleMobileSubmenu(event)" id="drawer-cab-rental" role="button" aria-expanded="false" aria-label="Toggle Cab Rental Submenu" class="active" style="cursor: pointer;">
+        <a href="javascript:void(0)" onclick="toggleMobileSubmenu(event)" id="drawer-cab-rental" role="button" aria-controls="drawer-submenu-cab" aria-expanded="false" aria-label="Toggle Cab Rental Submenu"  style="cursor: pointer;" class="active">
           <i class="fas fa-taxi" style="color: var(--accent);"></i>
           <span>Cab Rental</span>
           <i class="fas fa-chevron-down drawer-chevron" style="margin-left: auto; font-size: 11px; transition: transform 0.3s ease;"></i>
@@ -188,7 +190,7 @@
             </a>
           </li>
           <li>
-            <a href="outstation-cab-packages-chennai.html">
+            <a href="outstation-cab-packages-chennai.html" class="active" aria-current="page">
               <i class="fas fa-route" style="color: var(--accent); font-size: 12px; width: 16px;"></i> Outstation Cabs
             </a>
           </li>
@@ -196,7 +198,7 @@
       </li>
 
       <li class="drawer-item-dropdown" id="drawer-dropdown-packages">
-        <a href="javascript:void(0)" onclick="toggleMobileSubmenu(event)" id="drawer-packages" role="button" aria-expanded="false" aria-label="Toggle Tour Packages Submenu"  style="cursor: pointer;">
+        <a href="javascript:void(0)" onclick="toggleMobileSubmenu(event)" id="drawer-packages" role="button" aria-controls="drawer-submenu-packages" aria-expanded="false" aria-label="Toggle Tour Packages Submenu"  style="cursor: pointer;">
           <i class="fas fa-map-marked-alt" style="color: var(--accent);"></i>
           <span>Tour Packages</span>
           <i class="fas fa-chevron-down drawer-chevron" style="margin-left: auto; font-size: 11px; transition: transform 0.3s ease;"></i>
@@ -225,9 +227,9 @@
         </ul>
       </li>
 
-      <li><a href="corporate-car-rental-chennai.html" id="drawer-corporate" ><i class="fas fa-briefcase" style="color: var(--accent);"></i> Corporate Bookings</a></li>
-      <li><a href="about-us.html" id="drawer-about" ><i class="fas fa-info-circle" style="color: var(--accent);"></i> About Us</a></li>
-      <li><a href="contact-us.html" id="drawer-contact" ><i class="fas fa-envelope" style="color: var(--accent);"></i> Contact Us</a></li>
+      <li><a href="corporate-car-rental-chennai.html" id="drawer-corporate"><i class="fas fa-briefcase" style="color: var(--accent);"></i> Corporate Bookings</a></li>
+      <li><a href="about-us.html" id="drawer-about"><i class="fas fa-info-circle" style="color: var(--accent);"></i> About Us</a></li>
+      <li><a href="contact-us.html" id="drawer-contact"><i class="fas fa-envelope" style="color: var(--accent);"></i> Contact Us</a></li>
     </ul>
 
     <div class="drawer-footer">
@@ -241,70 +243,52 @@
   </aside>
   <main id="main-content">
   <div id="page-outstation-packages" class="page active-page">
-    <div class="corp-banner"
-      style="background: linear-gradient(rgba(10,25,47,0.9), rgba(10,25,47,0.9)), url('https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1600&q=80') center/cover;">
-      <div class="container" style="text-align: center; max-width: 900px;">
-        <span
-          style="display: inline-block; background: rgba(217, 119, 6, 0.18); border: 1px solid rgba(217, 119, 6, 0.4); color: var(--accent); font-weight: 800; font-size: 12.5px; padding: 6px 18px; border-radius: 30px; letter-spacing: 1.5px; margin-bottom: 16px; text-transform: uppercase;">
-          <i class="fas fa-route"></i> Interstate & Intercity Chauffeur Mobility
-        </span>
-        <h1 class="brand-font" style="font-size: 38px; line-height: 1.25; margin-bottom: 14px; color: #ffffff;">
-          Outstation Packages & Cabs</h1>
-        <p style="font-size: 16px; color: #cbd5e1; max-width: 780px; margin: 0 auto; line-height: 1.6;">
-          Comfortable outstation round trips and one-way drop taxis from Chennai to all major destinations across Tamil
-          Nadu, Karnataka, Andhra Pradesh, Telangana, and Kerala. Transparent per-km rates with zero hidden charges.
-        </p>
+    <section class="outstation-hero" aria-labelledby="outstation-title">
+      <img class="outstation-hero-photo" src="../images/outstation/hill-highway.webp"
+        srcset="../images/outstation/hill-highway-small.webp 720w, ../images/outstation/hill-highway.webp 1376w"
+        sizes="(max-width: 650px) 100vw, 70vw" alt="" width="1376" height="768" fetchpriority="high">
+      <div class="container outstation-hero-copy">
+        <span class="outstation-kicker"><i class="fas fa-route" aria-hidden="true"></i> Interstate &amp; Intercity Chauffeur Mobility</span>
+        <h1 class="brand-font" id="outstation-title">Outstation Packages <span>&amp; Cabs</span></h1>
+        <p>Comfortable outstation round trips and one-way drop taxis from Chennai to all major destinations across Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, and Kerala. Transparent per-km rates with zero hidden charges.</p>
       </div>
-    </div>
+      <svg class="outstation-wave" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#F5B82E" d="M0 4C216 70 466 40 736 40S1240 73 1440 13V64H0Z"/>
+        <path fill="#FDF8F1" d="M0 16C216 80 466 51 736 51S1240 83 1440 23V64H0Z"/>
+      </svg>
+    </section>
 
-    <!-- Floating Features Bar -->
     <div class="container">
-      <div class="floating-trust-strip"
-        style="background: #ffffff; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); padding: 22px 30px; margin-top: -36px; position: relative; z-index: 10; border: 1px solid var(--border); display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; text-align: center;">
-        <div style="display: flex; align-items: center; justify-content: center; gap: 12px;">
-          <i class="fas fa-tag" style="font-size: 24px; color: var(--accent);"></i>
-          <div style="text-align: left;">
-            <strong style="display: block; font-size: 14px; color: var(--primary);">From ₹13 / Km</strong>
-            <span style="font-size: 12px; color: var(--text-muted);">Sedans, Innova & Tempo</span>
-          </div>
-        </div>
-        <div style="display: flex; align-items: center; justify-content: center; gap: 12px;">
-          <i class="fas fa-arrows-alt-h" style="font-size: 24px; color: var(--accent);"></i>
-          <div style="text-align: left;">
-            <strong style="display: block; font-size: 14px; color: var(--primary);">Round Trip & One-Way</strong>
-            <span style="font-size: 12px; color: var(--text-muted);">Doorstep Pickup & Drop</span>
-          </div>
-        </div>
-        <div style="display: flex; align-items: center; justify-content: center; gap: 12px;">
-          <i class="fas fa-shield-alt" style="font-size: 24px; color: var(--accent);"></i>
-          <div style="text-align: left;">
-            <strong style="display: block; font-size: 14px; color: var(--primary);">Zero Hidden Costs</strong>
-            <span style="font-size: 12px; color: var(--text-muted);">Transparent Toll & Batta</span>
-          </div>
-        </div>
-        <div style="display: flex; align-items: center; justify-content: center; gap: 12px;">
-          <i class="fas fa-user-shield" style="font-size: 24px; color: var(--accent);"></i>
-          <div style="text-align: left;">
-            <strong style="display: block; font-size: 14px; color: var(--primary);">Expert Highway Drivers</strong>
-            <span style="font-size: 12px; color: var(--text-muted);">Verified, Non-Smoking</span>
-          </div>
-        </div>
-      </div>
+      <ul class="outstation-highlights">
+        <li>
+          <i class="fas fa-tag" aria-hidden="true"></i>
+          <div><strong>From ₹13 / Km</strong><span>Sedans, Innova &amp; Tempo</span></div>
+        </li>
+        <li>
+          <i class="fas fa-arrows-alt-h" aria-hidden="true"></i>
+          <div><strong>Round Trip &amp; One-Way</strong><span>Doorstep Pickup &amp; Drop</span></div>
+        </li>
+        <li>
+          <i class="fas fa-shield-alt" aria-hidden="true"></i>
+          <div><strong>Zero Hidden Costs</strong><span>Transparent Toll &amp; Batta</span></div>
+        </li>
+        <li>
+          <i class="fas fa-user-shield" aria-hidden="true"></i>
+          <div><strong>Expert Highway Drivers</strong><span>Verified, Non-Smoking</span></div>
+        </li>
+      </ul>
     </div>
 
-    <section class="section">
-      <div class="container">
+    <div class="container outstation-content">
 
-        <!-- Explore Tamil Nadu & Stress-Free Rentals Section -->
-        <div
-          style="background: #ffffff; border: 1px solid var(--border); border-radius: 16px; padding: 32px; margin-top: 16px; box-shadow: var(--shadow-sm);">
-          <div style="margin-bottom: 24px;">
-            <span
-              style="color: var(--accent); font-weight: 800; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;">Chauffeur
+        <section class="outstation-intro" aria-labelledby="outstation-intro-title">
+          <div>
+          <div>
+            <span class="outstation-kicker">Chauffeur
               Driven Outstation Travels</span>
-            <h2 class="brand-font" style="font-size: 26px; color: var(--primary); margin: 6px 0 12px;">Explore Tamil
+            <h2 class="brand-font" id="outstation-intro-title">Explore Tamil
               Nadu at Your Own Pace</h2>
-            <p style="font-size: 14.5px; color: #475569; line-height: 1.7; margin: 0;">
+            <p>
               Looking for the perfect car rental from Chennai? <strong>Shivaputhra Travels Chennai</strong> offers
               reliable and affordable options to discover the best of Tamil Nadu. Choose from a variety of comfortable
               vehicles and let us handle the driving while you relax and enjoy the journey. Whether you're planning a
@@ -312,10 +296,10 @@
             </p>
           </div>
 
-          <div style="border-top: 1px dashed var(--border); padding-top: 24px;">
-            <h3 class="brand-font" style="font-size: 20px; color: var(--primary); margin: 0 0 10px;">Stress-Free Car
+          <div class="outstation-intro-detail">
+            <h3 class="brand-font">Stress-Free Car
               Rentals, Unforgettable Experiences</h3>
-            <p style="font-size: 14px; color: #475569; line-height: 1.7; margin: 0;">
+            <p>
               <strong>Shivaputhra Travels Chennai</strong> makes finding your ideal car rental from Chennai easy. Our
               fleet of well-maintained, air-conditioned cars and experienced drivers ensure a smooth and comfortable
               ride. We offer flexible scheduling to accommodate your needs, ensuring your journey is as enjoyable as the
@@ -324,217 +308,207 @@
               Get a free quote today and experience the difference with Shivaputhra Travels Chennai!
             </p>
           </div>
-        </div>
+          </div>
+          <img class="outstation-intro-photo" src="../images/outstation/temple.webp"
+            alt="South Indian temple tower at sunset" width="880" height="491" loading="lazy">
+        </section>
 
-        <!-- Outstation Tariff Matrix Table -->
-        <div
-          style="background: #ffffff; border: 1px solid var(--border); border-radius: 16px; padding: 28px; margin-top: 36px; box-shadow: var(--shadow-sm);">
-          <div style="text-align: center; margin-bottom: 24px;">
-            <span
-              style="color: var(--accent); font-weight: 800; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;">Direct
+        <section class="outstation-rates outstation-tariff" aria-labelledby="outstation-tariff-title">
+          <div class="outstation-rate-heading">
+            <span class="outstation-kicker">Direct
               Operator Rates</span>
-            <h3 class="brand-font" style="font-size: 24px; color: var(--primary); margin: 6px 0 4px;">OUT STATION TARIFF
-            </h3>
-            <p style="color: var(--text-muted); font-size: 13.5px; margin: 0;">Standard minimum 300 Kms per day applies
+            <h2 class="brand-font" id="outstation-tariff-title">Outstation Tariff</h2>
+            <p>Standard minimum 300 Kms per day applies
               for all outstation bookings.</p>
           </div>
 
-          <div style="overflow-x: auto;">
-            <table style="width: 100%; border-collapse: collapse; font-size: 14px; text-align: left;">
+          <div class="outstation-scroll-hint" id="outstation-tariff-hint">Scroll horizontally to see all rates.</div>
+          <div class="outstation-table-scroll" role="region" aria-labelledby="outstation-tariff-title" aria-describedby="outstation-tariff-hint" tabindex="0">
+            <table>
               <thead>
-                <tr style="background: var(--primary); color: #ffffff;">
-                  <th style="padding: 14px 18px; text-transform: uppercase; font-size: 13px;">Type of Car</th>
-                  <th style="padding: 14px 18px; text-transform: uppercase; font-size: 13px;">Seater</th>
-                  <th style="padding: 14px 18px; text-transform: uppercase; font-size: 13px;">Per Day (Kms)</th>
-                  <th style="padding: 14px 18px; text-transform: uppercase; font-size: 13px;">Per Km (Kms)</th>
-                  <th style="padding: 14px 18px; text-transform: uppercase; font-size: 13px;">Driver Beta</th>
+                <tr>
+                  <th scope="col">Type of Car</th>
+                  <th scope="col">Seater</th>
+                  <th scope="col">Per Day (Kms)</th>
+                  <th scope="col">Per Km (Kms)</th>
+                  <th scope="col">Driver Beta</th>
                 </tr>
               </thead>
               <tbody>
-                <tr style="border-bottom: 1px solid #e2e8f0; background: #ffffff;">
-                  <td style="padding: 14px 18px; font-weight: 700; color: var(--primary);">Innova A/C</td>
-                  <td style="padding: 14px 18px; color: var(--text-dark);">7+1</td>
-                  <td style="padding: 14px 18px; color: var(--text-dark);">300 Kms</td>
-                  <td style="padding: 14px 18px; font-weight: 800; color: var(--accent);">₹21 / Km</td>
-                  <td style="padding: 14px 18px; font-weight: 700; color: var(--primary);">₹800 / Day</td>
+                <tr>
+                  <th scope="row">Innova A/C</th>
+                  <td>7+1</td>
+                  <td>300 Kms</td>
+                  <td>₹21 / Km</td>
+                  <td>₹800 / Day</td>
                 </tr>
-                <tr style="border-bottom: 1px solid #e2e8f0; background: #f8fafc;">
-                  <td style="padding: 14px 18px; font-weight: 700; color: var(--primary);">Innova with Crysta A/C</td>
-                  <td style="padding: 14px 18px; color: var(--text-dark);">7+1</td>
-                  <td style="padding: 14px 18px; color: var(--text-dark);">300 Kms</td>
-                  <td style="padding: 14px 18px; font-weight: 800; color: var(--accent);">₹22 / Km</td>
-                  <td style="padding: 14px 18px; font-weight: 700; color: var(--primary);">₹800 / Day</td>
+                <tr>
+                  <th scope="row">Innova with Crysta A/C</th>
+                  <td>7+1</td>
+                  <td>300 Kms</td>
+                  <td>₹22 / Km</td>
+                  <td>₹800 / Day</td>
                 </tr>
-                <tr style="border-bottom: 1px solid #e2e8f0; background: #ffffff;">
-                  <td style="padding: 14px 18px; font-weight: 700; color: var(--primary);">Tempo Traveller (12+1)</td>
-                  <td style="padding: 14px 18px; color: var(--text-dark);">12+1</td>
-                  <td style="padding: 14px 18px; color: var(--text-dark);">300 Kms</td>
-                  <td style="padding: 14px 18px; font-weight: 800; color: var(--accent);">₹24 / Km</td>
-                  <td style="padding: 14px 18px; font-weight: 700; color: var(--primary);">₹1000 / Day</td>
+                <tr>
+                  <th scope="row">Tempo Traveller (12+1)</th>
+                  <td>12+1</td>
+                  <td>300 Kms</td>
+                  <td>₹24 / Km</td>
+                  <td>₹1000 / Day</td>
                 </tr>
-                <tr style="border-bottom: 1px solid #e2e8f0; background: #f8fafc;">
-                  <td style="padding: 14px 18px; font-weight: 700; color: var(--primary);">Force Urbania Luxury (12+1)</td>
-                  <td style="padding: 14px 18px; color: var(--text-dark);">12+1</td>
-                  <td style="padding: 14px 18px; color: var(--text-dark);">300 Kms</td>
-                  <td style="padding: 14px 18px; font-weight: 800; color: var(--accent);">₹38 / Km</td>
-                  <td style="padding: 14px 18px; font-weight: 700; color: var(--primary);">₹1000 / Day</td>
+                <tr>
+                  <th scope="row">Force Urbania Luxury (12+1)</th>
+                  <td>12+1</td>
+                  <td>300 Kms</td>
+                  <td>₹38 / Km</td>
+                  <td>₹1000 / Day</td>
                 </tr>
-                <tr style="border-bottom: 1px solid #e2e8f0; background: #ffffff;">
-                  <td style="padding: 14px 18px; font-weight: 700; color: var(--primary);">Force Urbania VIP Recliner (16+1)</td>
-                  <td style="padding: 14px 18px; color: var(--text-dark);">16+1</td>
-                  <td style="padding: 14px 18px; color: var(--text-dark);">300 Kms</td>
-                  <td style="padding: 14px 18px; font-weight: 800; color: var(--accent);">₹40 / Km</td>
-                  <td style="padding: 14px 18px; font-weight: 700; color: var(--primary);">₹1000 / Day</td>
+                <tr>
+                  <th scope="row">Force Urbania VIP Recliner (16+1)</th>
+                  <td>16+1</td>
+                  <td>300 Kms</td>
+                  <td>₹40 / Km</td>
+                  <td>₹1000 / Day</td>
                 </tr>
               </tbody>
             </table>
           </div>
-        </div>
+        </section>
 
-        <!-- State Permit Rates Matrix Table -->
-        <div
-          style="background: #ffffff; border: 1px solid var(--border); border-radius: 16px; padding: 28px; margin-top: 36px; box-shadow: var(--shadow-sm);">
-          <div style="text-align: center; margin-bottom: 24px;">
-            <span
-              style="color: var(--accent); font-weight: 800; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;">Interstate
+        <section class="outstation-rates outstation-permits" aria-labelledby="outstation-permits-title">
+          <div class="outstation-rate-heading">
+            <span class="outstation-kicker">Interstate
               Commercial Permit Charges</span>
-            <h3 class="brand-font" style="font-size: 24px; color: var(--primary); margin: 6px 0 4px;">PERMIT RATES</h3>
-            <p style="color: var(--text-muted); font-size: 13.5px; margin: 0;">State tourist permit fees for border
+            <h2 class="brand-font" id="outstation-permits-title">Permit Rates</h2>
+            <p>State tourist permit fees for border
               crossings across South India.</p>
           </div>
 
-          <div style="overflow-x: auto;">
-            <table style="width: 100%; border-collapse: collapse; font-size: 14px; text-align: center;">
+          <div class="outstation-scroll-hint" id="outstation-permits-hint">Scroll horizontally to see all rates.</div>
+          <div class="outstation-table-scroll" role="region" aria-labelledby="outstation-permits-title" aria-describedby="outstation-permits-hint" tabindex="0">
+            <table>
               <thead>
-                <tr style="background: var(--accent); color: #ffffff;">
-                  <th style="padding: 14px 18px; text-align: left; text-transform: uppercase; font-size: 13px;">Type of
+                <tr>
+                  <th scope="col">Type of
                     Car</th>
-                  <th style="padding: 14px 18px; text-transform: uppercase; font-size: 13px;">Andhra Pradesh</th>
-                  <th style="padding: 14px 18px; text-transform: uppercase; font-size: 13px;">Telangana</th>
-                  <th style="padding: 14px 18px; text-transform: uppercase; font-size: 13px;">Bangalore</th>
-                  <th style="padding: 14px 18px; text-transform: uppercase; font-size: 13px;">Puducherry</th>
-                  <th style="padding: 14px 18px; text-transform: uppercase; font-size: 13px;">Kerala</th>
+                  <th scope="col">Andhra Pradesh</th>
+                  <th scope="col">Telangana</th>
+                  <th scope="col">Bangalore</th>
+                  <th scope="col">Puducherry</th>
+                  <th scope="col">Kerala</th>
                 </tr>
               </thead>
               <tbody>
-                <tr style="border-bottom: 1px solid #e2e8f0; background: #ffffff;">
-                  <td style="padding: 14px 18px; text-align: left; font-weight: 700; color: var(--primary);">Innova</td>
-                  <td style="padding: 14px 18px; font-weight: 700; color: #1e293b;">₹2,500</td>
-                  <td style="padding: 14px 18px; font-weight: 700; color: #1e293b;">₹2,500</td>
-                  <td style="padding: 14px 18px; font-weight: 700; color: #1e293b;">₹2,500</td>
-                  <td style="padding: 14px 18px; font-weight: 700; color: #1e293b;">₹2,500</td>
-                  <td style="padding: 14px 18px; font-weight: 700; color: #1e293b;">₹2,500</td>
+                <tr>
+                  <th scope="row">Innova</th>
+                  <td>₹2,500</td>
+                  <td>₹2,500</td>
+                  <td>₹2,500</td>
+                  <td>₹2,500</td>
+                  <td>₹2,500</td>
                 </tr>
-                <tr style="border-bottom: 1px solid #e2e8f0; background: #f8fafc;">
-                  <td style="padding: 14px 18px; text-align: left; font-weight: 700; color: var(--primary);">Innova with
-                    Crysta</td>
-                  <td style="padding: 14px 18px; font-weight: 700; color: #1e293b;">₹2,500</td>
-                  <td style="padding: 14px 18px; font-weight: 700; color: #1e293b;">₹2,500</td>
-                  <td style="padding: 14px 18px; font-weight: 700; color: #1e293b;">₹2,500</td>
-                  <td style="padding: 14px 18px; font-weight: 700; color: #1e293b;">₹2,500</td>
-                  <td style="padding: 14px 18px; font-weight: 700; color: #1e293b;">₹2,500</td>
+                <tr>
+                  <th scope="row">Innova with
+                    Crysta</th>
+                  <td>₹2,500</td>
+                  <td>₹2,500</td>
+                  <td>₹2,500</td>
+                  <td>₹2,500</td>
+                  <td>₹2,500</td>
                 </tr>
-                <tr style="border-bottom: 1px solid #e2e8f0; background: #ffffff;">
-                  <td style="padding: 14px 18px; text-align: left; font-weight: 700; color: var(--primary);">Tempo
-                    Traveller (12+1)</td>
-                  <td style="padding: 14px 18px; font-weight: 700; color: #1e293b;">₹3,500</td>
-                  <td style="padding: 14px 18px; font-weight: 700; color: #1e293b;">₹3,500</td>
-                  <td style="padding: 14px 18px; font-weight: 700; color: #1e293b;">₹3,500</td>
-                  <td style="padding: 14px 18px; font-weight: 700; color: #1e293b;">₹3,500</td>
-                  <td style="padding: 14px 18px; font-weight: 700; color: #1e293b;">₹3,500</td>
+                <tr>
+                  <th scope="row">Tempo
+                    Traveller (12+1)</th>
+                  <td>₹3,500</td>
+                  <td>₹3,500</td>
+                  <td>₹3,500</td>
+                  <td>₹3,500</td>
+                  <td>₹3,500</td>
                 </tr>
-                <tr style="border-bottom: 1px solid #e2e8f0; background: #f8fafc;">
-                  <td style="padding: 14px 18px; text-align: left; font-weight: 700; color: var(--primary);">Force Urbania Luxury (12+1)</td>
-                  <td style="padding: 14px 18px; font-weight: 700; color: #1e293b;">₹3,500</td>
-                  <td style="padding: 14px 18px; font-weight: 700; color: #1e293b;">₹3,500</td>
-                  <td style="padding: 14px 18px; font-weight: 700; color: #1e293b;">₹3,500</td>
-                  <td style="padding: 14px 18px; font-weight: 700; color: #1e293b;">₹3,500</td>
-                  <td style="padding: 14px 18px; font-weight: 700; color: #1e293b;">₹3,500</td>
+                <tr>
+                  <th scope="row">Force Urbania Luxury (12+1)</th>
+                  <td>₹3,500</td>
+                  <td>₹3,500</td>
+                  <td>₹3,500</td>
+                  <td>₹3,500</td>
+                  <td>₹3,500</td>
                 </tr>
-                <tr style="border-bottom: 1px solid #e2e8f0; background: #ffffff;">
-                  <td style="padding: 14px 18px; text-align: left; font-weight: 700; color: var(--primary);">Force Urbania VIP Recliner (16+1)</td>
-                  <td style="padding: 14px 18px; font-weight: 700; color: #1e293b;">₹4,000</td>
-                  <td style="padding: 14px 18px; font-weight: 700; color: #1e293b;">₹4,000</td>
-                  <td style="padding: 14px 18px; font-weight: 700; color: #1e293b;">₹4,000</td>
-                  <td style="padding: 14px 18px; font-weight: 700; color: #1e293b;">₹4,000</td>
-                  <td style="padding: 14px 18px; font-weight: 700; color: #1e293b;">₹4,000</td>
+                <tr>
+                  <th scope="row">Force Urbania VIP Recliner (16+1)</th>
+                  <td>₹4,000</td>
+                  <td>₹4,000</td>
+                  <td>₹4,000</td>
+                  <td>₹4,000</td>
+                  <td>₹4,000</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <div
-            style="margin-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 12.5px; color: var(--text-muted);">
+          <div class="outstation-permit-note">
             <div>* Toll, state entry permits & parking fees can be paid as actuals or billed as a fixed all-inclusive
               package.</div>
-            <button class="btn btn-whatsapp" style="font-size: 13.5px; padding: 10px 20px;"
+            <button class="btn btn-whatsapp"
               onclick="openDirectWhatsApp('Outstation Custom Trip Enquiry')">
               <i class="fab fa-whatsapp"></i> Get Custom Outstation Quote
             </button>
           </div>
-        </div>
+        </section>
 
-        <!-- Why Choose Our Travels & Find Perfect Outstation Trip -->
-        <div
-          style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
-          <!-- Why Choose Box -->
-          <div
-            style="background: #ffffff; border: 1px solid var(--border); border-radius: 16px; padding: 28px; box-shadow: var(--shadow-sm);">
-            <h3 class="brand-font"
-              style="font-size: 22px; color: var(--primary); margin: 0 0 20px; display: flex; align-items: center; gap: 10px;">
-              <i class="fas fa-award" style="color: var(--accent);"></i> Why Choose Our Travels
-            </h3>
+        <div class="outstation-booking-grid">
+          <section class="outstation-benefits" aria-labelledby="outstation-benefits-title">
+            <h2 class="brand-font" id="outstation-benefits-title">
+              <i class="fas fa-award"></i> Why Choose Our Travels
+            </h2>
 
-            <div style="display: flex; flex-direction: column; gap: 16px;">
-              <div style="display: flex; gap: 12px;">
-                <i class="fas fa-user-check" style="color: var(--accent); font-size: 18px; margin-top: 3px;"></i>
+            <div class="outstation-benefit-list">
+              <div class="outstation-benefit">
+                <i class="fas fa-user-check"></i>
                 <div>
-                  <strong style="font-size: 14px; color: var(--primary); display: block;">Experienced Drivers</strong>
-                  <p style="font-size: 13px; color: var(--text-muted); margin: 2px 0 0 0;">Our drivers are professional,
+                  <strong>Experienced Drivers</strong>
+                  <p>Our drivers are professional,
                     courteous, and knowledgeable about the routes, ensuring a safe and comfortable journey.</p>
                 </div>
               </div>
 
-              <div style="display: flex; gap: 12px;">
-                <i class="fas fa-tags" style="color: var(--accent); font-size: 18px; margin-top: 3px;"></i>
+              <div class="outstation-benefit">
+                <i class="fas fa-tags"></i>
                 <div>
-                  <strong style="font-size: 14px; color: var(--primary); display: block;">Competitive Pricing</strong>
-                  <p style="font-size: 13.5px; color: var(--text-muted); margin: 2px 0 0 0;">Enjoy affordable rates with
+                  <strong>Competitive Pricing</strong>
+                  <p>Enjoy affordable rates with
                     no hidden charges. We provide transparent pricing and flexible payment options.</p>
                 </div>
               </div>
 
-              <div style="display: flex; gap: 12px;">
-                <i class="fas fa-shield-alt" style="color: var(--accent); font-size: 18px; margin-top: 3px;"></i>
+              <div class="outstation-benefit">
+                <i class="fas fa-shield-alt"></i>
                 <div>
-                  <strong style="font-size: 14px; color: var(--primary); display: block;">Reliable Service</strong>
-                  <p style="font-size: 13px; color: var(--text-muted); margin: 2px 0 0 0;">With Shivaputhra Travels
+                  <strong>Reliable Service</strong>
+                  <p>With Shivaputhra Travels
                     Chennai, you can rely on punctuality and reliability. We prioritize customer satisfaction.</p>
                 </div>
               </div>
 
-              <div style="display: flex; gap: 12px;">
-                <i class="fas fa-headset" style="color: var(--accent); font-size: 18px; margin-top: 3px;"></i>
+              <div class="outstation-benefit">
+                <i class="fas fa-headset"></i>
                 <div>
-                  <strong style="font-size: 14px; color: var(--primary); display: block;">Customer Support</strong>
-                  <p style="font-size: 13px; color: var(--text-muted); margin: 2px 0 0 0;">Our dedicated customer
+                  <strong>Customer Support</strong>
+                  <p>Our dedicated customer
                     support team is available round-the-clock to assist you with any queries or assistance you may need
                     during your trip.</p>
                 </div>
               </div>
             </div>
-          </div>
+          </section>
 
-          <!-- Find Perfect Trip CTA Box -->
-          <div
-            style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); border-radius: 16px; padding: 28px; color: #ffffff; display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow-sm);">
+          <section class="outstation-quote" aria-labelledby="outstation-quote-title">
+            <img src="../images/outstation/hill-highway-small.webp" alt="" width="720" height="402" loading="lazy">
             <div>
-              <span
-                style="color: var(--accent); font-weight: 800; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;">South
+              <span class="outstation-kicker">South
                 India Outstation Cabs</span>
-              <h3 class="brand-font" style="font-size: 22px; color: #ffffff; margin: 6px 0 14px;">Find the Perfect
-                Outstation Trip</h3>
-              <p style="font-size: 13.5px; color: #cbd5e1; line-height: 1.65; margin-bottom: 16px;">
+              <h2 class="brand-font" id="outstation-quote-title">Find the Perfect
+                Outstation Trip</h2>
+              <p>
                 Ready to explore Tamil Nadu and beyond? Find the perfect ride with our affordable car rentals from
                 Chennai. Let us handle the driving while you relax and enjoy the journey. Whether it's a weekend getaway
                 from Chennai or a longer trip, we've got you covered. From bustling cities to serene beaches and ancient
@@ -543,16 +517,15 @@
               </p>
             </div>
             <div>
-              <button class="btn btn-whatsapp" style="width: 100%; padding: 14px; font-size: 15px;"
+              <button class="btn btn-whatsapp"
                 onclick="openDirectWhatsApp('Outstation Tamil Nadu Adventure Quote')">
-                <i class="fab fa-whatsapp" style="font-size: 18px;"></i> Get a Free Quote Today
+                <i class="fab fa-whatsapp"></i> Get a Free Quote Today
               </button>
             </div>
-          </div>
+          </section>
         </div>
 
       </div>
-    </section>
   </div>
   </main>
 
@@ -579,7 +552,7 @@
 
         <!-- Navigation Links Column -->
         <div class="footer-col">
-          <h3>Navigation</h3>
+          <h3>Quick Links</h3>
           <ul class="footer-links">
             <li><a href="../index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
             <li><a href="local-rental-chennai.html"><i class="fas fa-chevron-right"></i> Cab Rental</a></li>
@@ -588,7 +561,7 @@
             <li><a href="temple-tour-packages-chennai.html"><i class="fas fa-chevron-right"></i> Temple Tour Packages</a></li>
             <li><a href="urbania-rental-chennai.html"><i class="fas fa-chevron-right"></i> Urbania Rental</a></li>
             <li><a href="holiday-tour-packages-chennai.html"><i class="fas fa-chevron-right"></i> Holiday Tours</a></li>
-            <li><a href="outstation-cab-packages-chennai.html"><i class="fas fa-chevron-right"></i> Outstation</a></li>
+            <li><a href="outstation-cab-packages-chennai.html" aria-current="page"><i class="fas fa-chevron-right"></i> Outstation</a></li>
             <li><a href="corporate-car-rental-chennai.html"><i class="fas fa-chevron-right"></i> Corporate Bookings</a></li>
             <li><a href="about-us.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
             <li><a href="contact-us.html"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
@@ -611,7 +584,7 @@
 
         <!-- Contact & Booking Card Column -->
         <div class="footer-col">
-          <h4>Office</h4>
+          <h4>Get in Touch</h4>
           <div class="footer-contact-card">
             <div class="footer-contact-item" style="margin-bottom: 12px;">
               <i class="fas fa-building" style="color: var(--accent);"></i>
@@ -645,7 +618,7 @@
 
       <!-- Copyright Bar -->
       <div class="copyright-bar">
-        <div>Â© 2026 Shivaputhra Travels. All Rights Reserved.</div>
+        <div>&copy; 2026 Shivaputhra Travels. All Rights Reserved.</div>
         <div style="color: #94a3b8;">Porur, Chennai - 600122 | Licensed & Registered Fleet Operator</div>
       </div>
     </div>

@@ -1,0 +1,523 @@
+.temple-tours-page {
+  --primary: #102a35;
+  --accent: #965000;
+  --temple-tours-teal: #003f43;
+  --temple-tours-tropical: #075b5b;
+  --temple-tours-gold: #f5b82e;
+  --temple-tours-cream: #fff5e8;
+  --temple-tours-paper: #fdf8f1;
+  --temple-tours-line: #eadfd3;
+  --temple-tours-shadow: 0 5px 16px rgb(16 42 53 / 9%);
+  background: var(--temple-tours-paper);
+  color: var(--primary);
+}
+
+.temple-tours-page :focus-visible {
+  outline: 3px solid #bc7500;
+  outline-offset: 2px;
+}
+
+.temple-tours-page .container {
+  padding-inline: clamp(16px, 3vw, 34px);
+}
+
+/* Footer and small-screen layout */
+.temple-tours-page footer {
+  background: linear-gradient(145deg, var(--temple-tours-teal), #002e34) !important;
+  padding: clamp(34px, 4.4vw, 62px) 0 22px !important;
+}
+
+.temple-tours-page footer > .container { max-width: 1280px; }
+
+.temple-tours-page .footer-grid {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr) minmax(0, 1.1fr) minmax(0, 1.5fr);
+  gap: clamp(28px, 3.3vw, 48px);
+  margin-bottom: clamp(26px, 3vw, 42px);
+}
+
+.temple-tours-page .footer-logo-img { height: 54px; }
+
+.temple-tours-page .footer-col h3,
+.temple-tours-page .footer-col h4 {
+  color: #ffdb80;
+  margin: 0 0 16px;
+}
+
+.temple-tours-page .footer-brand-desc,
+.temple-tours-page .footer-temple-tours-item,
+.temple-tours-page .copyright-bar {
+  color: #fff;
+}
+
+.temple-tours-page .footer-links li { margin-bottom: 11px; }
+
+.temple-tours-page .footer-links [aria-current="page"] { color: #ffdb80; }
+
+.temple-tours-page .footer-temple-tours-card {
+  background: rgb(255 255 255 / 4%);
+  border: 1px solid rgb(255 255 255 / 22%);
+  padding: clamp(14px, 1.6vw, 22px);
+  box-shadow: none;
+  min-width: 0;
+}
+
+.temple-tours-page .footer-temple-tours-item {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  margin-bottom: 14px;
+}
+
+.temple-tours-page .footer-temple-tours-item a { overflow-wrap: anywhere; }
+
+.temple-tours-page .copyright-bar {
+  flex-wrap: wrap;
+  padding-top: 18px;
+  border-top: 1px solid rgb(255 255 255 / 28%);
+}
+
+@media (max-width: 991px) {
+  .temple-tours-page .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .temple-tours-page footer { padding-bottom: 75px !important; }
+
+  .temple-tours-page .mobile-floating-actions {
+    display: flex;
+    left: 50%;
+    right: auto;
+    bottom: 12px;
+    transform: translateX(-50%);
+    gap: 8px;
+    z-index: 900;
+  }
+
+  .temple-tours-page .mobile-fab {
+    position: relative;
+    inset: auto;
+    width: 44px;
+    height: 44px;
+    font-size: 19px;
+    box-shadow: var(--temple-tours-shadow);
+  }
+
+  .temple-tours-page .mobile-fab::before { display: none; }
+  .temple-tours-page .mobile-fab-call { background: var(--temple-tours-tropical); }
+  .temple-tours-page .mobile-fab-whatsapp { background: #25d366; color: #002e34; }
+}
+
+/* Contact hero */
+.temple-tours-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #002e34;
+  color: #fff;
+}
+
+.temple-tours-hero-photo {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 70%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 66% 61%;
+  mask-image: linear-gradient(90deg, transparent, #000 45%);
+  z-index: -2;
+}
+
+.temple-tours-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #002e34 24%, rgb(0 46 52 / 88%) 37%, transparent 68%);
+}
+
+.temple-tours-hero-copy {
+  padding-block: clamp(34px, 4vw, 60px) clamp(60px, 6.5vw, 90px);
+}
+
+.temple-tours-established {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .065em;
+  text-transform: uppercase;
+}
+
+.temple-tours-hero .temple-tours-established {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #474829;
+  color: #ffdb80;
+  line-height: 1.4;
+}
+
+.temple-tours-hero h1 {
+  max-width: 17em;
+  color: #fff;
+  font-size: clamp(30px, 4.2vw, 57px);
+  font-weight: 700;
+  line-height: 1.12;
+  margin-block: 11px 16px;
+  text-wrap: balance;
+  text-shadow: 0 2px 12px rgb(0 46 52 / 35%);
+}
+
+.temple-tours-hero h1 span {
+  color: var(--temple-tours-gold);
+  font: inherit;
+  display: inline-block;
+}
+
+.temple-tours-hero p {
+  font-size: clamp(14px, 1.25vw, 17px);
+  line-height: 1.65;
+  max-width: 54ch;
+}
+
+.temple-tours-wave {
+  position: absolute;
+  inset: auto 0 -1px;
+  width: 100%;
+  height: clamp(27px, 4.5vw, 64px);
+  pointer-events: none;
+}
+
+.temple-tours-hero h1 { margin-bottom: 14px; }
+.temple-tours-hero h1 span { display: block; }
+.temple-tours-hero p { max-width: 47ch; }
+.temple-tours-hero-copy { padding-bottom: clamp(74px, 7vw, 104px); }
+.temple-tours-established a:hover { text-decoration: underline; }
+
+.temple-tours-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 17px;
+}
+
+.temple-tours-page .temple-tours-actions .btn,
+.temple-tours-page .pkg-footer .btn {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.temple-tours-page .temple-tours-actions button,
+.temple-tours-page .pkg-footer button {
+  background: #25d366;
+  color: #002e34;
+}
+
+.temple-tours-page .temple-tours-actions a {
+  background: var(--temple-tours-teal);
+  border: 1px solid #ffdb80;
+  color: #fff;
+}
+
+.temple-tours-page .temple-tours-actions .btn:hover,
+.temple-tours-page .pkg-footer .btn:hover { filter: brightness(.94); }
+
+.temple-tours-highlights {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 1.6vw, 18px);
+  margin-top: -42px;
+}
+
+.temple-tours-page .temple-tours-highlights .trust-pill {
+  min-width: 0;
+  padding: 12px;
+  gap: 10px;
+  border: 1px solid var(--temple-tours-line);
+  border-radius: 13px;
+  background: #fffdfa;
+  color: var(--primary);
+  box-shadow: var(--temple-tours-shadow);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.temple-tours-highlights > div > i,
+.temple-tours-related-grid a > div > div {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 10px;
+  background: #ffedcb;
+  color: var(--accent);
+  font-size: 17px;
+}
+
+.temple-tours-highlights strong,
+.temple-tours-highlights span { display: block; }
+
+.temple-tours-highlights span {
+  margin-top: 3px;
+  font-size: 12px;
+  color: #475569;
+}
+
+.temple-tours-section { padding-top: clamp(36px, 4.5vw, 65px); }
+
+.temple-tours-page .section-head {
+  text-align: center;
+  margin-bottom: clamp(17px, 2.1vw, 28px);
+}
+
+.temple-tours-page .section-head h2,
+.temple-tours-cta h2 {
+  font-size: clamp(24px, 2.8vw, 37px);
+  line-height: 1.23;
+  text-wrap: balance;
+}
+
+.temple-tours-page .section-head p,
+.temple-tours-cta p {
+  max-width: 72ch;
+  margin: 7px auto 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.temple-tours-page .section-head p,
+.temple-tours-page .pkg-body > p,
+.temple-tours-tirupati p { color: #475569; }
+
+.temple-tours-page .section-head .sub-title,
+.temple-tours-kicker {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+
+.temple-tours-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 16px;
+}
+
+.temple-tours-filters button {
+  min-height: 44px;
+  padding: 7px 14px;
+  border: 1px solid var(--temple-tours-line);
+  border-radius: 999px;
+  background: #fffdfa;
+  color: var(--primary);
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.temple-tours-filters button:hover { border-color: var(--accent); }
+
+.temple-tours-filters button[aria-pressed="true"] {
+  background: var(--temple-tours-teal);
+  border-color: var(--temple-tours-teal);
+  color: #fff;
+}
+
+.temple-tours-status {
+  text-align: center;
+  font-size: 13px;
+  color: #475569;
+}
+
+.temple-tours-status:not(:empty) { margin-bottom: 13px; }
+
+.temple-tours-page .packages-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1.7vw, 22px);
+}
+
+.temple-tours-page .pkg-card[hidden] { display: none; }
+
+.temple-tours-page .pkg-card,
+.temple-tours-related-grid > a {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--temple-tours-line);
+  background: #fffdfa;
+  border-radius: 14px;
+  box-shadow: var(--temple-tours-shadow);
+}
+
+.temple-tours-page .pkg-card:hover { transform: translateY(-2px); }
+.temple-tours-page .pkg-card:hover img { transform: none; }
+
+.temple-tours-page .pkg-img-wrap {
+  height: auto;
+  aspect-ratio: 1.75;
+  background: var(--temple-tours-cream);
+}
+
+.temple-tours-page .pkg-img-wrap:has(.temple-image-loading) {
+  background: var(--temple-tours-cream) url('../images/outstation/temple.webp') center / cover;
+}
+
+.temple-tours-page .temple-image-loading { opacity: 0; }
+
+.temple-tours-page .pkg-img-badge {
+  max-width: calc(100% - 22px);
+  border-radius: 999px;
+  background: var(--temple-tours-gold);
+  color: #382500;
+  box-shadow: none;
+}
+
+.temple-tours-page .pkg-body {
+  padding: clamp(13px, 1.4vw, 19px);
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.temple-tours-page .pkg-duration { margin: 0; }
+.temple-tours-page .pkg-title {
+  font-size: clamp(16px, 1.4vw, 20px);
+  margin: 0;
+  line-height: 1.28;
+}
+
+.temple-tours-tirupati h3 { margin: 4px 0 6px !important; }
+
+.temple-tour-details {
+  background: #fff9ef;
+  border: 1px solid var(--temple-tours-line);
+  border-radius: 8px;
+}
+
+.temple-tour-details summary {
+  min-height: 42px;
+  padding: 10px 11px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.temple-tour-details .pkg-features {
+  padding: 1px 11px 10px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.temple-tour-details .pkg-features li {
+  display: block;
+  position: relative;
+  padding-left: 19px;
+}
+
+.temple-tour-details .pkg-features li i {
+  position: absolute;
+  left: 0;
+  top: .34em;
+}
+
+.temple-tours-page .pkg-footer {
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 9px;
+  border-color: var(--temple-tours-line);
+}
+
+.temple-tours-tirupati .btn {
+  margin-top: auto;
+  min-height: 44px;
+  color: var(--primary);
+  background: #ffedcb;
+  font-size: 13px;
+}
+
+.temple-tours-page .temple-tours-custom {
+  background: #fff5e8;
+  border-color: var(--temple-tours-gold);
+}
+
+.temple-tours-gallery .happy-clients-section { margin-block: 0; }
+
+.temple-tours-page .faq-accordion-container { max-width: 920px; margin-inline: auto; }
+.temple-tours-page .faq-item.active { border-color: var(--temple-tours-gold); }
+.temple-tours-page .faq-item.active .faq-chevron { transform: rotate(180deg); }
+
+.temple-tours-related-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 25px);
+}
+
+.temple-tours-related-grid > a {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 17px;
+}
+
+.temple-tours-related-grid a > div { display: flex; align-items: center; gap: 10px; }
+.temple-tours-related-grid h3 { font-size: 16px; }
+.temple-tours-related-grid p { color: #475569; font-size: 13px; }
+.temple-tours-related-grid span { color: var(--accent); margin-top: auto; font-size: 13px; font-weight: 800; }
+.temple-tours-related-grid a:hover span { text-decoration: underline; }
+
+.temple-tours-cta-shell { padding-block: clamp(28px, 4vw, 53px); }
+
+.temple-tours-cta {
+  padding: clamp(22px, 3.7vw, 48px);
+  border-radius: 17px;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(90deg, rgb(0 63 67 / 48%), #003f43 45%),
+    url('../images/outstation/hill-highway-small.webp') center 55% / cover;
+}
+
+.temple-tours-cta h2 { color: #fff; }
+.temple-tours-cta .temple-tours-actions { justify-content: center; }
+
+@media (max-width: 1359px) {
+  .temple-tours-page .packages-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 900px) {
+  .temple-tours-page .packages-grid,
+  .temple-tours-highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 650px) {
+  .temple-tours-hero-photo {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: clamp(170px, 49vw, 280px);
+    object-position: 63% 49%;
+    mask-image: linear-gradient(#000 65%, transparent);
+  }
+
+  .temple-tours-hero::before { display: none; }
+  .temple-tours-hero-copy { padding-block: 9px 63px; }
+  .temple-tours-highlights { margin-top: -26px; }
+  .temple-tours-page .temple-tours-highlights .trust-pill { flex-direction: column; align-items: flex-start; }
+  .temple-tours-page .packages-grid,
+  .temple-tours-related-grid { grid-template-columns: minmax(0, 1fr); }
+  .temple-tours-page .pkg-footer .btn { width: 100%; }
+  .temple-tours-actions .btn { flex: 1 1 155px; }
+}
+
+@media (max-width: 480px) {
+  .temple-tours-page .footer-grid { grid-template-columns: minmax(0, 1fr) !important; }
+}

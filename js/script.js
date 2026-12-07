@@ -363,15 +363,17 @@ if (slides.length > 0 && textBlocks.length > 0) {
 function toggleMobileMenu(isOpen) {
   const drawer = document.getElementById('side-drawer');
   const overlay = document.getElementById('drawer-overlay');
-  if (isOpen) {
-    drawer.classList.add('active');
-    overlay.classList.add('active');
-    document.body.style.overflow = 'hidden';
-  } else {
-    drawer.classList.remove('active');
-    overlay.classList.remove('active');
-    document.body.style.overflow = '';
-  }
+  const menuButton = document.querySelector('.mobile-menu-btn');
+  if (!drawer || !overlay || !menuButton) return;
+
+  const returnFocus = !isOpen && drawer.contains(document.activeElement);
+  drawer.classList.toggle('active', isOpen);
+  overlay.classList.toggle('active', isOpen);
+  drawer.inert = !isOpen;
+  menuButton.setAttribute('aria-expanded', String(isOpen));
+  document.body.style.overflow = isOpen ? 'hidden' : '';
+  if (isOpen) drawer.querySelector('.drawer-close-btn').focus();
+  else if (returnFocus) menuButton.focus();
 }
 
 function toggleMobileSubmenu(e) {
@@ -381,7 +383,8 @@ function toggleMobileSubmenu(e) {
     const target = e.currentTarget || e.target;
     const parentDropdown = target.closest ? target.closest('.drawer-item-dropdown') : null;
     if (parentDropdown) {
-      parentDropdown.classList.toggle('open');
+      const isOpen = parentDropdown.classList.toggle('open');
+      target.setAttribute('aria-expanded', String(isOpen));
       return;
     }
   }
@@ -399,6 +402,16 @@ function handleDrawerNav(pageId) {
 // Close drawer on Escape key press
 document.addEventListener('keydown', function(e) {
   if (e.key === 'Escape') {
+    toggleMobileMenu(false);
+  }
+  if (e.key === ' ' && e.target.matches('.drawer-item-dropdown > [role="button"]')) {
+    e.preventDefault();
+    e.target.click();
+  }
+});
+
+window.matchMedia('(min-width: 992px)').addEventListener('change', event => {
+  if (event.matches && document.getElementById('side-drawer')?.classList.contains('active')) {
     toggleMobileMenu(false);
   }
 });
@@ -1079,7 +1092,7 @@ if (document.readyState === 'loading') {
 let currentUrbaniaSlide = 0;
 let urbaniaAutoTimer = null;
 
-function setUrbaniaSlide(index) {
+function setUrbaniaSlide(index, revealThumbnail = false) {
   const sliders = document.querySelectorAll('.urbania-slider-wrapper');
   if (!sliders.length) return;
 
@@ -1100,13 +1113,25 @@ function setUrbaniaSlide(index) {
   allThumbStrips.forEach(strip => {
     const thumbs = strip.querySelectorAll('.urbania-thumb-btn');
     thumbs.forEach((t, idx) => {
-      t.classList.toggle('active', idx === currentUrbaniaSlide);
+      const selected = idx === currentUrbaniaSlide;
+      t.classList.toggle('active', selected);
+      t.setAttribute('aria-pressed', String(selected));
     });
+
+    const selectedThumb = thumbs[currentUrbaniaSlide];
+    if (!revealThumbnail || !selectedThumb || strip.scrollWidth <= strip.clientWidth) return;
+
+    // Reveal the selected thumbnail without scrolling the page or moving focus.
+    const stripBounds = strip.getBoundingClientRect();
+    const thumbBounds = selectedThumb.getBoundingClientRect();
+    const leftOverflow = Math.min(0, thumbBounds.left - stripBounds.left);
+    const rightOverflow = Math.max(0, thumbBounds.right - stripBounds.right);
+    strip.scrollBy({ left: leftOverflow + rightOverflow });
   });
 }
 
 function moveUrbaniaSlide(dir) {
-  setUrbaniaSlide(currentUrbaniaSlide + dir);
+  setUrbaniaSlide(currentUrbaniaSlide + dir, true);
   startUrbaniaAutoTimer();
 }
 
@@ -1117,10 +1142,25 @@ function startUrbaniaAutoTimer() {
   }, 4000);
 }
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', () => {
-    startUrbaniaAutoTimer();
-  });
-} else {
+function initUrbaniaShowcase() {
+  const gallery = document.querySelector('.urbania-slider-wrapper');
+  if (!gallery) return;
+
+  const slides = [...gallery.querySelectorAll('.urbania-slide')];
+  currentUrbaniaSlide = Math.max(0, slides.findIndex(slide => slide.classList.contains('active')));
   startUrbaniaAutoTimer();
+
+  const showcase = gallery.closest('.urbania-showcase');
+  const shortcuts = document.querySelector('.urbania-rental .mobile-floating-actions');
+  if (showcase && shortcuts) {
+    new IntersectionObserver(([entry]) => {
+      shortcuts.toggleAttribute('data-showcase-visible', entry.isIntersecting);
+    }).observe(showcase);
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initUrbaniaShowcase);
+} else {
+  initUrbaniaShowcase();
 }

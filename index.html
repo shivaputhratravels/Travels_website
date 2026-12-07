@@ -68,7 +68,7 @@
   <noscript>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cinzel:wght@600;700;800&family=Oregano:ital@0;1&display=swap" rel="stylesheet">
   </noscript>
-  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1542296332-2e4473faf563?auto=format&fit=crop&w=1200&q=75" fetchpriority="high">
+  <link rel="preload" as="image" href="images/hero/chennai_central_hero.jpg" fetchpriority="high">
 
   <link rel="stylesheet" href="css/style.css">
 
@@ -516,7 +516,7 @@
   </div>
 
 
-  <header>
+  <header class="site-header">
     <div class="container nav-container">
       <div class="logo-wrapper" style="cursor: pointer;" title="Shivaputhra Travels">
         <a href="index.html" style="display: block; text-decoration: none;">
@@ -526,7 +526,7 @@
 
       <!-- Desktop Links -->
       <ul class="nav-links">
-        <li><a href="index.html" id="nav-home" class="active"><i class="fas fa-home" style="font-size: 13px;"></i> Home</a></li>
+        <li><a href="index.html" id="nav-home" class="active" aria-current="page"><i class="fas fa-home" style="font-size: 13px;"></i> Home</a></li>
         <li><a href="pages/urbania-rental-chennai.html" id="nav-urbania" ><i class="fas fa-crown" style="font-size: 13px;"></i> Urbania Rental</a></li>
 
         <li class="nav-item-dropdown">
@@ -583,7 +583,7 @@
       </div>
 
       <!-- Mobile Hamburger Button -->
-      <button class="mobile-menu-btn" onclick="toggleMobileMenu(true)" aria-label="Open Navigation Menu">
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu(true)" aria-label="Open Navigation Menu" aria-controls="side-drawer" aria-expanded="false">
         <i class="fas fa-bars"></i>
       </button>
     </div>
@@ -591,7 +591,7 @@
 
   <!-- Mobile Side Drawer & Backdrop Overlay -->
   <div class="side-drawer-overlay" id="drawer-overlay" onclick="toggleMobileMenu(false)"></div>
-  <aside class="side-drawer" id="side-drawer">
+  <aside class="side-drawer" id="side-drawer" aria-label="Mobile navigation" inert>
     <div class="drawer-header">
       <div style="cursor: pointer;" title="Shivaputhra Travels">
         <a href="index.html" style="display: block; text-decoration: none;">
@@ -604,11 +604,11 @@
     </div>
 
     <ul class="drawer-links">
-      <li><a href="index.html" id="drawer-home" class="active"><i class="fas fa-home" style="color: var(--accent);"></i> Home</a></li>
+      <li><a href="index.html" id="drawer-home" class="active" aria-current="page"><i class="fas fa-home" style="color: var(--accent);"></i> Home</a></li>
       <li><a href="pages/urbania-rental-chennai.html" id="drawer-urbania" ><i class="fas fa-crown" style="color: var(--accent);"></i> Urbania Rental</a></li>
 
       <li class="drawer-item-dropdown" id="drawer-dropdown-cab">
-        <a href="javascript:void(0)" onclick="toggleMobileSubmenu(event)" id="drawer-cab-rental" role="button" aria-expanded="false" aria-label="Toggle Cab Rental Submenu"  style="cursor: pointer;">
+        <a href="javascript:void(0)" onclick="toggleMobileSubmenu(event)" id="drawer-cab-rental" role="button" aria-controls="drawer-submenu-cab" aria-expanded="false" aria-label="Toggle Cab Rental Submenu"  style="cursor: pointer;">
           <i class="fas fa-taxi" style="color: var(--accent);"></i>
           <span>Cab Rental</span>
           <i class="fas fa-chevron-down drawer-chevron" style="margin-left: auto; font-size: 11px; transition: transform 0.3s ease;"></i>
@@ -628,7 +628,7 @@
       </li>
 
       <li class="drawer-item-dropdown" id="drawer-dropdown-packages">
-        <a href="javascript:void(0)" onclick="toggleMobileSubmenu(event)" id="drawer-packages" role="button" aria-expanded="false" aria-label="Toggle Tour Packages Submenu"  style="cursor: pointer;">
+        <a href="javascript:void(0)" onclick="toggleMobileSubmenu(event)" id="drawer-packages" role="button" aria-controls="drawer-submenu-packages" aria-expanded="false" aria-label="Toggle Tour Packages Submenu"  style="cursor: pointer;">
           <i class="fas fa-map-marked-alt" style="color: var(--accent);"></i>
           <span>Tour Packages</span>
           <i class="fas fa-chevron-down drawer-chevron" style="margin-left: auto; font-size: 11px; transition: transform 0.3s ease;"></i>
@@ -677,172 +677,308 @@
     <div class="hero-slider-wrapper">
 
       <!-- 4 Synced Background Images -->
-      <!-- 1. Airport Transfers: Modern Airport Runway & Terminal -->
-      <div class="hero-slide active-slide"
-        style="background-image: url('https://images.unsplash.com/photo-1542296332-2e4473faf563?auto=format&fit=crop&w=1200&q=75');">
+      <!-- 1. Local Chennai City Rental: Split Warm Cream + Chennai Central Heritage Station -->
+      <div class="hero-slide hero-slide-split active-slide">
+        <div class="hero-split-bg-photo" style="background-image: url('images/hero/chennai_central_hero.jpg');" aria-hidden="true"></div>
+        <div class="hero-split-cream-fade" aria-hidden="true"></div>
+        <!-- Subtle Palm Frond Top-Left & Birds -->
+        <svg class="hero-split-palm" viewBox="0 0 180 180" aria-hidden="true">
+          <path d="M-10,0 Q70,25 130,5 Q75,45 -10,28 Z" fill="#075b5b" opacity="0.22"></path>
+          <path d="M-10,18 Q85,68 150,42 Q90,85 -10,50 Z" fill="#075b5b" opacity="0.26"></path>
+          <path d="M-10,38 Q65,105 115,98 Q68,122 -10,80 Z" fill="#075b5b" opacity="0.20"></path>
+          <path d="M-10,55 Q40,120 70,145 Q35,130 -10,95 Z" fill="#075b5b" opacity="0.16"></path>
+        </svg>
+        <svg class="hero-split-birds" viewBox="0 0 120 60" aria-hidden="true">
+          <path d="M10,32 Q16,25 22,32 Q28,25 34,32 Q28,29 22,34 Q16,29 10,32 Z" fill="#003f43" opacity="0.45"></path>
+          <path d="M48,16 Q56,7 64,16 Q72,7 80,16 Q72,12 64,19 Q56,12 48,16 Z" fill="#003f43" opacity="0.55"></path>
+          <path d="M34,42 Q39,37 44,42 Q49,37 54,42 Q49,39 44,44 Q39,39 34,42 Z" fill="#003f43" opacity="0.40"></path>
+        </svg>
       </div>
-      <!-- 2. Temple Tour: South Indian Temple Gopuram -->
-      <div class="hero-slide"
-        style="background-image: url('https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1600&q=80');">
+      <!-- 2. Temple Tour: Split Warm Cream + South Indian Dravidian Temple Gopuram -->
+      <div class="hero-slide hero-slide-split">
+        <div class="hero-split-bg-photo" style="background-image: url('images/hero/temple_tour_hero.jpg');" aria-hidden="true"></div>
+        <div class="hero-split-cream-fade" aria-hidden="true"></div>
       </div>
-      <!-- 3. Holiday Package: Munnar / Western Ghats Hills -->
-      <div class="hero-slide"
-        style="background-image: url('https://images.unsplash.com/photo-1593692716621-1e228b0a9224?fm=jpg&q=75&w=1200&auto=format&fit=crop');">
+      <!-- 3. Holiday Package: Split Deep Ocean Teal + Misty Western Ghats & White MPV -->
+      <div class="hero-slide hero-slide-teal-split">
+        <div class="hero-teal-bg-photo" style="background-image: url('images/hero/holiday_hill_hero.jpg');" aria-hidden="true"></div>
+        <div class="hero-teal-fade" aria-hidden="true"></div>
       </div>
-      <!-- 4. Local Chennai City: Chennai City Landmark -->
-      <div class="hero-slide"
-        style="background-image: url('https://img.magnific.com/premium-photo/1014206101_957982-1029.jpg?semt=ais_hybrid&w=740&q=80');">
+      <!-- 4. Airport Transfers: Split Deep Ocean Teal + Chennai International Airport Terminal & Aircraft -->
+      <div class="hero-slide hero-slide-teal-split">
+        <div class="hero-teal-bg-photo" style="background-image: url('images/hero/airport_terminal_hero.jpg');" aria-hidden="true"></div>
+        <div class="hero-teal-fade" aria-hidden="true"></div>
       </div>
 
       <div class="hero-overlay"></div>
 
       <div class="hero-inner-content">
 
-        <!-- Prominent Brand Headline in Signature Script Logo Typography -->
+        <!-- Prominent Brand Headline in Signature Script Logo Typography (for Slides 2-4) -->
         <div class="hero-top-brand-wrap">
           <span class="hero-top-brand">Shivaputhra Travels</span>
         </div>
 
-        <!-- Slide 1: Airport Transfers (First Slide) -->
-        <div class="hero-text-block active-text">
-          <div class="trust-tag-strip">
-            <span class="tag-item" style="color: var(--accent-gold);"><i class="fas fa-plane-departure"></i><span
-                class="tag-text">24/7 AIRPORT<br>TRANSFERS</span></span>
-            <span class="tag-bullet">•</span>
-            <span class="tag-item"><i class="fas fa-clock"></i><span class="tag-text">ZERO DELAY<br>GUARANTEE</span></span>
-            <span class="tag-bullet">•</span>
-            <span class="tag-item" style="color: var(--whatsapp);"><i class="fas fa-shield-alt"></i><span
-                class="tag-text">FLIGHT TRACKING<br>& MEET-GREET</span></span>
+        <!-- Slide 1: Local Chennai City Rental (Redesigned Split Layout) -->
+        <div class="hero-text-block hero-split-block active-text">
+          <div class="hero-split-brand">
+            <img src="images/brand/logo.png" alt="Shivaputhra Travels" class="hero-split-logo" width="190" height="66" />
+            <div class="hero-split-tagline-wrap">
+              <span class="hero-split-tagline-line"></span>
+              <span class="hero-split-tagline">EVERY MILE, A NEW MEMORY</span>
+              <span class="hero-split-tagline-line"></span>
+            </div>
           </div>
-          <h1 class="brand-font">
-            Luxury Cabs, Tour Packages & Force Urbania Rental Chennai
+
+          <h1 class="brand-font hero-split-title">
+            Local Chennai<br><span class="hero-split-accent">City Rental</span>
           </h1>
-          <p>
-            Punctual chauffeur-driven pickups and drops for Chennai International & Domestic Airport (MAA). Real-time
-            flight monitoring, doorstep pickup, and transparent fixed pricing.
-          </p>
-          <div class="hero-btn-group">
-            <button class="btn btn-accent" onclick="window.location.href='pages/local-rental-chennai.html'">
-              <i class="fas fa-plane-departure"></i> Book Airport Cab
-            </button>
-            <button class="btn btn-whatsapp" onclick="openDirectWhatsApp('Airport Transfer Booking Enquiry')">
-              <i class="fab fa-whatsapp"></i> WhatsApp Quote
-            </button>
-          </div>
-        </div>
 
-        <!-- Slide 2: Temple Tour Packages -->
-        <div class="hero-text-block">
-          <div class="trust-tag-strip">
-            <span class="tag-item" style="color: var(--accent-gold);"><i class="fas fa-om"></i><span
-                class="tag-text">DEVOTIONAL<br>PILGRIMAGES</span></span>
-            <span class="tag-bullet">•</span>
-            <span class="tag-item"><i class="fas fa-ticket-alt"></i><span class="tag-text">TIRUPATI<br>VIP
-                DARSHAN</span></span>
-            <span class="tag-bullet">•</span>
-            <span class="tag-item" style="color: var(--whatsapp);"><i class="fas fa-pray"></i><span
-                class="tag-text">AARUPADAI<br>VEEDU</span></span>
-          </div>
-          <h2 class="brand-font">
-            Temple Tour Packages
-          </h2>
-          <p>
-            Peaceful family pilgrimages to Tirupati, Navagraha, Thiruvannamalai, and Sabarimala with senior-citizen
-            assistance and experienced chauffeurs.
+          <p class="hero-split-desc">
+            Reliable chauffeur-driven cars for family functions, business travel, shopping, and sightseeing across Chennai.
           </p>
-          <div class="hero-btn-group">
-            <a href="pages/temple-tour-packages-chennai.html" class="btn btn-accent"><i class="fas fa-gopuram"></i> View Temple Packages</a>
-            <button class="btn btn-whatsapp" onclick="openDirectWhatsApp('Temple Tour Packages Enquiry')">
-              <i class="fab fa-whatsapp"></i> WhatsApp Quote
-            </button>
-          </div>
-        </div>
 
-        <!-- Slide 3: Holiday Packages & Hill Escapes -->
-        <div class="hero-text-block">
-          <div class="trust-tag-strip">
-            <span class="tag-item" style="color: var(--accent-gold);"><i class="fas fa-mountain"></i><span
-                class="tag-text">SCENIC<br>GETAWAYS</span></span>
-            <span class="tag-bullet">•</span>
-            <span class="tag-item"><i class="fas fa-tree"></i><span class="tag-text">OOTY &<br>KODAIKANAL</span></span>
-            <span class="tag-bullet">•</span>
-            <span class="tag-item" style="color: var(--whatsapp);"><i class="fas fa-umbrella-beach"></i><span
-                class="tag-text">PONDICHERRY<br>ECR</span></span>
+          <div class="hero-split-badges">
+            <div class="hero-split-badge">
+              <span class="hero-badge-icon"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></span>
+              <span class="hero-badge-label">Within<br>Chennai</span>
+            </div>
+            <div class="hero-split-badge">
+              <span class="hero-badge-icon"><i class="fas fa-clock" aria-hidden="true"></i></span>
+              <span class="hero-badge-label">5 &amp; 10 Hrs<br>Packages</span>
+            </div>
+            <div class="hero-split-badge">
+              <span class="hero-badge-icon"><i class="fas fa-home" aria-hidden="true"></i></span>
+              <span class="hero-badge-label">Doorstep<br>Pickup</span>
+            </div>
           </div>
-          <h2 class="brand-font">
-            Holiday Packages & Hill Escapes
-          </h2>
-          <p>
-            All-inclusive leisure tours covering fuel, permit, parking, and toll fees with drivers experienced in
-            mountain hairpin turns.
-          </p>
-          <div class="hero-btn-group">
-            <a href="pages/holiday-tour-packages-chennai.html" class="btn btn-accent">
-              <i class="fas fa-compass"></i> View Holiday Packages
+
+          <div class="hero-btn-group hero-split-ctas">
+            <a href="pages/local-rental-chennai.html" class="btn hero-btn-primary">
+              <i class="fas fa-car" aria-hidden="true"></i> Explore Local Rentals <i class="fas fa-arrow-right hero-btn-arrow" aria-hidden="true"></i>
             </a>
-            <button class="btn btn-whatsapp" onclick="openDirectWhatsApp('Holiday Packages Enquiry')">
-              <i class="fab fa-whatsapp"></i> WhatsApp Quote
+            <button type="button" class="btn hero-btn-secondary" onclick="openDirectWhatsApp('Local Chennai City Rental Enquiry')">
+              <i class="fab fa-whatsapp" aria-hidden="true"></i> Book City Car
             </button>
           </div>
         </div>
 
-        <!-- Slide 4: Local Chennai City Rental -->
-        <div class="hero-text-block">
-          <div class="trust-tag-strip">
-            <span class="tag-item" style="color: var(--accent-gold);"><i class="fas fa-city"></i><span
-                class="tag-text">WITHIN<br>CHENNAI</span></span>
-            <span class="tag-bullet">•</span>
-            <span class="tag-item"><i class="fas fa-clock"></i><span class="tag-text">5 & 10
-                HRS<br>PACKAGES</span></span>
-            <span class="tag-bullet">•</span>
-            <span class="tag-item" style="color: var(--whatsapp);"><i class="fas fa-home"></i><span
-                class="tag-text">DOORSTEP<br>PICKUP</span></span>
+        <!-- Slide 2: Temple Tour Packages (Redesigned Split Layout) -->
+        <div class="hero-text-block hero-split-block">
+          <div class="hero-split-brand">
+            <img src="images/brand/logo.png" alt="Shivaputhra Travels" class="hero-split-logo" width="190" height="66" />
+            <div class="hero-split-tagline-wrap">
+              <span class="hero-split-tagline-line"></span>
+              <span class="hero-split-tagline">EVERY MILE, A NEW MEMORY</span>
+              <span class="hero-split-tagline-line"></span>
+            </div>
           </div>
-          <h2 class="brand-font">
-            Local Chennai City Rental
+
+          <h2 class="brand-font hero-split-title">
+            Temple Tour<br><span class="hero-split-accent">Packages</span>
           </h2>
-          <p>
-            Reliable chauffeur-driven cars for family functions, business travel, shopping, and sightseeing across
-            Chennai.
+
+          <p class="hero-split-desc">
+            Peaceful family pilgrimages to Tirupati, Navagraha, Thiruvannamalai, and Sabarimala with senior-citizen assistance and experienced chauffeurs.
           </p>
-          <div class="hero-btn-group">
-            <a href="pages/local-rental-chennai.html" class="btn btn-accent">
-              <i class="fas fa-car"></i> Explore Local Rentals
+
+          <div class="hero-split-badges">
+            <div class="hero-split-badge">
+              <span class="hero-badge-icon"><i class="fas fa-om" aria-hidden="true"></i></span>
+              <span class="hero-badge-label">Devotional<br>Pilgrimages</span>
+            </div>
+            <div class="hero-split-badge">
+              <span class="hero-badge-icon"><i class="fas fa-gopuram" aria-hidden="true"></i></span>
+              <span class="hero-badge-label">Tirupati<br>VIP Darshan</span>
+            </div>
+            <div class="hero-split-badge">
+              <span class="hero-badge-icon"><i class="fas fa-pray" aria-hidden="true"></i></span>
+              <span class="hero-badge-label">Aarupadai<br>Veedu</span>
+            </div>
+          </div>
+
+          <div class="hero-btn-group hero-split-ctas">
+            <a href="pages/temple-tour-packages-chennai.html" class="btn hero-btn-primary">
+              <i class="fas fa-gopuram" aria-hidden="true"></i> View Temple Packages <i class="fas fa-arrow-right hero-btn-arrow" aria-hidden="true"></i>
             </a>
-            <button class="btn btn-whatsapp" onclick="openDirectWhatsApp('Local Chennai City Rental Enquiry')">
-              <i class="fab fa-whatsapp"></i> Book City Car
+            <button type="button" class="btn hero-btn-secondary" onclick="openDirectWhatsApp('Temple Tour Packages Enquiry')">
+              <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp Quote
+            </button>
+          </div>
+        </div>
+
+        <!-- Slide 3: Holiday Packages & Hill Escapes (Redesigned Deep Teal Split Layout) -->
+        <div class="hero-text-block hero-teal-block">
+          <div class="hero-split-brand">
+            <img src="images/brand/logo_dark.png" alt="Shivaputhra Travels" class="hero-split-logo" width="190" height="66" />
+            <div class="hero-split-tagline-wrap">
+              <span class="hero-split-tagline-line"></span>
+              <span class="hero-split-tagline hero-teal-tagline">EVERY MILE, A NEW MEMORY</span>
+              <span class="hero-split-tagline-line"></span>
+            </div>
+          </div>
+
+          <h2 class="brand-font hero-teal-title">
+            Holiday Packages &amp;<br><span class="hero-teal-accent">Hill Escapes</span>
+          </h2>
+
+          <p class="hero-teal-desc">
+            All-inclusive leisure tours covering fuel, permit, parking, and toll fees with drivers experienced in mountain hairpin turns.
+          </p>
+
+          <div class="hero-split-badges">
+            <div class="hero-split-badge">
+              <span class="hero-badge-icon"><i class="fas fa-mountain" aria-hidden="true"></i></span>
+              <span class="hero-badge-label">Scenic<br>Getaways</span>
+            </div>
+            <div class="hero-split-badge">
+              <span class="hero-badge-icon"><i class="fas fa-tree" aria-hidden="true"></i></span>
+              <span class="hero-badge-label">Ooty &amp;<br>Kodaikanal</span>
+            </div>
+            <div class="hero-split-badge">
+              <span class="hero-badge-icon"><i class="fas fa-umbrella-beach" aria-hidden="true"></i></span>
+              <span class="hero-badge-label">Pondicherry<br>ECR</span>
+            </div>
+          </div>
+
+          <div class="hero-btn-group hero-split-ctas">
+            <a href="pages/holiday-tour-packages-chennai.html" class="btn hero-btn-gold">
+              <i class="fas fa-suitcase" aria-hidden="true"></i> View Holiday Packages <i class="fas fa-arrow-right hero-btn-arrow" aria-hidden="true"></i>
+            </a>
+            <button type="button" class="btn hero-btn-cream-wa" onclick="openDirectWhatsApp('Holiday Packages Enquiry')">
+              <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp Quote
+            </button>
+          </div>
+        </div>
+
+        <!-- Slide 4: Airport Transfers (Redesigned Deep Teal Split Layout) -->
+        <div class="hero-text-block hero-teal-block">
+          <div class="hero-split-brand">
+            <img src="images/brand/logo_dark.png" alt="Shivaputhra Travels" class="hero-split-logo" width="190" height="66" />
+            <div class="hero-split-tagline-wrap">
+              <span class="hero-split-tagline-line"></span>
+              <span class="hero-split-tagline hero-teal-tagline">EVERY MILE, A NEW MEMORY</span>
+              <span class="hero-split-tagline-line"></span>
+            </div>
+          </div>
+
+          <h2 class="brand-font hero-teal-title hero-airport-title">
+            Force Urbania<br><span class="hero-teal-accent">Rental Chennai</span>
+          </h2>
+
+          <p class="hero-teal-desc">
+            Punctual chauffeur-driven pickups and drops for Chennai International &amp; Domestic Airport (MAA). Real-time flight monitoring, doorstep pickup, and transparent fixed pricing.
+          </p>
+
+          <div class="hero-split-badges">
+            <div class="hero-split-badge">
+              <span class="hero-badge-icon"><i class="fas fa-plane-departure" aria-hidden="true"></i></span>
+              <span class="hero-badge-label">Airport<br>Transfers</span>
+            </div>
+            <div class="hero-split-badge">
+              <span class="hero-badge-icon"><i class="fas fa-clock" aria-hidden="true"></i></span>
+              <span class="hero-badge-label">Zero Delay<br>Guarantee</span>
+            </div>
+            <div class="hero-split-badge">
+              <span class="hero-badge-icon"><i class="fas fa-shield-alt" aria-hidden="true"></i></span>
+              <span class="hero-badge-label">Flight Tracking<br>&amp; Meet-Greet</span>
+            </div>
+          </div>
+
+          <div class="hero-btn-group hero-split-ctas">
+            <button type="button" class="btn hero-btn-gold" onclick="window.location.href='pages/local-rental-chennai.html'">
+              <i class="fas fa-plane-departure" aria-hidden="true"></i> Book Airport Cab <i class="fas fa-arrow-right hero-btn-arrow" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="btn hero-btn-cream-wa" onclick="openDirectWhatsApp('Airport Transfer Booking Enquiry')">
+              <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp Quote
             </button>
           </div>
         </div>
 
         <!-- Hero Slider Carousel Pagination Dots -->
         <div class="hero-slider-dots">
-          <span class="hero-dot active" onclick="goToSlide(0)" title="Airport Transfers"></span>
+          <span class="hero-dot active" onclick="goToSlide(0)" title="Local Chennai"></span>
           <span class="hero-dot" onclick="goToSlide(1)" title="Temple Tours"></span>
           <span class="hero-dot" onclick="goToSlide(2)" title="Holiday Packages"></span>
-          <span class="hero-dot" onclick="goToSlide(3)" title="Local Chennai"></span>
+          <span class="hero-dot" onclick="goToSlide(3)" title="Airport Transfers"></span>
         </div>
 
+      </div>
+
+      <!-- Bottom Curved Deep-Teal & Golden-Yellow Transition -->
+      <div class="hero-bottom-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 68" preserveAspectRatio="none">
+          <path d="M0,18 Q360,64 720,46 T1440,22 L1440,30 Q1080,68 720,54 T0,26 Z" fill="#F5B82E"></path>
+          <path d="M0,24 Q360,70 720,52 T1440,28 L1440,68 L0,68 Z" fill="#003F43"></path>
+        </svg>
       </div>
     </div>
 
     <section class="booking-section">
+      <!-- Subtle Chennai-inspired temple & palm silhouette on left edge -->
+      <div class="booking-edge-silhouette booking-edge-left" aria-hidden="true">
+        <svg viewBox="0 0 160 380" preserveAspectRatio="none">
+          <!-- Palm Fronds Top-Left -->
+          <path d="M-10,0 Q60,30 110,10 Q65,45 -10,25 Z" fill="#075b5b" opacity="0.14"></path>
+          <path d="M-10,15 Q75,65 130,40 Q80,80 -10,45 Z" fill="#075b5b" opacity="0.16"></path>
+          <path d="M-10,35 Q60,95 105,85 Q60,110 -10,75 Z" fill="#075b5b" opacity="0.14"></path>
+          <!-- Temple Gopuram Silhouette on Left Edge -->
+          <rect x="0" y="220" width="75" height="160" rx="3" fill="#075b5b" opacity="0.13"></rect>
+          <rect x="5" y="180" width="65" height="42" rx="3" fill="#075b5b" opacity="0.14"></rect>
+          <rect x="10" y="145" width="55" height="37" rx="3" fill="#075b5b" opacity="0.15"></rect>
+          <rect x="16" y="115" width="43" height="32" rx="2" fill="#075b5b" opacity="0.16"></rect>
+          <rect x="22" y="90" width="31" height="27" rx="2" fill="#075b5b" opacity="0.17"></rect>
+          <!-- Kalasams on top -->
+          <path d="M26,90 L26,80 Q37,70 37,80 L37,90 Z" fill="#075b5b" opacity="0.18"></path>
+          <circle cx="28" cy="78" r="2.5" fill="#075b5b" opacity="0.19"></circle>
+          <circle cx="33" cy="74" r="3" fill="#075b5b" opacity="0.2"></circle>
+          <circle cx="47" cy="78" r="2.5" fill="#075b5b" opacity="0.19"></circle>
+          <path d="M37,90 L37,80 Q48,70 48,80 L48,90 Z" fill="#075b5b" opacity="0.18"></path>
+          <!-- Lower palms & foliage -->
+          <path d="M0,260 Q65,230 115,265 Q70,285 0,290 Z" fill="#075b5b" opacity="0.13"></path>
+          <path d="M0,295 Q75,280 125,320 Q65,340 0,335 Z" fill="#075b5b" opacity="0.12"></path>
+        </svg>
+      </div>
+
+      <!-- Subtle Coastal Palm & Bird Silhouette on right edge -->
+      <div class="booking-edge-silhouette booking-edge-right" aria-hidden="true">
+        <svg viewBox="0 0 160 380" preserveAspectRatio="none">
+          <!-- Palm Fronds Top-Right -->
+          <path d="M170,0 Q100,30 50,10 Q95,45 170,25 Z" fill="#075b5b" opacity="0.14"></path>
+          <path d="M170,15 Q85,65 30,40 Q80,80 170,45 Z" fill="#075b5b" opacity="0.16"></path>
+          <path d="M170,35 Q100,95 55,85 Q100,110 170,75 Z" fill="#075b5b" opacity="0.14"></path>
+          <!-- Palm Tree Trunk Curved from Bottom Right -->
+          <path d="M155,380 Q130,260 115,160 Q110,155 120,155 Q135,255 165,380 Z" fill="#075b5b" opacity="0.13"></path>
+          <!-- Palm Canopy -->
+          <path d="M115,155 Q60,135 15,165 Q65,180 115,160 Z" fill="#075b5b" opacity="0.15"></path>
+          <path d="M115,155 Q50,110 20,85 Q70,120 115,155 Z" fill="#075b5b" opacity="0.16"></path>
+          <path d="M118,155 Q110,90 85,55 Q115,100 118,155 Z" fill="#075b5b" opacity="0.15"></path>
+          <path d="M120,155 Q145,100 155,65 Q145,115 120,155 Z" fill="#075b5b" opacity="0.14"></path>
+          <path d="M120,155 Q155,140 165,135 Q145,165 120,155 Z" fill="#075b5b" opacity="0.14"></path>
+          <!-- Distant Coastal Birds -->
+          <path d="M70,80 Q76,73 82,80 Q88,73 94,80 Q88,77 82,82 Q76,77 70,80 Z" fill="#075b5b" opacity="0.18"></path>
+          <path d="M95,65 Q100,59 105,65 Q110,59 115,65 Q110,62 105,67 Q100,62 95,65 Z" fill="#075b5b" opacity="0.16"></path>
+        </svg>
+      </div>
+
       <div class="booking-card">
 
         <div class="booking-header">
-          <span class="sub"
-            style="display: block; margin-bottom: 6px; color: var(--accent); font-weight:800; font-size:12px; letter-spacing:1.5px; text-transform:uppercase;">
-            Direct Chauffeur Booking
-          </span>
-          <h3 class="brand-font" style="margin: 0 0 6px;">Plan Your Journey</h3>
-          <p style="color: var(--text-muted); font-size: 13px; margin: 0;">Configure your itinerary and get customized
-            transparent rates on WhatsApp.</p>
+          <div class="booking-eyebrow-wrap">
+            <span class="booking-eyebrow-line" aria-hidden="true"></span>
+            <span class="sub booking-eyebrow">
+              <i class="fas fa-car" aria-hidden="true"></i> Direct Chauffeur Booking
+            </span>
+            <span class="booking-eyebrow-line" aria-hidden="true"></span>
+          </div>
+          <h3 class="brand-font">Plan Your <span class="journey-accent">Journey</span></h3>
+          <p class="booking-subtitle">Configure your itinerary and get customized transparent rates on WhatsApp.</p>
         </div>
 
         <!-- Category Selector Buttons -->
         <div class="booking-category-pills">
           <button type="button" class="book-cat-btn" onclick="setBookingCategory('tirupati', this)">
-            <i class="fas fa-om" style="color: var(--accent-gold);"></i> Tirupati Special
+            <i class="fas fa-om"></i> Tirupati Special
           </button>
           <button type="button" class="book-cat-btn active" onclick="setBookingCategory('temple', this)">
             <i class="fas fa-gopuram"></i> Temple Tours
@@ -858,98 +994,129 @@
           </button>
         </div>
 
-        <!-- Row 1: Package, Vehicle, Passengers -->
-        <div class="booking-grid">
+        <!-- 3-Column Unified Form Layout (Row 1 + Row 2) -->
+        <div class="booking-form-grid">
 
+          <!-- Row 1, Col 1: Tour Package / Route -->
           <div class="field-box">
-            <label class="field-label">
+            <label class="field-label" for="home-tour-type">
               <i class="fas fa-map-marked-alt"></i> Tour Package / Route
             </label>
-            <select class="field-input" id="home-tour-type" aria-label="Select Tour Package">
-              <option value="" disabled selected>-- Select Tour Package --</option>
-              <option value="Chennai to Aarupadai Veedu (6 Days)">Chennai to Aarupadai Veedu (6 Days)</option>
-              <option value="Navagraha Temple Tour (3 Days)">Navagraha Temple Tour (3 Days)</option>
-              <option value="Thiruvannamalai Girivalam Special (1 Day)">Thiruvannamalai Girivalam Special (1 Day)
-              </option>
-              <option value="Kanchipuram & Mahabalipuram Temple Tour (1 Day)">Kanchipuram & Mahabalipuram (1 Day)
-              </option>
-              <option value="Rameshwaram & Madurai Divine Yatra (4 Days)">Rameshwaram & Madurai Yatra (4 Days)</option>
-              <option value="Chidambaram & Kumbakonam Temple Tour (2 Days)">Chidambaram & Kumbakonam (2 Days)</option>
-            </select>
+            <div class="select-wrapper">
+              <select class="field-input" id="home-tour-type" aria-label="Select Tour Package">
+                <option value="" disabled selected>-- Select Tour Package --</option>
+                <option value="Chennai to Aarupadai Veedu (6 Days)">Chennai to Aarupadai Veedu (6 Days)</option>
+                <option value="Navagraha Temple Tour (3 Days)">Navagraha Temple Tour (3 Days)</option>
+                <option value="Thiruvannamalai Girivalam Special (1 Day)">Thiruvannamalai Girivalam Special (1 Day)</option>
+                <option value="Kanchipuram & Mahabalipuram Temple Tour (1 Day)">Kanchipuram & Mahabalipuram (1 Day)</option>
+                <option value="Rameshwaram & Madurai Divine Yatra (4 Days)">Rameshwaram & Madurai Yatra (4 Days)</option>
+                <option value="Chidambaram & Kumbakonam Temple Tour (2 Days)">Chidambaram & Kumbakonam (2 Days)</option>
+              </select>
+              <i class="fas fa-chevron-down select-chevron" aria-hidden="true"></i>
+            </div>
           </div>
 
+          <!-- Row 1, Col 2: Vehicle Type -->
           <div class="field-box">
-            <label class="field-label">
+            <label class="field-label" for="home-vehicle">
               <i class="fas fa-car-side"></i> Vehicle Type
             </label>
-            <select class="field-input" id="home-vehicle" aria-label="Select Vehicle Type">
-              <option value="" disabled selected>-- Select Vehicle Type --</option>
-              <option value="Honda City (4 Seater)">Honda City (4 Seater Sedan)</option>
-              <option value="Corolla Altis (4 Seater)">Corolla Altis (4 Seater Sedan)</option>
-              <option value="Toyota Innova (7-8 Seater)">Toyota Innova (7-8 Seater MPV)</option>
-              <option value="Innova Crysta (7 Seater)">Innova Crysta (7 Seater MPV)</option>
-              <option value="Innova Hycross (7-8 Seater)">Innova Hycross (7-8 Seater MPV)</option>
-              <option value="Toyota Fortuner (6 Seater)">Toyota Fortuner (6 Seater SUV)</option>
-              <option value="Kia Carnival (7-9 Seater)">Kia Carnival (7-9 Seater MPV)</option>
-              <option value="Mercedes E Class (4 Seater)">Mercedes E Class (4 Seater Luxury)</option>
-              <option value="Mercedes S Class (4 Seater)">Mercedes S Class (4 Seater Luxury)</option>
-              <option value="Toyota Vellfire (7 Seater VIP)">Toyota Vellfire (7 Seater VIP MPV)</option>
-              <option value="Force Urbania (12 & 16 Seater)">Force Urbania (12 & 16 Seater Luxury Van)</option>
-              <option value="Tempo Traveller 12+1 (12 Seater)">Tempo Traveller 12+1 (12 Seater)</option>
-              <option value="Tempo Traveller 18+1 (18 Seater)">Tempo Traveller 18+1 (18 Seater)</option>
-            </select>
+            <div class="select-wrapper">
+              <select class="field-input" id="home-vehicle" aria-label="Select Vehicle Type">
+                <option value="" disabled selected>-- Select Vehicle Type --</option>
+                <option value="Honda City (4 Seater)">Honda City (4 Seater Sedan)</option>
+                <option value="Corolla Altis (4 Seater)">Corolla Altis (4 Seater Sedan)</option>
+                <option value="Toyota Innova (7-8 Seater)">Toyota Innova (7-8 Seater MPV)</option>
+                <option value="Innova Crysta (7 Seater)">Innova Crysta (7 Seater MPV)</option>
+                <option value="Innova Hycross (7-8 Seater)">Innova Hycross (7-8 Seater MPV)</option>
+                <option value="Toyota Fortuner (6 Seater)">Toyota Fortuner (6 Seater SUV)</option>
+                <option value="Kia Carnival (7-9 Seater)">Kia Carnival (7-9 Seater MPV)</option>
+                <option value="Mercedes E Class (4 Seater)">Mercedes E Class (4 Seater Luxury)</option>
+                <option value="Mercedes S Class (4 Seater)">Mercedes S Class (4 Seater Luxury)</option>
+                <option value="Toyota Vellfire (7 Seater VIP)">Toyota Vellfire (7 Seater VIP MPV)</option>
+                <option value="Force Urbania (12 & 16 Seater)">Force Urbania (12 & 16 Seater Luxury Van)</option>
+                <option value="Tempo Traveller 12+1 (12 Seater)">Tempo Traveller 12+1 (12 Seater)</option>
+                <option value="Tempo Traveller 18+1 (18 Seater)">Tempo Traveller 18+1 (18 Seater)</option>
+              </select>
+              <i class="fas fa-chevron-down select-chevron" aria-hidden="true"></i>
+            </div>
           </div>
 
+          <!-- Row 1, Col 3: No. of Passengers -->
           <div class="field-box">
-            <label class="field-label">
+            <label class="field-label" for="home-pax">
               <i class="fas fa-users"></i> No. of Passengers
             </label>
-            <select class="field-input" id="home-pax" aria-label="Select Passenger Count">
-              <option value="" disabled selected>-- Select Passengers --</option>
-              <option value="1 - 4 Passengers">1 - 4 Passengers (Sedan / Luxury)</option>
-              <option value="5 - 7 Passengers">5 - 7 Passengers (Innova / Crysta / Fortuner)</option>
-              <option value="7 - 9 Passengers">7 - 9 Passengers (Carnival / Hycross / Vellfire)</option>
-              <option value="10 - 18 Passengers">10 - 18 Passengers (Urbania / 12S-18S TT)</option>
-              <option value="13 - 18 Passengers">13 - 18 Passengers (18S TT)</option>
-            </select>
+            <div class="select-wrapper">
+              <select class="field-input" id="home-pax" aria-label="Select Passenger Count">
+                <option value="" disabled selected>-- Select Passengers --</option>
+                <option value="1 - 4 Passengers">1 - 4 Passengers (Sedan / Luxury)</option>
+                <option value="5 - 7 Passengers">5 - 7 Passengers (Innova / Crysta / Fortuner)</option>
+                <option value="7 - 9 Passengers">7 - 9 Passengers (Carnival / Hycross / Vellfire)</option>
+                <option value="10 - 18 Passengers">10 - 18 Passengers (Urbania / 12S-18S TT)</option>
+                <option value="13 - 18 Passengers">13 - 18 Passengers (18S TT)</option>
+              </select>
+              <i class="fas fa-chevron-down select-chevron" aria-hidden="true"></i>
+            </div>
           </div>
 
-        </div>
-
-        <!-- Row 2: Location, Date, Submit Button -->
-        <div class="booking-bottom-grid">
-
+          <!-- Row 2, Col 1: Pickup Location -->
           <div class="field-box">
-            <label class="field-label">
-              <i class="fas fa-location-arrow"></i> Pickup Location
+            <label class="field-label" for="home-pickup">
+              <i class="fas fa-map-marker-alt"></i> Pickup Location
             </label>
             <input type="text" class="field-input" id="home-pickup" aria-label="Pickup Location in Chennai"
               placeholder="e.g. Porur, Chennai Airport, Tambaram" />
           </div>
 
+          <!-- Row 2, Col 2: Date of Travel -->
           <div class="field-box">
-            <label class="field-label">
+            <label class="field-label" for="home-date">
               <i class="fas fa-calendar-alt"></i> Date of Travel
             </label>
             <input type="date" class="field-input" id="home-date" aria-label="Journey Date" />
           </div>
 
-          <div class="field-box">
-            <button class="btn-booking" onclick="submitHomeEnquiry()">
-              <i class="fab fa-whatsapp" style="font-size: 19px;"></i>
+          <!-- Row 2, Col 3: Submit Button (Aligned perfectly with Row 2 fields) -->
+          <div class="field-box field-box-submit">
+            <span class="field-label-spacer" aria-hidden="true"></span>
+            <button type="button" class="btn-booking" onclick="submitHomeEnquiry()">
+              <i class="fab fa-whatsapp btn-booking-wa" aria-hidden="true"></i>
               <span>Get Availability & Quote</span>
+              <i class="fas fa-arrow-right btn-booking-arrow" aria-hidden="true"></i>
             </button>
           </div>
 
         </div>
 
+        <!-- Benefits Trust Strip -->
         <div class="booking-trust-strip">
-          <span><i class="fas fa-shield-alt" style="color: var(--accent);"></i> Zero Booking Surcharges</span>
-          <span><i class="fas fa-clock" style="color: var(--whatsapp);"></i> Instant WhatsApp Response</span>
-          <span><i class="fas fa-user-check" style="color: var(--primary);"></i> Senior Devotee-Friendly
-            Chauffeurs</span>
+          <div class="trust-item">
+            <i class="fas fa-shield-alt"></i>
+            <span>Zero Booking Surcharges</span>
+          </div>
+          <span class="trust-divider" aria-hidden="true"></span>
+          <div class="trust-item">
+            <i class="fas fa-bolt"></i>
+            <span>Instant WhatsApp Response</span>
+          </div>
+          <span class="trust-divider" aria-hidden="true"></span>
+          <div class="trust-item">
+            <i class="fas fa-user-check"></i>
+            <span>Senior Devotee-Friendly Chauffeurs</span>
+          </div>
         </div>
 
+      </div>
+
+      <!-- Bottom Smooth Teal & Gold Transition Wave -->
+      <div class="booking-bottom-accent" aria-hidden="true">
+        <svg class="booking-wave-svg" viewBox="0 0 1440 85" preserveAspectRatio="none">
+          <!-- Refined golden separator ribbon -->
+          <path d="M0,38 C360,78 840,12 1440,48 L1440,56 C840,20 360,86 0,46 Z" fill="#F5B82E"></path>
+          <!-- Deep ocean teal smooth transition wave -->
+          <path d="M0,44 C360,84 840,18 1440,54 L1440,85 L0,85 Z" fill="#003F43"></path>
+        </svg>
       </div>
     </section>
 
@@ -958,10 +1125,15 @@
       <div class="container">
         <div class="urbania-card-wrap">
           <div class="urbania-grid">
-              <!-- Left Column: Interactive Image Slideshow & Specs -->
+              <!-- Left Column: Interactive Image Slideshow & Thumbnails -->
               <div class="urbania-media-col">
                 <!-- Slideshow Carousel Container -->
                 <div class="urbania-slider-wrapper" id="urbania-gallery-slider">
+                  <!-- Force Urbania Golden Ribbon Badge -->
+                  <div class="urbania-ribbon-badge">
+                    <i class="fas fa-crown"></i> Force Urbania
+                  </div>
+
                   <div class="urbania-slider-viewport">
                     <!-- Slide 1: VIP Exterior -->
                     <div class="urbania-slide active">
@@ -991,7 +1163,7 @@
                     <div class="urbania-slide">
                       <img src="images/urbania/urbania_exterior_travel.webp" alt="Force Urbania Highway Travel - Shivaputhra Travels" width="700" height="420" loading="lazy" />
                       <div class="urbania-slide-caption">
-                        <i class="fas fa-route"></i> Smooth Highway Travel & Air Suspension
+                        <i class="fas fa-road"></i> Smooth Highway Travel & Air Suspension
                       </div>
                     </div>
                   </div>
@@ -1027,227 +1199,373 @@
               </div>
 
               <!-- Right Column: Details, Features & Quick CTAs -->
-            <div class="urbania-info-col">
-              <span class="urbania-sub-tag"><i class="fas fa-star" style="color: var(--accent);"></i> Ultimate Group Travel Experience</span>
-              <h2 class="urbania-main-title">12 & 16 Seater Force Urbania <span>Luxury Van</span></h2>
-              <p class="urbania-lead-desc">
-                Elevate your family temple yatras, Aarupadai Veedu, Sabarimala group tours, and outstation holiday packages with Chennai's premier 16 seater luxury tour vehicle. Experience unmatched headroom, ultra-smooth air suspension, and executive comfort.
-              </p>
+              <div class="urbania-info-col">
+                <div class="urbania-sub-tag-wrap">
+                  <span class="urbania-sub-tag">
+                    <i class="fas fa-star"></i> ULTIMATE GROUP TRAVEL EXPERIENCE
+                  </span>
+                  <span class="urbania-sub-tag-line" aria-hidden="true"></span>
+                </div>
 
-              <div class="urbania-features-grid">
-                <div class="urbania-feat-item">
-                  <div class="feat-icon"><i class="fas fa-chair"></i></div>
-                  <div>
-                    <h3 style="font-size: 16px; margin: 0 0 6px;">Ergonomic Pushback Recliners</h3>
-                    <p>Wide executive seating with plush armrests & extra legroom.</p>
+                <h2 class="urbania-main-title">
+                  12 & 16 Seater Force Urbania <span class="urbania-title-accent">Luxury Van</span>
+                </h2>
+
+                <p class="urbania-lead-desc">
+                  Elevate your family temple yatras, Aarupadai Veedu, Sabarimala group tours, and outbound holiday packages with Chennai's premier 16 seater luxury tour vehicle. Experience unmatched headroom, ultra-smooth air suspension, and executive comfort.
+                </p>
+
+                <div class="urbania-features-grid">
+                  <div class="urbania-feat-item">
+                    <div class="feat-icon"><i class="fas fa-chair"></i></div>
+                    <div class="feat-content">
+                      <h4>Ergonomic Pushback Recliners</h4>
+                      <p>Wide executive seating with plush armrests & extra legroom.</p>
+                    </div>
+                  </div>
+
+                  <div class="urbania-feat-item">
+                    <div class="feat-icon"><i class="fas fa-snowflake"></i></div>
+                    <div class="feat-content">
+                      <h4>Individual AC Vents</h4>
+                      <p>Dedicated air conditioning controls for every row passenger.</p>
+                    </div>
+                  </div>
+
+                  <div class="urbania-feat-item">
+                    <div class="feat-icon"><i class="fas fa-tv"></i></div>
+                    <div class="feat-content">
+                      <h4>Smart Infotainment</h4>
+                      <p>High-definition screens & audio for devotional yatra songs.</p>
+                    </div>
+                  </div>
+
+                  <div class="urbania-feat-item">
+                    <div class="feat-icon"><i class="fas fa-suitcase"></i></div>
+                    <div class="feat-content">
+                      <h4>Massive Luggage Boot</h4>
+                      <p>Ample space for large family luggage & temple prasad offerings.</p>
+                    </div>
                   </div>
                 </div>
 
-                <div class="urbania-feat-item">
-                  <div class="feat-icon"><i class="fas fa-wind"></i></div>
-                  <div>
-                    <h3 style="font-size: 16px; margin: 0 0 6px;">Individual AC Vents</h3>
-                    <p>Dedicated air conditioning controls for every row passenger.</p>
-                  </div>
-                </div>
-
-                <div class="urbania-feat-item">
-                  <div class="feat-icon"><i class="fas fa-tv"></i></div>
-                  <div>
-                    <h3 style="font-size: 16px; margin: 0 0 6px;">Smart Infotainment</h3>
-                    <p>High-definition screens & audio for devotional yatra songs.</p>
-                  </div>
-                </div>
-
-                <div class="urbania-feat-item">
-                  <div class="feat-icon"><i class="fas fa-suitcase"></i></div>
-                  <div>
-                    <h3 style="font-size: 16px; margin: 0 0 6px;">Massive Luggage Boot</h3>
-                    <p>Ample space for large family luggage & temple prasad offerings.</p>
-                  </div>
+                <!-- Action Button Row -->
+                <div class="urbania-action-group">
+                  <button type="button" class="btn urbania-btn-book" onclick="bookFleetVehicle('Force Urbania (12 Seater Luxury Van)')">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>Book Force Urbania</span>
+                    <i class="fas fa-arrow-right"></i>
+                  </button>
+                  <a href="pages/urbania-rental-chennai.html" class="btn urbania-btn-explore">
+                    <i class="fas fa-crown"></i>
+                    <span>Explore Force Urbania</span>
+                    <i class="fas fa-arrow-right"></i>
+                  </a>
                 </div>
               </div>
+          </div>
+        </div>
+      </div>
 
-              <!-- Action Button Row -->
-              <div class="urbania-action-group">
-                <button class="btn btn-whatsapp urbania-btn-wa" onclick="bookFleetVehicle('Force Urbania (12 Seater Luxury Van)')">
-                  <i class="fab fa-whatsapp"></i> Book Force Urbania
-                </button>
-                <a href="pages/urbania-rental-chennai.html" class="btn btn-outline urbania-btn-tariff" style="display: inline-flex; align-items: center; gap: 8px;">
-                  <i class="fas fa-crown"></i> Explore Force Urbania
-                </a>
-              </div>
+      <!-- Bottom Smooth Teal & Gold Transition Wave -->
+      <div class="urbania-bottom-accent" aria-hidden="true">
+        <svg class="urbania-wave-svg" viewBox="0 0 1440 64" preserveAspectRatio="none">
+          <path d="M0,24 C360,60 840,4 1440,32 L1440,40 C840,12 360,68 0,32 Z" fill="#F5B82E"></path>
+          <path d="M0,30 C360,66 840,10 1440,38 L1440,64 L0,64 Z" fill="#003F43"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Curated Journeys / Choose Your Travel Experience -->
+    <section class="curated-journeys-section">
+      <!-- Subtle Chennai-inspired temple & palm silhouette on left edge -->
+      <div class="curated-edge-silhouette curated-edge-left" aria-hidden="true">
+        <svg viewBox="0 0 160 380" preserveAspectRatio="none">
+          <!-- Palm Fronds Top-Left -->
+          <path d="M-10,0 Q60,30 110,10 Q65,45 -10,25 Z" fill="#075b5b" opacity="0.14"></path>
+          <path d="M-10,15 Q75,65 130,40 Q80,80 -10,45 Z" fill="#075b5b" opacity="0.16"></path>
+          <path d="M-10,35 Q60,95 105,85 Q60,110 -10,75 Z" fill="#075b5b" opacity="0.14"></path>
+          <!-- Temple Gopuram Silhouette on Left Edge -->
+          <rect x="0" y="220" width="75" height="160" rx="3" fill="#075b5b" opacity="0.13"></rect>
+          <rect x="5" y="180" width="65" height="42" rx="3" fill="#075b5b" opacity="0.14"></rect>
+          <rect x="10" y="145" width="55" height="37" rx="3" fill="#075b5b" opacity="0.15"></rect>
+          <rect x="16" y="115" width="43" height="32" rx="2" fill="#075b5b" opacity="0.16"></rect>
+          <rect x="22" y="90" width="31" height="27" rx="2" fill="#075b5b" opacity="0.17"></rect>
+          <!-- Kalasams on top -->
+          <path d="M26,90 L26,80 Q37,70 37,80 L37,90 Z" fill="#075b5b" opacity="0.18"></path>
+          <circle cx="28" cy="78" r="2.5" fill="#075b5b" opacity="0.19"></circle>
+          <circle cx="33" cy="74" r="3" fill="#075b5b" opacity="0.2"></circle>
+          <circle cx="47" cy="78" r="2.5" fill="#075b5b" opacity="0.19"></circle>
+          <path d="M37,90 L37,80 Q48,70 48,80 L48,90 Z" fill="#075b5b" opacity="0.18"></path>
+          <!-- Lower palms & foliage -->
+          <path d="M0,260 Q65,230 115,265 Q70,285 0,290 Z" fill="#075b5b" opacity="0.13"></path>
+          <path d="M0,295 Q75,280 125,320 Q65,340 0,335 Z" fill="#075b5b" opacity="0.12"></path>
+        </svg>
+      </div>
+
+      <!-- Subtle Coastal Palm & Bird Silhouette on right edge -->
+      <div class="curated-edge-silhouette curated-edge-right" aria-hidden="true">
+        <svg viewBox="0 0 160 380" preserveAspectRatio="none">
+          <!-- Palm Fronds Top-Right -->
+          <path d="M170,0 Q100,30 50,10 Q95,45 170,25 Z" fill="#075b5b" opacity="0.14"></path>
+          <path d="M170,15 Q85,65 30,40 Q80,80 170,45 Z" fill="#075b5b" opacity="0.16"></path>
+          <path d="M170,35 Q100,95 55,85 Q100,110 170,75 Z" fill="#075b5b" opacity="0.14"></path>
+          <!-- Palm Tree Trunk Curved from Bottom Right -->
+          <path d="M155,380 Q130,260 115,160 Q110,155 120,155 Q135,255 165,380 Z" fill="#075b5b" opacity="0.13"></path>
+          <!-- Palm Canopy -->
+          <path d="M115,155 Q60,135 15,165 Q65,180 115,160 Z" fill="#075b5b" opacity="0.15"></path>
+          <path d="M115,155 Q50,110 20,85 Q70,120 115,155 Z" fill="#075b5b" opacity="0.16"></path>
+          <path d="M118,155 Q110,90 85,55 Q115,100 118,155 Z" fill="#075b5b" opacity="0.15"></path>
+          <path d="M120,155 Q145,100 155,65 Q145,115 120,155 Z" fill="#075b5b" opacity="0.14"></path>
+          <path d="M120,155 Q155,140 165,135 Q145,165 120,155 Z" fill="#075b5b" opacity="0.14"></path>
+          <!-- Distant Coastal Birds -->
+          <path d="M70,80 Q76,73 82,80 Q88,73 94,80 Q88,77 82,82 Q76,77 70,80 Z" fill="#075b5b" opacity="0.18"></path>
+          <path d="M95,65 Q100,59 105,65 Q110,59 115,65 Q110,62 105,67 Q100,62 95,65 Z" fill="#075b5b" opacity="0.16"></path>
+        </svg>
+      </div>
+
+      <div class="container" style="position: relative; z-index: 2;">
+        <!-- Section Header -->
+        <div class="curated-header text-center">
+          <div class="curated-eyebrow-wrap">
+            <span class="curated-eyebrow-line line-left"></span>
+            <span class="curated-eyebrow"><i class="fas fa-map-marker-alt"></i> CURATED JOURNEYS</span>
+            <span class="curated-eyebrow-line line-right"></span>
+          </div>
+          <h2 class="brand-font curated-main-title">
+            Choose Your <span class="curated-title-accent">Travel Experience</span>
+          </h2>
+        </div>
+
+        <!-- 2-Card Grid -->
+        <div class="curated-grid">
+          <!-- Card 1: Temple Tour Packages -->
+          <div class="curated-card">
+            <img src="images/temples/temple_tour_card_clean.jpg" alt="South Indian temple tour packages and divine yatras" class="curated-card-bg" width="850" height="500" loading="lazy" decoding="async">
+            <div class="curated-content">
+              <span class="curated-badge"><i class="fas fa-gopuram"></i> DEVOTIONAL</span>
+              <h3 class="curated-card-title">Temple Tour Packages</h3>
+              <p class="curated-card-desc">Thiruvannamalai Girivalam, Kumbakonam Navagraha, Sabarimala &amp; Madurai–Rameswaram divine yatras.</p>
+              <a href="pages/temple-tour-packages-chennai.html" class="curated-btn">
+                <span>Explore Temple Tours</span>
+                <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 2: Holiday & Hill Escapes -->
+          <div class="curated-card">
+            <img src="images/holidays/holiday_tour_card_clean.jpg" alt="South India hill stations and holiday tour packages" class="curated-card-bg" width="850" height="500" loading="lazy" decoding="async">
+            <div class="curated-content">
+              <span class="curated-badge"><i class="fas fa-mountain"></i> HOLIDAY</span>
+              <h3 class="curated-card-title">Holiday &amp; Hill Escapes</h3>
+              <p class="curated-card-desc">Serene getaways to Munnar tea plantations, Ooty, Kodaikanal mist, and Pondicherry beach drives.</p>
+              <a href="pages/holiday-tour-packages-chennai.html" class="curated-btn">
+                <span>Explore Holiday Tours</span>
+                <i class="fas fa-arrow-right"></i>
+              </a>
             </div>
           </div>
         </div>
       </div>
-    </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="sub">Curated Journeys</span>
-          <h2 class="brand-font">Choose Your Travel Experience</h2>
-        </div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;">
-          <div
-            style="position: relative; border-radius: var(--radius); overflow: hidden; height: 320px; box-shadow: var(--shadow-md);">
-            <img src="images/temples/temple_tour_card.webp" style="width: 100%; height: 100%; object-fit: cover;" alt="South Indian temple tour packages and divine yatras" width="420" height="280" loading="lazy" decoding="async" />
-            <div
-              style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,25,47,0.95), transparent); display: flex; flex-direction: column; justify-content: flex-end; padding: 30px; color: #fff;">
-              <span class="badge-gold" style="width: fit-content; margin-bottom: 10px;">Devotional</span>
-              <h3 style="color:#fff; font-size: 24px; margin-bottom: 8px;">Temple Tour Packages</h3>
-              <p style="font-size: 13px; color: #cbd5e1; margin-bottom: 16px;">Thiruvannamalai Girivalam, Kumbakonam
-                Navagraha, Sabarimala & Madurai-Rameswaram divine yatras.</p>
-              <a href="pages/temple-tour-packages-chennai.html" class="btn btn-accent" style="width: fit-content; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">Explore
-                Temple Tours ➔</a>
-            </div>
-          </div>
-
-          <div
-            style="position: relative; border-radius: var(--radius); overflow: hidden; height: 320px; box-shadow: var(--shadow-md);">
-            <img src="images/holidays/holiday_tour_card.webp" style="width: 100%; height: 100%; object-fit: cover;" alt="South India hill stations and holiday tour packages" width="420" height="280" loading="lazy" decoding="async" />
-            <div
-              style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,25,47,0.95), transparent); display: flex; flex-direction: column; justify-content: flex-end; padding: 30px; color: #fff;">
-              <span class="badge-gold" style="width: fit-content; margin-bottom: 10px;">Holiday</span>
-              <h3 style="color:#fff; font-size: 24px; margin-bottom: 8px;">Holiday & Hill Escapes</h3>
-              <p style="font-size: 13px; color: #cbd5e1; margin-bottom: 16px;">Serene getaways to Munnar tea
-                plantations, Ooty, Kodaikanal mist, and Pondicherry beach drives.</p>
-              <a href="pages/holiday-tour-packages-chennai.html" class="btn btn-accent" style="width: fit-content; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">Explore Holiday Tours &#10142;</a>
-            </div>
-          </div>
-        </div>
+      <!-- Bottom Smooth Teal & Gold Transition Wave -->
+      <div class="curated-bottom-accent" aria-hidden="true">
+        <svg class="curated-wave-svg" viewBox="0 0 1440 64" preserveAspectRatio="none">
+          <path d="M0,24 C360,60 840,4 1440,32 L1440,40 C840,12 360,68 0,32 Z" fill="#F5B82E"></path>
+          <path d="M0,30 C360,66 840,10 1440,38 L1440,64 L0,64 Z" fill="#003F43"></path>
+        </svg>
       </div>
     </section>
 
 
-    <section class="section" style="background: #fff;">
-      <div class="container">
-        <div class="section-head">
-          <span class="sub">The Shivaputhra Standard</span>
-          <h2 class="brand-font">Why Devotees & Travelers Trust Us</h2>
+    <!-- The Shivaputhra Standard / Why Devotees & Travelers Trust Us -->
+    <section class="trust-benefits-section">
+      <div class="container" style="position: relative; z-index: 2;">
+        <!-- Header -->
+        <div class="trust-header text-center">
+          <div class="trust-eyebrow-wrap">
+            <span class="trust-eyebrow-line line-left"></span>
+            <span class="trust-eyebrow"><i class="fas fa-star"></i> THE SHIVAPUTHRA STANDARD</span>
+            <span class="trust-eyebrow-line line-right"></span>
+          </div>
+          <h2 class="brand-font trust-main-title">
+            Why Devotees &amp; Travelers <span class="trust-title-accent">Trust Us</span>
+          </h2>
         </div>
-        <div class="why-grid">
-          <div class="why-card">
-            <div class="icon-box"><i class="fas fa-door-open"></i></div>
-            <h3 style="font-size: 16px; margin: 0 0 6px;">Guaranteed Doorstep Pickup</h3>
-            <p>From your residence or airport terminal straight to temple steps and hotel lobbies without transit
-              hiccups.</p>
+
+        <!-- 4-Card Grid in 1 Row on Desktop -->
+        <div class="trust-grid">
+          <!-- Card 1: Doorstep Pickup -->
+          <div class="trust-card">
+            <div class="trust-icon-box">
+              <i class="fas fa-door-open"></i>
+            </div>
+            <h3 class="trust-card-title">Guaranteed Doorstep Pickup</h3>
+            <div class="trust-card-divider"></div>
+            <p class="trust-card-desc">From your residence or airport terminal straight to temple steps and hotel lobbies without transit hiccups.</p>
           </div>
-          <div class="why-card">
-            <div class="icon-box"><i class="fas fa-hand-holding-heart"></i></div>
-            <h3 style="font-size: 16px; margin: 0 0 6px;">Senior Devotee Care</h3>
-            <p>Drivers trained with extreme patience for elderly pilgrims, wheel-chair handling assistance, and regular
-              tea/rest halts.</p>
+
+          <!-- Card 2: Senior Devotee Care -->
+          <div class="trust-card">
+            <div class="trust-icon-box">
+              <i class="fas fa-hand-holding-heart"></i>
+            </div>
+            <h3 class="trust-card-title">Senior Devotee Care</h3>
+            <div class="trust-card-divider"></div>
+            <p class="trust-card-desc">Drivers trained with extreme patience for elderly pilgrims, wheelchair handling assistance, and regular tea/rest halts.</p>
           </div>
-          <div class="why-card">
-            <div class="icon-box"><i class="fas fa-receipt"></i></div>
-            <h3 style="font-size: 16px; margin: 0 0 6px;">100% Upfront Transparency</h3>
-            <p>All parking, driver batta, and toll fees are clearly communicated. Zero surprise costs at the end of your
-              trip.</p>
+
+          <!-- Card 3: 100% Upfront Transparency -->
+          <div class="trust-card">
+            <div class="trust-icon-box">
+              <i class="fas fa-receipt"></i>
+            </div>
+            <h3 class="trust-card-title">100% Upfront Transparency</h3>
+            <div class="trust-card-divider"></div>
+            <p class="trust-card-desc">All parking, driver batta, and toll fees are clearly communicated. Zero surprise costs at the end of your trip.</p>
           </div>
-          <div class="why-card">
-            <div class="icon-box"><i class="fas fa-shield-alt"></i></div>
-            <h3 style="font-size: 16px; margin: 0 0 6px;">Safety & Punctuality</h3>
-            <p>Speed-governed, clean vehicles operated by non-smoking, drug-screened, and background-verified
-              chauffeurs.</p>
+
+          <!-- Card 4: Safety & Punctuality -->
+          <div class="trust-card">
+            <div class="trust-icon-box">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3 class="trust-card-title">Safety &amp; Punctuality</h3>
+            <div class="trust-card-divider"></div>
+            <p class="trust-card-desc">Speed-governed, clean vehicles operated by non-smoking, drug-screened, and background-verified chauffeurs.</p>
           </div>
         </div>
       </div>
+
+      <!-- Bottom Smooth Teal & Gold Transition Wave -->
+      <div class="trust-bottom-accent" aria-hidden="true">
+        <svg class="trust-wave-svg" viewBox="0 0 1440 64" preserveAspectRatio="none">
+          <path d="M0,24 C360,60 840,4 1440,32 L1440,40 C840,12 360,68 0,32 Z" fill="#F5B82E"></path>
+          <path d="M0,30 C360,66 840,10 1440,38 L1440,64 L0,64 Z" fill="#003F43"></path>
+        </svg>
+      </div>
     </section>
 
-    <section class="section"
-      style="background: #ffffff; border-top: 1px solid var(--border); overflow-x: hidden; padding: 60px 0;">
-      <div class="container">
-        <div class="section-head" style="margin-bottom: 25px;">
-          <span class="sub">Verified Google Reviews</span>
-          <h2 class="brand-font">TRUSTED BY DEVOTEES & FAMILIES</h2>
-          <div
-            style="margin-top: 10px; display: inline-flex; align-items: center; gap: 8px; background: #f8fafc; padding: 6px 18px; border-radius: 30px; border: 1px solid var(--border);">
-            <i class="fab fa-google" style="color: #4285F4; font-size: 18px;"></i>
-            <span style="font-weight: 800; font-size: 15px; color: var(--primary);">5.0</span>
-            <span style="color: #f59e0b; font-size: 13px;">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                class="fas fa-star"></i><i class="fas fa-star"></i>
+    <!-- Verified Google Reviews / Trusted by Devotees & Families -->
+    <section class="reviews-section">
+      <!-- Subtle Chennai-inspired temple silhouette on left edge -->
+      <div class="reviews-edge-silhouette reviews-edge-left" aria-hidden="true">
+        <svg viewBox="0 0 160 380" preserveAspectRatio="none">
+          <rect x="0" y="240" width="70" height="140" rx="3" fill="#075b5b" opacity="0.14"></rect>
+          <rect x="6" y="205" width="58" height="38" rx="3" fill="#075b5b" opacity="0.15"></rect>
+          <rect x="12" y="175" width="46" height="32" rx="2" fill="#075b5b" opacity="0.16"></rect>
+          <rect x="18" y="150" width="34" height="26" rx="2" fill="#075b5b" opacity="0.17"></rect>
+          <path d="M22,150 L22,140 Q35,130 35,140 L35,150 Z" fill="#075b5b" opacity="0.18"></path>
+          <circle cx="28" cy="136" r="2.5" fill="#075b5b" opacity="0.2"></circle>
+          <circle cx="35" cy="132" r="3" fill="#075b5b" opacity="0.22"></circle>
+          <circle cx="42" cy="136" r="2.5" fill="#075b5b" opacity="0.2"></circle>
+          <path d="M0,280 Q65,250 115,285 Q70,305 0,310 Z" fill="#075b5b" opacity="0.12"></path>
+        </svg>
+      </div>
+
+      <!-- Subtle Palm & Hill Silhouette on right edge -->
+      <div class="reviews-edge-silhouette reviews-edge-right" aria-hidden="true">
+        <svg viewBox="0 0 160 380" preserveAspectRatio="none">
+          <!-- Palm Fronds Top-Right -->
+          <path d="M170,0 Q100,30 50,10 Q95,45 170,25 Z" fill="#075b5b" opacity="0.14"></path>
+          <path d="M170,15 Q85,65 30,40 Q80,80 170,45 Z" fill="#075b5b" opacity="0.16"></path>
+          <path d="M170,35 Q100,95 55,85 Q100,110 170,75 Z" fill="#075b5b" opacity="0.14"></path>
+          <!-- Distant Hills at bottom right -->
+          <path d="M0,380 Q60,330 110,345 Q140,320 180,380 Z" fill="#075b5b" opacity="0.12"></path>
+          <path d="M60,380 Q100,345 140,355 Q165,335 180,380 Z" fill="#075b5b" opacity="0.14"></path>
+        </svg>
+      </div>
+
+      <div class="container" style="position: relative; z-index: 2;">
+        <!-- Header -->
+        <div class="reviews-header text-center">
+          <div class="reviews-eyebrow-wrap">
+            <span class="reviews-eyebrow-line line-left"></span>
+            <span class="reviews-eyebrow">
+              <svg class="google-icon-svg" width="14" height="14" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
+              VERIFIED GOOGLE REVIEWS
             </span>
-            <span style="color: var(--text-muted); font-size: 13px;">(8 Google Reviews)</span>
+            <span class="reviews-eyebrow-line line-right"></span>
+          </div>
+          <h2 class="brand-font reviews-main-title">
+            Trusted by <span class="reviews-title-accent">Devotees &amp; Families</span>
+          </h2>
+          <!-- Google Rating Pill Badge -->
+          <div class="google-rating-badge">
+            <svg class="google-icon-svg" width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
+            <span class="rating-score">5.0</span>
+            <span class="rating-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </span>
+            <span class="rating-count">(8 Google Reviews)</span>
           </div>
         </div>
 
+        <!-- Carousel Stack Wrap -->
         <div class="stack-section-wrap">
           <button class="stack-nav-btn stack-nav-prev" onclick="prevStackCard()" aria-label="Previous Review">
             <i class="fas fa-chevron-left"></i>
           </button>
 
           <div class="stack-container" id="testimonialStackContainer">
+            <!-- Review 0: C.S. AKSHAYA M -->
             <div class="stack-card card-left" onclick="goToStackCard(0)">
-              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
-                <div style="display: flex; align-items: center; gap: 12px;">
-                  <div
-                    style="width: 44px; height: 44px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; box-shadow: 0 4px 10px rgba(10,25,47,0.15);">
-                    R</div>
+              <div class="review-card-top">
+                <div class="reviewer-info">
+                  <div class="reviewer-avatar avatar-purple">A</div>
                   <div>
-                    <h3 style="font-size: 16px; margin: 0; font-weight: 700; color: var(--primary);">Ravi kumar</h3>
-                    <small style="color: var(--text-muted); font-size: 12px;">Arupadai Veedu Yatra</small>
+                    <h3 class="reviewer-name">C.S. AKSHAYA M</h3>
+                    <small class="reviewer-sub">City &amp; Outstation Rental</small>
                   </div>
                 </div>
-                <i class="fab fa-google" style="color: #4285F4; font-size: 18px;"></i>
+                <svg class="google-icon-svg" width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
               </div>
-              <div style="color: #f59e0b; font-size: 13px; margin-bottom: 12px;">
-                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                  class="fas fa-star"></i><i class="fas fa-star"></i>
+              <div class="review-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
               </div>
-              <p style="font-size: 14px; color: #475569; line-height: 1.6; margin: 0;">
-                "We recently travelled with Shivaputhra Travels for the 4 Days / 3 Nights Arupadai Veedu Yatra.
-                Everything was well organized from transportation to accommodation. The Innova Crysta was comfortable
-                and the journey was smooth. A beautiful spiritual experience for our family. 🙏 🛕"
+              <p class="review-body">
+                "Good prompt service! The driver arrived on time, handled our luggage and route navigation smoothly. Highly recommend Shivaputhra Travels for family trips."
               </p>
             </div>
 
+            <!-- Review 1: Ravi kumar -->
             <div class="stack-card card-center" onclick="goToStackCard(1)">
-              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
-                <div style="display: flex; align-items: center; gap: 12px;">
-                  <div
-                    style="width: 44px; height: 44px; border-radius: 50%; background: #059669; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; box-shadow: 0 4px 10px rgba(5,150,105,0.15);">
-                    K</div>
+              <div class="review-card-top">
+                <div class="reviewer-info">
+                  <div class="reviewer-avatar avatar-teal">R</div>
                   <div>
-                    <h3 style="font-size: 16px; margin: 0; font-weight: 700; color: var(--primary);">Kandha kumar</h3>
-                    <small style="color: var(--text-muted); font-size: 12px;">Family Pilgrimage</small>
+                    <h3 class="reviewer-name">Ravi kumar</h3>
+                    <small class="reviewer-sub">Arupadai Veedu Yatra</small>
                   </div>
                 </div>
-                <i class="fab fa-google" style="color: #4285F4; font-size: 18px;"></i>
+                <svg class="google-icon-svg" width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
               </div>
-              <div style="color: #f59e0b; font-size: 13px; margin-bottom: 12px;">
-                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                  class="fas fa-star"></i><i class="fas fa-star"></i>
+              <div class="review-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
               </div>
-              <p style="font-size: 14px; color: #475569; line-height: 1.6; margin: 0;">
-                "Had a wonderful journey with Shivaputhra Travels Chennai. Vehicle was clean, comfortable and well
-                maintained. The driver was polite and punctual, drove safely throughout the trip. Awesome and
-                hassle-free experience."
+              <p class="review-body">
+                "We recently travelled with Shivaputhra Travels for the 4 Days / 3 Nights Arupadai Veedu Yatra. Everything was well organized from transportation to accommodation. The Innova Crysta was comfortable and the journey was smooth. A beautiful spiritual experience for our family. 🙏 🛕"
               </p>
             </div>
 
+            <!-- Review 2: Sathish R -->
             <div class="stack-card card-right" onclick="goToStackCard(2)">
-              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
-                <div style="display: flex; align-items: center; gap: 12px;">
-                  <div
-                    style="width: 44px; height: 44px; border-radius: 50%; background: #4f46e5; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; box-shadow: 0 4px 10px rgba(79,70,229,0.15);">
-                    A</div>
+              <div class="review-card-top">
+                <div class="reviewer-info">
+                  <div class="reviewer-avatar avatar-green">S</div>
                   <div>
-                    <h4 style="font-size: 16px; margin: 0; font-weight: 700; color: var(--primary);">C.S. AKSHAYA M</h4>
-                    <small style="color: var(--text-muted); font-size: 12px;">City & Outstation Rental</small>
+                    <h3 class="reviewer-name">Sathish R</h3>
+                    <small class="reviewer-sub">Chennai Trip</small>
                   </div>
                 </div>
-                <i class="fab fa-google" style="color: #4285F4; font-size: 18px;"></i>
+                <svg class="google-icon-svg" width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
               </div>
-              <div style="color: #f59e0b; font-size: 13px; margin-bottom: 12px;">
-                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                  class="fas fa-star"></i><i class="fas fa-star"></i>
+              <div class="review-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
               </div>
-              <p style="font-size: 14px; color: #475569; line-height: 1.6; margin: 0;">
-                "Good prompt service! The driver arrived on time at doorstep and handled luggage and route navigation
-                smoothly. Highly recommend Shivaputhra Travels for family trips."
+              <p class="review-body">
+                "Shivaputhra Travels Chennai. Vehicle was well-maintained. The driver was polite and helpful throughout the trip. Awesome and hassle-free experience."
               </p>
             </div>
           </div>
@@ -1257,21 +1575,64 @@
           </button>
         </div>
 
-        <div class="reviews-dots" id="reviewsDots" style="margin-top: 20px;">
+        <!-- Carousel Pagination Dots -->
+        <div class="reviews-dots" id="reviewsDots">
           <span class="review-dot" onclick="goToStackCard(0)"></span>
           <span class="review-dot active" onclick="goToStackCard(1)"></span>
           <span class="review-dot" onclick="goToStackCard(2)"></span>
         </div>
       </div>
+
+      <!-- Bottom Smooth Teal & Gold Transition Wave -->
+      <div class="reviews-bottom-accent" aria-hidden="true">
+        <svg class="reviews-wave-svg" viewBox="0 0 1440 64" preserveAspectRatio="none">
+          <path d="M0,24 C360,60 840,4 1440,32 L1440,40 C840,12 360,68 0,32 Z" fill="#F5B82E"></path>
+          <path d="M0,30 C360,66 840,10 1440,38 L1440,64 L0,64 Z" fill="#003F43"></path>
+        </svg>
+      </div>
     </section>
 
     <!-- Frequently Asked Questions (Matches FAQPage JSON-LD Schema) -->
     <section class="faq-section" id="home-faq-section">
-      <div class="container faq-container">
-        <div class="section-head" style="margin-bottom: 24px;">
-          <span class="sub"><i class="fas fa-question-circle" style="color: var(--accent);"></i> Clear Answers & Guidance</span>
-          <h2 class="brand-font" style="font-size: 32px;">Frequently Asked Questions</h2>
-          <p style="color: var(--text-muted); font-size: 14.5px; max-width: 650px; margin: 8px auto 0;">
+      <!-- Subtle Temple & Hill Silhouettes at Bottom Edges -->
+      <div class="faq-edge-silhouette faq-edge-left" aria-hidden="true">
+        <svg viewBox="0 0 220 260" preserveAspectRatio="none">
+          <!-- Distant Hills Left -->
+          <path d="M0,260 Q65,205 140,235 Q185,220 220,260 Z" fill="#075b5b" opacity="0.10"></path>
+          <!-- Temple Gopuram Silhouette -->
+          <rect x="28" y="160" width="66" height="100" rx="2" fill="#075b5b" opacity="0.13"></rect>
+          <rect x="33" y="132" width="56" height="30" rx="2" fill="#075b5b" opacity="0.14"></rect>
+          <rect x="38" y="106" width="46" height="28" rx="2" fill="#075b5b" opacity="0.15"></rect>
+          <rect x="43" y="84" width="36" height="24" rx="2" fill="#075b5b" opacity="0.16"></rect>
+          <rect x="48" y="66" width="26" height="20" rx="2" fill="#075b5b" opacity="0.17"></rect>
+          <path d="M51,66 L51,56 Q61,48 61,56 L61,66 Z" fill="#075b5b" opacity="0.18"></path>
+          <circle cx="54" cy="52" r="2" fill="#075b5b" opacity="0.2"></circle>
+          <circle cx="61" cy="49" r="2.5" fill="#075b5b" opacity="0.22"></circle>
+          <circle cx="68" cy="52" r="2" fill="#075b5b" opacity="0.2"></circle>
+        </svg>
+      </div>
+
+      <div class="faq-edge-silhouette faq-edge-right" aria-hidden="true">
+        <svg viewBox="0 0 220 260" preserveAspectRatio="none">
+          <!-- Distant Hills Right -->
+          <path d="M0,260 Q70,220 130,235 Q180,195 220,230 L220,260 Z" fill="#075b5b" opacity="0.10"></path>
+          <path d="M50,260 Q120,215 170,230 Q200,215 220,240 L220,260 Z" fill="#075b5b" opacity="0.08"></path>
+        </svg>
+      </div>
+
+      <div class="container faq-container" style="position: relative; z-index: 2;">
+        <div class="faq-header">
+          <div class="faq-eyebrow-wrap">
+            <span class="faq-eyebrow-line line-left"></span>
+            <span class="faq-eyebrow">
+              <i class="fas fa-question-circle" aria-hidden="true"></i> CLEAR ANSWERS &amp; GUIDANCE
+            </span>
+            <span class="faq-eyebrow-line line-right"></span>
+          </div>
+          <h2 class="brand-font faq-main-title">
+            Frequently Asked <span class="faq-title-accent">Questions</span>
+          </h2>
+          <p class="faq-subtitle">
             Everything you need to know about booking Tirupati packages, pilgrimage yatras, and luxury car rentals with Shivaputhra Travels.
           </p>
         </div>
@@ -1280,55 +1641,83 @@
           <!-- FAQ Item 1 -->
           <div class="faq-item active">
             <button type="button" class="faq-question-btn" onclick="toggleFaq(this)" aria-expanded="true">
-              <span>How do I book a Chennai to Tirupati car package with Shivaputhra Travels?</span>
-              <span class="faq-icon-wrap"><i class="fas fa-chevron-down"></i></span>
+              <span class="faq-q-left">
+                <span class="faq-q-icon-box" aria-hidden="true"><i class="fas fa-car"></i></span>
+                <span class="faq-q-text">How do I book a Chennai to Tirupati car package with Shivaputhra Travels?</span>
+              </span>
+              <span class="faq-icon-wrap" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
             </button>
             <div class="faq-answer">
-              <p style="margin: 0;">
-                You can book instantly by contacting our Tirupati desk on WhatsApp or calling +91 94443 20367 / +91 73389 39339. We arrange doorstep pickup in Chennai, sanitized AC cabs, Andhra border permit, breakfast/lunch arrangements, and VIP Darshan assistance.
-              </p>
+              <div class="faq-answer-inner">
+                <p>
+                  You can book instantly by contacting our Tirupati desk on WhatsApp or calling +91 94443 20367 / +91 73389 39339. We arrange doorstep pickup in Chennai, sanitized AC cabs, Andhra border permit, breakfast/lunch arrangements, and VIP Darshan assistance.
+                </p>
+              </div>
             </div>
           </div>
 
           <!-- FAQ Item 2 -->
           <div class="faq-item">
             <button type="button" class="faq-question-btn" onclick="toggleFaq(this)" aria-expanded="false">
-              <span>What vehicles are available for rental at Shivaputhra Travels Chennai?</span>
-              <span class="faq-icon-wrap"><i class="fas fa-chevron-down"></i></span>
+              <span class="faq-q-left">
+                <span class="faq-q-icon-box" aria-hidden="true"><i class="fas fa-car-side"></i></span>
+                <span class="faq-q-text">What vehicles are available for rental at Shivaputhra Travels Chennai?</span>
+              </span>
+              <span class="faq-icon-wrap" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
             </button>
             <div class="faq-answer">
-              <p style="margin: 0;">
-                We offer a versatile, well-maintained fleet including Sedans (Honda City, Corolla Altis), SUVs & MPVs (Toyota Innova, Innova Crysta, Innova Hycross, Fortuner), VIP luxury cars (Mercedes E & S-Class, Toyota Vellfire), and group travel vehicles (Force Urbania, 12+1 and 18+1 Tempo Travellers).
-              </p>
+              <div class="faq-answer-inner">
+                <p>
+                  We offer a versatile, well-maintained fleet including Sedans (Honda City, Corolla Altis), SUVs &amp; MPVs (Toyota Innova, Innova Crysta, Innova Hycross, Fortuner), VIP luxury cars (Mercedes E &amp; S-Class, Toyota Vellfire), and group travel vehicles (Force Urbania, 12+1 and 18+1 Tempo Travellers).
+                </p>
+              </div>
             </div>
           </div>
 
           <!-- FAQ Item 3 -->
           <div class="faq-item">
             <button type="button" class="faq-question-btn" onclick="toggleFaq(this)" aria-expanded="false">
-              <span>Are Andhra Pradesh border permit charges and driver beta included in the package price?</span>
-              <span class="faq-icon-wrap"><i class="fas fa-chevron-down"></i></span>
+              <span class="faq-q-left">
+                <span class="faq-q-icon-box" aria-hidden="true"><i class="fas fa-file-invoice"></i></span>
+                <span class="faq-q-text">Are Andhra Pradesh border permit charges and driver beta included in the package price?</span>
+              </span>
+              <span class="faq-icon-wrap" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
             </button>
             <div class="faq-answer">
-              <p style="margin: 0;">
-                Yes, our customized pilgrimage packages and outstation quotes are transparent with vehicle hire, fuel, Andhra commercial border taxes, and driver beta clearly specified upfront with zero hidden charges.
-              </p>
+              <div class="faq-answer-inner">
+                <p>
+                  Yes, our customized pilgrimage packages and outstation quotes are transparent with vehicle hire, fuel, Andhra commercial border taxes, and driver beta clearly specified upfront with zero hidden charges.
+                </p>
+              </div>
             </div>
           </div>
 
           <!-- FAQ Item 4 -->
           <div class="faq-item">
             <button type="button" class="faq-question-btn" onclick="toggleFaq(this)" aria-expanded="false">
-              <span>Can I hire a Tempo Traveller or Force Urbania for family temple tours in Tamil Nadu?</span>
-              <span class="faq-icon-wrap"><i class="fas fa-chevron-down"></i></span>
+              <span class="faq-q-left">
+                <span class="faq-q-icon-box" aria-hidden="true"><i class="fas fa-users"></i></span>
+                <span class="faq-q-text">Can I hire a Tempo Traveller or Force Urbania for family temple tours in Tamil Nadu?</span>
+              </span>
+              <span class="faq-icon-wrap" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
             </button>
             <div class="faq-answer">
-              <p style="margin: 0;">
-                Yes! We specialize in large family and group temple yatras including Aarupadai Veedu (6 Days), Kumbakonam 9 Navagraha Temples (3 Days), Thiruvannamalai Girivalam, and South India circuits with pushback luxury seating, high-roof cabins, and experienced highway chauffeurs.
-              </p>
+              <div class="faq-answer-inner">
+                <p>
+                  Yes! We specialize in large family and group temple yatras including Aarupadai Veedu (6 Days), Kumbakonam 9 Navagraha Temples (3 Days), Thiruvannamalai Girivalam, and South India circuits with pushback luxury seating, high-roof cabins, and experienced highway chauffeurs.
+                </p>
+              </div>
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- Bottom Smooth Teal & Gold Transition Wave -->
+      <div class="faq-bottom-accent" aria-hidden="true">
+        <svg class="faq-wave-svg" viewBox="0 0 1440 64" preserveAspectRatio="none">
+          <path d="M0,24 C360,60 840,4 1440,32 L1440,40 C840,12 360,68 0,32 Z" fill="#F5B82E"></path>
+          <path d="M0,30 C360,66 840,10 1440,38 L1440,64 L0,64 Z" fill="#003F43"></path>
+        </svg>
       </div>
     </section>
 
@@ -1336,29 +1725,55 @@
   </main>
 
   <footer>
-    <div class="container">
+    <!-- Subtle South Indian Temple & Distant Mountain Silhouettes -->
+    <div class="footer-decor-bg" aria-hidden="true">
+      <svg class="footer-decor-svg" viewBox="0 0 1440 260" preserveAspectRatio="none">
+        <!-- Distant Mountain Silhouettes across bottom -->
+        <path d="M0,260 L0,210 Q180,165 360,205 Q560,245 780,190 Q1020,140 1240,195 Q1350,220 1440,185 L1440,260 Z" fill="#075B5B" opacity="0.28"></path>
+        <path d="M0,260 L0,225 Q220,195 440,225 Q680,250 920,210 Q1180,175 1440,215 L1440,260 Z" fill="#002b2e" opacity="0.35"></path>
+        <!-- Subtle Temple Gopuram on Bottom-Left -->
+        <g opacity="0.16" fill="#0a7373">
+          <rect x="44" y="155" width="76" height="90" rx="2"></rect>
+          <rect x="50" y="130" width="64" height="27" rx="2"></rect>
+          <rect x="56" y="107" width="52" height="25" rx="2"></rect>
+          <rect x="62" y="87" width="40" height="22" rx="2"></rect>
+          <rect x="68" y="70" width="28" height="19" rx="2"></rect>
+          <path d="M72,70 L72,61 Q82,53 92,61 L92,70 Z"></path>
+          <circle cx="75" cy="57" r="2.2"></circle>
+          <circle cx="82" cy="54" r="2.6"></circle>
+          <circle cx="89" cy="57" r="2.2"></circle>
+        </g>
+      </svg>
+    </div>
+
+    <div class="container" style="position: relative; z-index: 2;">
       <div class="footer-grid">
-        <!-- Brand Column -->
-        <div class="footer-col">
-          <div class="footer-logo-wrap" style="cursor: pointer; margin-bottom: 16px;" title="Shivaputhra Travels">
-            <a href="index.html" style="display: block; text-decoration: none;">
+        <!-- Column 1: Brand Information -->
+        <div class="footer-col footer-col-brand">
+          <div class="footer-logo-wrap" style="cursor: pointer; margin-bottom: 14px;" title="Shivaputhra Travels">
+            <a href="index.html" style="display: inline-block; text-decoration: none;">
               <img src="images/brand/logo_dark.png" alt="Shivaputhra Travels" class="footer-logo-img" width="240" height="84" />
             </a>
+          </div>
+          <div class="footer-tagline-wrap">
+            <span class="footer-tagline-line"></span>
+            <span class="footer-tagline">EVERY MILE, A NEW MEMORY.</span>
+            <span class="footer-tagline-line"></span>
           </div>
           <p class="footer-brand-desc">
             Shivaputhra Travels | Force Urbania rental Chennai, temple tour packages, holiday packages, and 24/7 airport transfers at direct operator rates.
           </p>
           <div class="footer-social-bar">
-            <a href="https://maps.app.goo.gl/c4McCCwhZsK2hHNw7" target="_blank" class="footer-social-btn" title="Google Business Location & Reviews"><i class="fab fa-google"></i></a>
-            <a href="https://wa.me/917338939339" target="_blank" class="footer-social-btn" title="WhatsApp Inquiry"><i class="fab fa-whatsapp"></i></a>
-            <a href="tel:07338939339" class="footer-social-btn" title="Call Us"><i class="fas fa-phone-alt"></i></a>
-            <a href="mailto:booking.shivaputhratravels@gmail.com" class="footer-social-btn" title="Email Us"><i class="fas fa-envelope"></i></a>
+            <a href="https://maps.app.goo.gl/c4McCCwhZsK2hHNw7" target="_blank" class="footer-social-btn" title="Google Business Location &amp; Reviews" aria-label="Google Business Location &amp; Reviews"><i class="fab fa-google"></i></a>
+            <a href="https://wa.me/917338939339" target="_blank" class="footer-social-btn" title="WhatsApp Inquiry" aria-label="WhatsApp Inquiry"><i class="fab fa-whatsapp"></i></a>
+            <a href="tel:07338939339" class="footer-social-btn" title="Call Us" aria-label="Call Us"><i class="fas fa-phone-alt"></i></a>
+            <a href="mailto:booking.shivaputhratravels@gmail.com" class="footer-social-btn" title="Email Us" aria-label="Email Us"><i class="fas fa-envelope"></i></a>
           </div>
         </div>
 
-        <!-- Navigation Links Column -->
-        <div class="footer-col">
-          <h3>Navigation</h3>
+        <!-- Column 2: Quick Links -->
+        <div class="footer-col footer-col-divided">
+          <h4>Quick Links</h4>
           <ul class="footer-links">
             <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
             <li><a href="pages/local-rental-chennai.html"><i class="fas fa-chevron-right"></i> Cab Rental</a></li>
@@ -1371,61 +1786,76 @@
             <li><a href="pages/corporate-car-rental-chennai.html"><i class="fas fa-chevron-right"></i> Corporate Bookings</a></li>
             <li><a href="pages/about-us.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
             <li><a href="pages/contact-us.html"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
-            <li><a href="pages/contact-us.html#terms-section"><i class="fas fa-chevron-right"></i> Terms & Conditions</a></li>
+            <li><a href="pages/contact-us.html#terms-section"><i class="fas fa-chevron-right"></i> Terms &amp; Conditions</a></li>
           </ul>
         </div>
 
-        <!-- Top Yatra Packages Column -->
-        <div class="footer-col">
+        <!-- Column 3: Popular Yatras -->
+        <div class="footer-col footer-col-divided">
           <h4>Popular Yatras</h4>
-          <ul class="footer-links">
+          <ul class="footer-links footer-yatra-links">
             <li><a href="pages/temple-tour-packages-chennai.html"><i class="fas fa-place-of-worship"></i> South Indian Temple Tour (10D)</a></li>
             <li><a href="pages/chennai-to-tirupati-car-packages.html"><i class="fas fa-gopuram"></i> Tirupati Balaji Darshan (1D)</a></li>
             <li><a href="pages/temple-tour-packages-chennai.html"><i class="fas fa-om"></i> Aarupadai Veedu (6 Days)</a></li>
             <li><a href="pages/temple-tour-packages-chennai.html"><i class="fas fa-mountain"></i> Sabarimala Yatra (4 Days)</a></li>
             <li><a href="pages/temple-tour-packages-chennai.html"><i class="fas fa-star-and-crescent"></i> Navagraha Temples (3D)</a></li>
-            <li><a href="pages/temple-tour-packages-chennai.html"><i class="fas fa-map-marked-alt"></i> Rameswaram & Madurai</a></li>
+            <li><a href="pages/temple-tour-packages-chennai.html"><i class="fas fa-spa"></i> Rameswaram &amp; Madurai</a></li>
           </ul>
         </div>
 
-        <!-- Contact & Booking Card Column -->
-        <div class="footer-col">
+        <!-- Column 4: Office / Contact Card -->
+        <div class="footer-col footer-col-divided">
           <h4>Office</h4>
           <div class="footer-contact-card">
-            <div class="footer-contact-item" style="margin-bottom: 12px;">
-              <i class="fas fa-building" style="color: var(--accent);"></i>
-              <strong style="color: #ffffff; font-size: 14.5px; letter-spacing: 0.3px;">Shivaputhra Travels</strong>
+            <div class="footer-contact-item footer-contact-brand">
+              <i class="fas fa-building"></i>
+              <strong>Shivaputhra Travels</strong>
             </div>
 
             <div class="footer-contact-item">
               <i class="fas fa-phone-alt"></i>
-              <div>
-                <a href="tel:09444320367">+91 94443 20367</a><br>
+              <div class="footer-phone-stack">
+                <a href="tel:09444320367">+91 94443 20367</a>
                 <a href="tel:07338939339">+91 73389 39339</a>
               </div>
             </div>
 
             <div class="footer-contact-item">
               <i class="fas fa-envelope"></i>
-              <a href="mailto:booking.shivaputhratravels@gmail.com">booking.shivaputhratravels@gmail.com</a>
+              <a href="mailto:booking.shivaputhratravels@gmail.com" class="footer-email-link">booking.shivaputhratravels@gmail.com</a>
             </div>
 
             <div class="footer-contact-item">
               <i class="fas fa-map-marker-alt"></i>
-              <a href="https://maps.app.goo.gl/c4McCCwhZsK2hHNw7" target="_blank" style="color: inherit; text-decoration: underline;">No.19, Jawahar nagar, 1st street, Lakshmi Nagar, Porur, Chennai - 600122</a>
+              <a href="https://maps.app.goo.gl/c4McCCwhZsK2hHNw7" target="_blank" class="footer-address-link">No.19, Jawahar nagar, 1st street, Lakshmi Nagar, Porur, Chennai - 600122</a>
             </div>
 
-            <button class="btn btn-whatsapp" style="width: 100%; margin-top: 10px; border-radius: 10px; font-weight: 700;" onclick="openDirectWhatsApp('Website enquiry via Footer')">
+            <button type="button" class="btn btn-whatsapp footer-whatsapp-cta" onclick="openDirectWhatsApp('Website enquiry via Footer')">
               <i class="fab fa-whatsapp"></i> Chat on WhatsApp
             </button>
           </div>
         </div>
       </div>
+    </div>
 
-      <!-- Copyright Bar -->
-      <div class="copyright-bar">
-        <div>Â© 2026 Shivaputhra Travels. All Rights Reserved.</div>
-        <div style="color: #94a3b8;">Porur, Chennai - 600122 | Licensed & Registered Fleet Operator</div>
+    <!-- Smooth Curved Golden-Yellow Separator Above Copyright -->
+    <div class="footer-gold-curve" aria-hidden="true">
+      <svg viewBox="0 0 1440 44" preserveAspectRatio="none">
+        <path d="M0,10 Q720,44 1440,10 L1440,18 Q720,52 0,18 Z" fill="#F5B82E"></path>
+        <path d="M0,16 Q720,50 1440,16 L1440,44 L0,44 Z" fill="#003538"></path>
+      </svg>
+    </div>
+
+    <!-- Copyright Bar -->
+    <div class="footer-copyright-wrap">
+      <div class="container">
+        <div class="copyright-bar">
+          <div class="copyright-left">&copy; 2026 Shivaputhra Travels. All Rights Reserved.</div>
+          <div class="copyright-right">
+            <i class="fas fa-car" aria-hidden="true"></i>
+            <span>Porur, Chennai &ndash; 600122 | Licensed &amp; Registered Fleet Operator</span>
+          </div>
+        </div>
       </div>
     </div>
   </footer>

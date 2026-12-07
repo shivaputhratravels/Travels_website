@@ -1,0 +1,509 @@
+.holiday-tours-page {
+  --primary: #102a35;
+  --accent: #905200;
+  --holiday-teal: #003f43;
+  --holiday-dark-teal: #004c4c;
+  --holiday-gold: #f5b82e;
+  --holiday-cream: #fff5e8;
+  --holiday-green: #25d366;
+  --holiday-line: #e9dfd2;
+  --holiday-shadow: 0 5px 20px rgb(16 42 53 / 9%);
+  background: var(--holiday-cream);
+  color: var(--primary);
+}
+
+.holiday-tours-page .container {
+  max-width: 1280px;
+  padding-inline: clamp(16px, 3vw, 34px);
+}
+
+.holiday-tours-page :focus-visible {
+  outline: 3px solid #bd7500;
+  outline-offset: 3px;
+}
+
+.holiday-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--holiday-teal);
+  color: #fff;
+}
+
+.holiday-hero-photo {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 74%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 61% 57%;
+  z-index: -2;
+}
+
+.holiday-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, var(--holiday-teal) 25%, rgb(0 63 67 / 96%) 35%, rgb(0 63 67 / 55%) 50%, transparent 71%);
+}
+
+.holiday-hero-copy {
+  padding-block: clamp(42px, 5vw, 76px) clamp(80px, 8vw, 122px);
+}
+
+.holiday-kicker,
+.holiday-eyebrow {
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+.holiday-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 6px 13px;
+  color: var(--primary);
+  background: var(--holiday-gold);
+}
+
+.holiday-hero h1 {
+  font-size: clamp(2rem, 4.2vw, 3.9rem);
+  line-height: 1.08;
+  max-width: 13em;
+  margin: 14px 0 16px;
+  color: #fff;
+  text-shadow: 0 2px 12px rgb(0 32 34 / 35%);
+}
+
+.holiday-hero h1 span {
+  display: block;
+  color: var(--holiday-gold);
+  font: inherit;
+}
+
+.holiday-hero p {
+  color: #fff;
+  max-width: 49ch;
+  font-size: clamp(.9375rem, 1.25vw, 1.0625rem);
+  line-height: 1.66;
+  margin-bottom: 24px;
+}
+
+.holiday-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.holiday-tours-page .btn-whatsapp,
+.holiday-tours-page .mobile-fab-whatsapp {
+  background: var(--holiday-green);
+  color: #06382c;
+}
+
+.holiday-tours-page .btn-whatsapp:hover { background: #38e47b; }
+
+.holiday-actions .btn,
+.holiday-packages .btn {
+  min-height: 44px;
+  padding: 9px 16px;
+  font-size: .875rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.holiday-actions .holiday-call {
+  background: rgb(0 63 67 / 72%);
+  border: 1px solid var(--holiday-gold);
+  color: #fff;
+}
+
+.holiday-actions .holiday-call i { color: var(--holiday-gold); }
+.holiday-actions .holiday-call:hover { background: var(--holiday-dark-teal); }
+
+.holiday-wave {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: clamp(35px, 5vw, 77px);
+  pointer-events: none;
+}
+
+.holiday-highlights {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: -30px 0 0;
+  padding: 10px;
+  list-style: none;
+  background: white;
+  border: 1px solid var(--holiday-line);
+  border-radius: 16px;
+  box-shadow: var(--holiday-shadow);
+}
+
+.holiday-highlights li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px clamp(8px, 1.3vw, 19px);
+}
+
+.holiday-highlights li + li { border-inline-start: 1px solid var(--holiday-line); }
+
+.holiday-highlights i {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ffefcd;
+  color: var(--accent);
+}
+
+.holiday-highlights strong,
+.holiday-highlights span { display: block; }
+.holiday-highlights strong { font-size: .875rem; line-height: 1.3; }
+.holiday-highlights span { font-size: .78rem; color: #536373; margin-top: 4px; }
+
+.holiday-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 9px;
+  color: #536373;
+  font-size: .75rem;
+  margin-block: 24px 20px;
+}
+
+.holiday-breadcrumbs a { color: var(--holiday-dark-teal); }
+.holiday-breadcrumbs i { font-size: .55rem; }
+
+.holiday-tours-page .happy-clients-section {
+  padding: clamp(16px, 2.8vw, 38px);
+  margin: 0;
+  border-color: var(--holiday-line);
+  border-radius: 18px;
+  box-shadow: var(--holiday-shadow);
+}
+
+.holiday-tours-page .happy-clients-header { margin-bottom: clamp(17px, 2vw, 25px); }
+
+.holiday-tours-page .happy-clients-badge {
+  background: #ffefcd;
+  border-color: transparent;
+  color: var(--accent);
+  font-size: .73rem;
+}
+
+.holiday-tours-page .happy-clients-title,
+.holiday-packages-header h2 {
+  color: var(--primary);
+  font-size: clamp(1.55rem, 2.8vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.18;
+}
+
+.holiday-tours-page .happy-clients-subtitle,
+.holiday-packages-header p {
+  font-size: clamp(.875rem, 1.15vw, 1rem);
+  color: #536373;
+  line-height: 1.55;
+}
+
+.holiday-tours-page .happy-slider-container {
+  background: var(--holiday-teal);
+  border: 0;
+}
+
+.holiday-tours-page .happy-slide-track {
+  height: clamp(240px, 34vw, 430px);
+  min-height: 0;
+}
+
+.holiday-tours-page .happy-slide-img-box { min-height: 0; }
+.holiday-tours-page .happy-slide-img-box img { object-position: center 51%; }
+.holiday-tours-page .happy-slide:nth-child(2) img { object-position: center 43%; }
+
+.holiday-tours-page .happy-slider-footer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 0;
+  padding: 0 12px;
+  background: transparent;
+  pointer-events: none;
+}
+
+.holiday-tours-page .happy-nav-btn,
+.holiday-tours-page .happy-slider-dots { pointer-events: auto; }
+
+.holiday-tours-page .happy-nav-btn {
+  width: 44px;
+  height: 44px;
+  color: #fff;
+  background: var(--primary);
+  border: 1px solid rgb(255 255 255 / 75%);
+}
+
+.holiday-tours-page .happy-nav-btn:hover { background: var(--holiday-dark-teal); }
+
+.holiday-tours-page .happy-slider-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 4px;
+  border-radius: 999px;
+  background: rgb(16 42 53 / 85%);
+  gap: 0;
+}
+
+.holiday-tours-page .happy-dot,
+.holiday-tours-page .happy-dot.active {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 30px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+.holiday-tours-page .happy-dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  border-radius: 999px;
+}
+
+.holiday-tours-page .happy-dot.active::before {
+  width: 15px;
+  background: var(--holiday-gold);
+}
+
+.holiday-tours-page .happy-timer-bar { display: none; }
+
+.holiday-packages {
+  padding-block: clamp(42px, 6vw, 85px);
+}
+
+.holiday-packages-header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  margin-bottom: clamp(22px, 3vw, 36px);
+}
+
+.holiday-packages-header h2 { margin: 6px 0 8px; }
+.holiday-packages-header .holiday-eyebrow { color: var(--accent); font-size: .76rem; }
+
+.holiday-packages-header .btn {
+  flex-shrink: 0;
+  color: var(--primary);
+  background: white;
+  border-color: #c28013;
+}
+
+.holiday-packages-header .btn:hover { background: #ffefcd; }
+.holiday-packages-header .btn .fa-gopuram { color: var(--accent); }
+
+.holiday-packages .packages-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.2vw, 30px);
+}
+
+.holiday-packages .pkg-card {
+  min-width: 0;
+  background: #fff;
+  border-color: var(--holiday-line);
+  border-radius: 16px;
+  box-shadow: var(--holiday-shadow);
+}
+
+.holiday-packages .pkg-card:hover { transform: translateY(-3px); }
+
+.holiday-packages .pkg-img-wrap {
+  height: auto;
+  aspect-ratio: 1.95;
+  background: #e6eeeb;
+}
+
+.holiday-packages .pkg-card:hover img { transform: scale(1.035); }
+
+.holiday-packages .pkg-img-badge {
+  background: var(--holiday-dark-teal);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: .75rem;
+}
+
+.holiday-packages .pkg-body { padding: clamp(16px, 1.8vw, 24px); }
+.holiday-packages .pkg-duration { font-size: .8rem; }
+
+.holiday-packages .pkg-title {
+  color: var(--primary);
+  font-size: clamp(1.075rem, 1.55vw, 1.25rem);
+  line-height: 1.3;
+  margin-bottom: 14px;
+}
+
+.holiday-packages .pkg-features {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  color: #435565;
+  font-size: .875rem;
+  line-height: 1.55;
+  margin-bottom: 19px;
+}
+
+.holiday-packages .pkg-features li {
+  display: grid;
+  grid-template-columns: 15px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+}
+
+.holiday-packages .pkg-footer {
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-color: var(--holiday-line);
+}
+
+.holiday-packages .pricing-note { font-size: .8rem; }
+
+.holiday-photo-credits {
+  margin-top: 22px;
+  color: #536373;
+  font-size: .8rem;
+}
+
+.holiday-photo-credits summary { width: fit-content; cursor: pointer; }
+.holiday-photo-credits ul { margin: 8px 0 0 1.25em; }
+.holiday-photo-credits a { color: var(--holiday-dark-teal); text-decoration: underline; }
+
+.holiday-tours-page footer {
+  background: linear-gradient(135deg, var(--holiday-dark-teal), var(--holiday-teal)) !important;
+  padding: clamp(32px, 5vw, 64px) 0 24px !important;
+}
+
+.holiday-tours-page .footer-grid {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr) minmax(0, 1.1fr) minmax(0, 1.45fr);
+  gap: clamp(24px, 3.3vw, 48px);
+  margin-bottom: 36px;
+}
+
+.holiday-tours-page .footer-col h3,
+.holiday-tours-page .footer-col h4,
+.holiday-tours-page .footer-links i,
+.holiday-tours-page .footer-links [aria-current="page"],
+.holiday-tours-page .footer-contact-item i { color: #ffda81 !important; }
+
+.holiday-tours-page .footer-logo-img { height: 54px; }
+.holiday-tours-page .footer-links li { margin-bottom: 10px; }
+
+.holiday-tours-page .footer-brand-desc,
+.holiday-tours-page .footer-links a,
+.holiday-tours-page .footer-contact-item,
+.holiday-tours-page .copyright-bar { color: #fff; }
+
+.holiday-tours-page .footer-contact-card {
+  padding: clamp(14px, 1.6vw, 22px);
+  background: rgb(0 33 34 / 22%);
+  border-color: rgb(255 255 255 / 23%);
+  box-shadow: none;
+}
+
+.holiday-tours-page .footer-contact-item {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-items: start;
+  gap: 9px;
+}
+
+.holiday-tours-page .footer-contact-item a { overflow-wrap: anywhere; }
+
+.holiday-tours-page .copyright-bar {
+  flex-wrap: wrap;
+  row-gap: 6px;
+  border-color: rgb(255 255 255 / 26%);
+}
+
+.holiday-tours-page .copyright-bar > :last-child { color: #d9edeb !important; }
+
+@media (max-width: 991px) {
+  .holiday-highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .holiday-highlights li:nth-child(odd) { border-inline-start: 0; }
+  .holiday-highlights li:nth-child(n + 3) { border-top: 1px solid var(--holiday-line); }
+  .holiday-packages .packages-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .holiday-tours-page .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .holiday-tours-page footer { padding-bottom: 85px !important; }
+
+  .holiday-tours-page .mobile-floating-actions {
+    display: flex;
+    left: 50%;
+    right: auto;
+    bottom: 12px;
+    transform: translateX(-50%);
+    gap: 8px;
+    z-index: 900;
+  }
+
+  .holiday-tours-page .mobile-fab {
+    position: relative;
+    inset: auto;
+    width: 44px;
+    height: 44px;
+    font-size: 19px;
+    box-shadow: var(--holiday-shadow);
+  }
+
+  .holiday-tours-page .mobile-fab::before { display: none; }
+  .holiday-tours-page .mobile-fab-call { background: var(--holiday-dark-teal); }
+}
+
+@media (max-width: 680px) {
+  .holiday-hero-photo {
+    width: 100%;
+    height: 53%;
+    object-position: 60% 55%;
+  }
+
+  .holiday-hero::before {
+    background: linear-gradient(0deg, var(--holiday-teal) 49%, rgb(0 63 67 / 80%) 65%, transparent 100%);
+  }
+
+  .holiday-hero-copy { padding-top: clamp(102px, 23vw, 168px); }
+  .holiday-hero h1 { margin-bottom: 12px; }
+  .holiday-hero p { margin-bottom: 18px; }
+  .holiday-highlights { padding: 6px; }
+  .holiday-highlights li { gap: 8px; padding: 9px 6px; align-items: start; }
+  .holiday-highlights i { flex-basis: 28px; height: 28px; font-size: .75rem; }
+  .holiday-highlights strong { font-size: .8rem; }
+  .holiday-highlights span { font-size: .72rem; }
+  .holiday-tours-page .happy-slide-track { height: clamp(216px, 64vw, 360px); }
+  .holiday-packages .packages-grid { grid-template-columns: minmax(0, 1fr); }
+  .holiday-tours-page .footer-grid { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+@media (max-width: 390px) {
+  .holiday-actions .btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holiday-tours-page .happy-slide,
+  .holiday-tours-page .pkg-card,
+  .holiday-tours-page .pkg-img-wrap img { transition: none; }
+}

@@ -43,7 +43,7 @@
   <meta name="twitter:image" content="https://www.shivaputhratravels.com/images/urbania/force_urbania.webp" />
 
   <!-- Favicon & Mobile Theme -->
-  <meta name="theme-color" content="#0a192f" />
+  <meta name="theme-color" content="#003F43" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <!-- Favicons for Google Search & Devices -->
@@ -60,6 +60,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cinzel:wght@600;700;800&family=Oregano:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/urbania-rental.css">
 
   
   <!-- Schema.org Structured Data -->
@@ -93,8 +94,8 @@
   </script>
 
 </head>
-<body>
-  <header>
+<body class="urbania-rental">
+  <header class="site-header">
     <div class="container nav-container">
       <div class="logo-wrapper" style="cursor: pointer;" title="Shivaputhra Travels">
         <a href="../index.html" style="display: block; text-decoration: none;">
@@ -104,8 +105,8 @@
 
       <!-- Desktop Links -->
       <ul class="nav-links">
-        <li><a href="../index.html" id="nav-home" ><i class="fas fa-home" style="font-size: 13px;"></i> Home</a></li>
-        <li><a href="urbania-rental-chennai.html" id="nav-urbania" class="active"><i class="fas fa-crown" style="font-size: 13px;"></i> Urbania Rental</a></li>
+        <li><a href="../index.html" id="nav-home"><i class="fas fa-home" style="font-size: 13px;"></i> Home</a></li>
+        <li><a href="urbania-rental-chennai.html" id="nav-urbania" class="active" aria-current="page"><i class="fas fa-crown" style="font-size: 13px;"></i> Urbania Rental</a></li>
 
         <li class="nav-item-dropdown">
           <a href="local-rental-chennai.html" id="nav-cab-rental">
@@ -126,7 +127,7 @@
         </li>
 
         <li class="nav-item-dropdown">
-          <a href="tour-packages-chennai.html" id="nav-packages" >
+          <a href="tour-packages-chennai.html" id="nav-packages">
             <i class="fas fa-map-marked-alt" style="font-size: 13px;"></i> Tour Packages <i class="fas fa-chevron-down dropdown-arrow" style="font-size: 10px; margin-left: 2px;"></i>
           </a>
           <ul class="dropdown-menu">
@@ -148,9 +149,9 @@
           </ul>
         </li>
 
-        <li><a href="corporate-car-rental-chennai.html" id="nav-corporate" ><i class="fas fa-briefcase" style="font-size: 13px;"></i> Corporate Bookings</a></li>
-        <li><a href="about-us.html" id="nav-about" ><i class="fas fa-info-circle" style="font-size: 13px;"></i> About Us</a></li>
-        <li><a href="contact-us.html" id="nav-contact" ><i class="fas fa-envelope" style="font-size: 13px;"></i> Contact Us</a></li>
+        <li><a href="corporate-car-rental-chennai.html" id="nav-corporate"><i class="fas fa-briefcase" style="font-size: 13px;"></i> Corporate Bookings</a></li>
+        <li><a href="about-us.html" id="nav-about"><i class="fas fa-info-circle" style="font-size: 13px;"></i> About Us</a></li>
+        <li><a href="contact-us.html" id="nav-contact"><i class="fas fa-envelope" style="font-size: 13px;"></i> Contact Us</a></li>
       </ul>
 
       <!-- Desktop CTA Button Group -->
@@ -161,7 +162,7 @@
       </div>
 
       <!-- Mobile Hamburger Button -->
-      <button class="mobile-menu-btn" onclick="toggleMobileMenu(true)" aria-label="Open Navigation Menu">
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu(true)" aria-label="Open Navigation Menu" aria-controls="side-drawer" aria-expanded="false">
         <i class="fas fa-bars"></i>
       </button>
     </div>
@@ -169,7 +170,7 @@
 
   <!-- Mobile Side Drawer & Backdrop Overlay -->
   <div class="side-drawer-overlay" id="drawer-overlay" onclick="toggleMobileMenu(false)"></div>
-  <aside class="side-drawer" id="side-drawer">
+  <aside class="side-drawer" id="side-drawer" aria-label="Mobile navigation" inert>
     <div class="drawer-header">
       <div style="cursor: pointer;" title="Shivaputhra Travels">
         <a href="../index.html" style="display: block; text-decoration: none;">
@@ -182,11 +183,11 @@
     </div>
 
     <ul class="drawer-links">
-      <li><a href="../index.html" id="drawer-home" ><i class="fas fa-home" style="color: var(--accent);"></i> Home</a></li>
-      <li><a href="urbania-rental-chennai.html" id="drawer-urbania" class="active"><i class="fas fa-crown" style="color: var(--accent);"></i> Urbania Rental</a></li>
+      <li><a href="../index.html" id="drawer-home"><i class="fas fa-home" style="color: var(--accent);"></i> Home</a></li>
+      <li><a href="urbania-rental-chennai.html" id="drawer-urbania" class="active" aria-current="page"><i class="fas fa-crown" style="color: var(--accent);"></i> Urbania Rental</a></li>
 
       <li class="drawer-item-dropdown" id="drawer-dropdown-cab">
-        <a href="javascript:void(0)" onclick="toggleMobileSubmenu(event)" id="drawer-cab-rental" role="button" aria-expanded="false" aria-label="Toggle Cab Rental Submenu" style="cursor: pointer;">
+        <a href="javascript:void(0)" onclick="toggleMobileSubmenu(event)" id="drawer-cab-rental" role="button" aria-controls="drawer-submenu-cab" aria-expanded="false" aria-label="Toggle Cab Rental Submenu"  style="cursor: pointer;">
           <i class="fas fa-taxi" style="color: var(--accent);"></i>
           <span>Cab Rental</span>
           <i class="fas fa-chevron-down drawer-chevron" style="margin-left: auto; font-size: 11px; transition: transform 0.3s ease;"></i>
@@ -206,7 +207,7 @@
       </li>
 
       <li class="drawer-item-dropdown" id="drawer-dropdown-packages">
-        <a href="javascript:void(0)" onclick="toggleMobileSubmenu(event)" id="drawer-packages" role="button" aria-expanded="false" aria-label="Toggle Tour Packages Submenu"  style="cursor: pointer;">
+        <a href="javascript:void(0)" onclick="toggleMobileSubmenu(event)" id="drawer-packages" role="button" aria-controls="drawer-submenu-packages" aria-expanded="false" aria-label="Toggle Tour Packages Submenu"  style="cursor: pointer;">
           <i class="fas fa-map-marked-alt" style="color: var(--accent);"></i>
           <span>Tour Packages</span>
           <i class="fas fa-chevron-down drawer-chevron" style="margin-left: auto; font-size: 11px; transition: transform 0.3s ease;"></i>
@@ -235,9 +236,9 @@
         </ul>
       </li>
 
-      <li><a href="corporate-car-rental-chennai.html" id="drawer-corporate" ><i class="fas fa-briefcase" style="color: var(--accent);"></i> Corporate Bookings</a></li>
-      <li><a href="about-us.html" id="drawer-about" ><i class="fas fa-info-circle" style="color: var(--accent);"></i> About Us</a></li>
-      <li><a href="contact-us.html" id="drawer-contact" ><i class="fas fa-envelope" style="color: var(--accent);"></i> Contact Us</a></li>
+      <li><a href="corporate-car-rental-chennai.html" id="drawer-corporate"><i class="fas fa-briefcase" style="color: var(--accent);"></i> Corporate Bookings</a></li>
+      <li><a href="about-us.html" id="drawer-about"><i class="fas fa-info-circle" style="color: var(--accent);"></i> About Us</a></li>
+      <li><a href="contact-us.html" id="drawer-contact"><i class="fas fa-envelope" style="color: var(--accent);"></i> Contact Us</a></li>
     </ul>
 
     <div class="drawer-footer">
@@ -250,45 +251,48 @@
     </div>
   </aside>
 
-  <!-- Hero Section -->
-  <section class="page-hero-banner" style="background: linear-gradient(rgba(10, 25, 47, 0.9), rgba(10, 25, 47, 0.95)), url('../images/urbania/force_urbania.webp') center/cover no-repeat; padding: 60px 0 50px; color: #ffffff; text-align: center;">
-    <div class="container">
-      <div style="font-size: 13px; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 8px;">
-        <a href="../index.html" style="color: #94a3b8; text-decoration: none;">Home</a> <span style="color: #64748b;">/</span> <span style="color: var(--accent);">Luxury Fleet</span> <span style="color: #64748b;">/</span> <span style="color: var(--accent);">Urbania Rental</span>
-      </div>
-      <h1 class="brand-font" style="font-size: clamp(28px, 4.5vw, 44px); color: #ffffff; margin-bottom: 12px; line-height: 1.2;">
-        Urbania Rental in Chennai
-      </h1>
-      <p style="font-size: clamp(14px, 1.8vw, 17px); color: #cbd5e1; max-width: 820px; margin: 0 auto 24px; line-height: 1.6;">
-        Ultimate Luxury Group Travel in Chennai with Individual Reclining Captain Seats, Individual AC Vents, Ambient Aircraft Lighting, Panoramic Windows & Air Suspension.
-      </p>
-
-      <!-- Trust Badges Strip -->
-      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 28px;">
-        <div class="trust-pill" style="background: rgba(255,255,255,0.08); color: #ffffff; border: 1px solid rgba(255,255,255,0.15);"><i class="fas fa-crown" style="color: var(--accent);"></i> 12 & 16 Seater Options</div>
-        <div class="trust-pill" style="background: rgba(255,255,255,0.08); color: #ffffff; border: 1px solid rgba(255,255,255,0.15);"><i class="fas fa-couch" style="color: #38bdf8;"></i> Reclining Captain Seats</div>
-        <div class="trust-pill" style="background: rgba(255,255,255,0.08); color: #ffffff; border: 1px solid rgba(255,255,255,0.15);"><i class="fas fa-wind" style="color: var(--accent);"></i> Individual AC Vents</div>
-        <div class="trust-pill" style="background: rgba(255,255,255,0.08); color: #ffffff; border: 1px solid rgba(255,255,255,0.15);"><i class="fas fa-shield-alt" style="color: #22c55e;"></i> Direct Operator Tariff</div>
-      </div>
-
-      <!-- Hero Action Buttons -->
-      <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
-        <button class="btn btn-whatsapp" style="padding: 13px 28px; font-size: 15px; font-weight: 700;" onclick="openDirectWhatsApp('Force Urbania Rental Booking Inquiry')">
-          <i class="fab fa-whatsapp"></i> Book Force Urbania on WhatsApp
-        </button>
-        <a href="tel:09444320367" class="btn btn-outline" style="padding: 13px 26px; font-size: 15px; font-weight: 700; color: #ffffff; border-color: rgba(255,255,255,0.3);">
-          <i class="fas fa-phone-alt" style="color: var(--accent);"></i> Call +91 94443 20367
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Force Urbania Showcase Content -->
   <main>
-    <section class="section-container" style="padding: 50px 0;">
+    <section class="urbania-hero">
+      <div class="urbania-hero-photo">
+        <img src="../images/urbania/urbania_exterior_travel.webp" alt="" width="1376" height="768" fetchpriority="high">
+      </div>
+      <div class="container urbania-hero-content">
+        <nav aria-label="Breadcrumb" class="urbania-breadcrumb">
+          <ol>
+            <li><a href="../index.html">Home</a></li>
+            <li>Luxury Fleet</li>
+            <li aria-current="page">Urbania Rental</li>
+          </ol>
+        </nav>
+        <h1 class="brand-font">Urbania Rental <span>in Chennai</span></h1>
+        <p>
+          Ultimate Luxury Group Travel in Chennai with Individual Reclining Captain Seats, Individual AC Vents, Ambient Aircraft Lighting, Panoramic Windows &amp; Air Suspension.
+        </p>
+        <ul class="urbania-hero-highlights">
+          <li><i class="fas fa-users" aria-hidden="true"></i> 12 &amp; 16 Seater Options</li>
+          <li><i class="fas fa-chair" aria-hidden="true"></i> Reclining Captain Seats</li>
+          <li><i class="fas fa-snowflake" aria-hidden="true"></i> Individual AC Vents</li>
+          <li><i class="fas fa-shield-alt" aria-hidden="true"></i> Direct Operator Tariff</li>
+        </ul>
+        <div class="urbania-hero-actions">
+          <button type="button" class="btn urbania-hero-book" onclick="openDirectWhatsApp('Force Urbania Rental Booking Inquiry')">
+            <i class="fab fa-whatsapp" aria-hidden="true"></i> Book Force Urbania on WhatsApp
+          </button>
+          <a href="tel:09444320367" class="btn urbania-hero-call">
+            <i class="fas fa-phone-alt" aria-hidden="true"></i> Call +91 94443 20367
+          </a>
+        </div>
+      </div>
+      <svg class="urbania-hero-wave" viewBox="0 0 1440 68" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#F5B82E" d="M0 12C295 60 453 80 744 44S1200 -6 1440 18V68H0Z"/>
+        <path fill="#075B5B" d="M0 29C322 68 484 76 746 51S1205 10 1440 43V68H0Z"/>
+        <path fill="#FFFAF3" d="M0 58C310 65 560 62 790 58S1230 39 1440 60V68H0Z"/>
+      </svg>
+    </section>
+
+    <section class="urbania-showcase" aria-labelledby="urbania-showcase-title">
       <div class="container">
-        <!-- Reused Spotlight Section -->
-        <div class="urbania-spotlight-section" style="padding: 0; background: none;">
+        <div class="urbania-spotlight-section">
           <div class="urbania-card-wrap">
             <div class="urbania-grid">
               <!-- Left Column: Interactive Image Slideshow & Specs -->
@@ -297,7 +301,7 @@
                 <div class="urbania-slider-wrapper" id="urbania-gallery-slider">
                   <div class="urbania-slider-viewport">
                     <!-- Slide 1: VIP Exterior -->
-                    <div class="urbania-slide active">
+                    <div class="urbania-slide">
                       <img src="../images/urbania/force_urbania.webp" alt="Force Urbania Luxury Van Exterior - Shivaputhra Travels" width="700" height="420" />
                       <div class="urbania-slide-caption">
                         <i class="fas fa-crown"></i> VIP Executive Exterior
@@ -305,8 +309,8 @@
                     </div>
 
                     <!-- Slide 2: Reclining Captain Seats -->
-                    <div class="urbania-slide">
-                      <img src="../images/urbania/urbania_interior_seats.webp" alt="Force Urbania Luxury Reclining Captain Seats Interior - Shivaputhra Travels" width="700" height="420" loading="lazy" />
+                    <div class="urbania-slide active">
+                      <img src="../images/urbania/urbania_interior_seats.webp" alt="Force Urbania Luxury Reclining Captain Seats Interior - Shivaputhra Travels" width="700" height="420" />
                       <div class="urbania-slide-caption">
                         <i class="fas fa-chair"></i> Plush Reclining Captain Seats
                       </div>
@@ -339,21 +343,21 @@
                 </div>
 
                 <!-- Interactive Thumbnails -->
-                <div class="urbania-thumbnails-strip" id="urbania-thumbnails">
-                  <button type="button" class="urbania-thumb-btn active" onclick="setUrbaniaSlide(0)">
-                    <img src="../images/urbania/force_urbania.webp" alt="12 and 16 Seater Force Urbania luxury van exterior Chennai" />
+                <div class="urbania-thumbnails-strip" id="urbania-thumbnails" role="group" aria-label="Vehicle photos">
+                  <button type="button" class="urbania-thumb-btn" onclick="setUrbaniaSlide(0, true)" aria-pressed="false">
+                    <img src="../images/urbania/force_urbania_thumb.webp" alt="" loading="lazy" />
                     <span>Exterior</span>
                   </button>
-                  <button type="button" class="urbania-thumb-btn" onclick="setUrbaniaSlide(1)">
-                    <img src="../images/urbania/urbania_interior_seats.webp" alt="Force Urbania reclining captain seats luxury interior" />
+                  <button type="button" class="urbania-thumb-btn active" onclick="setUrbaniaSlide(1, true)" aria-pressed="true">
+                    <img src="../images/urbania/urbania_interior_seats_thumb.webp" alt="" loading="lazy" />
                     <span>Captain Seats</span>
                   </button>
-                  <button type="button" class="urbania-thumb-btn" onclick="setUrbaniaSlide(2)">
-                    <img src="../images/urbania/urbania_interior_cabin.webp" alt="Force Urbania high roof walk-in cabin with ambient lighting" />
+                  <button type="button" class="urbania-thumb-btn" onclick="setUrbaniaSlide(2, true)" aria-pressed="false">
+                    <img src="../images/urbania/urbania_interior_cabin_thumb.webp" alt="" loading="lazy" />
                     <span>High Cabin</span>
                   </button>
-                  <button type="button" class="urbania-thumb-btn" onclick="setUrbaniaSlide(3)">
-                    <img src="../images/urbania/urbania_exterior_travel.webp" alt="Force Urbania outstation travel rental in Chennai" />
+                  <button type="button" class="urbania-thumb-btn" onclick="setUrbaniaSlide(3, true)" aria-pressed="false">
+                    <img src="../images/urbania/urbania_exterior_travel_thumb.webp" alt="" loading="lazy" />
                     <span>Highway Ride</span>
                   </button>
                 </div>
@@ -362,7 +366,7 @@
               <!-- Right Column: Specs & Highlights -->
               <div class="urbania-info-col">
                 <span class="urbania-sub-tag"><i class="fas fa-star" style="color: var(--accent);"></i> Ultimate Group Travel Experience</span>
-                <h2 class="urbania-main-title">12 & 16 Seater Force Urbania for Outstation, Temple Yatras & VIP Travel</h2>
+                <h2 class="urbania-main-title" id="urbania-showcase-title">12 & 16 Seater Force Urbania for Outstation, Temple Yatras & VIP Travel</h2>
                 <p class="urbania-lead-desc">
                   Experience first-class road travel with Chennai's most advanced 16 seater luxury tour vehicle. Ideal for group tours, Chennai to Sabarimala, Thiruchendur, Aarupadai Veedu, and Rameswaram temple yatras with ultra-quiet cabin aerodynamics and executive comfort.
                 </p>
@@ -370,33 +374,33 @@
                   <div class="urbania-feat-item">
                     <div class="feat-icon"><i class="fas fa-chair"></i></div>
                     <div>
-                      <h4>Individual Captain Seats</h4>
+                      <h3>Individual Captain Seats</h3>
                       <p>Plush leatherette seats with generous legroom, armrests, and multi-angle recline.</p>
                     </div>
                   </div>
                   <div class="urbania-feat-item">
                     <div class="feat-icon"><i class="fas fa-snowflake"></i></div>
                     <div>
-                      <h4>Individual AC & USB Ports</h4>
+                      <h3>Individual AC & USB Ports</h3>
                       <p>Dedicated AC louvers and personal fast-charging ports for every seat.</p>
                     </div>
                   </div>
                   <div class="urbania-feat-item">
                     <div class="feat-icon"><i class="fas fa-lightbulb"></i></div>
                     <div>
-                      <h4>Aircraft Ambient Lighting</h4>
+                      <h3>Aircraft Ambient Lighting</h3>
                       <p>Soft indirect LED ceiling illumination and reading lights for relaxing night journeys.</p>
                     </div>
                   </div>
                   <div class="urbania-feat-item">
                     <div class="feat-icon"><i class="fas fa-expand-arrows-alt"></i></div>
                     <div>
-                      <h4>Stand-Up High Roof</h4>
+                      <h3>Stand-Up High Roof</h3>
                       <p>6-foot cabin ceiling allowing adults to walk comfortably inside without bending.</p>
                     </div>
                   </div>
                 </div>
-                <div class="urbania-action-group" style="margin-top: 24px;">
+                <div class="urbania-action-group">
                   <button class="btn btn-whatsapp urbania-btn-wa" onclick="openDirectWhatsApp('Force Urbania 12 & 16 Seater Booking')">
                     <i class="fab fa-whatsapp"></i> Book Force Urbania
                   </button>
@@ -409,68 +413,65 @@
           </div>
         </div>
 
-        <!-- Urbania Tariff Table -->
-        <div style="margin-top: 50px;">
-          <div class="section-head" style="text-align: center; margin-bottom: 25px;">
-            <span class="sub-title" style="color: var(--accent); font-weight: 700; text-transform: uppercase; font-size: 12.5px; letter-spacing: 1px;">TRANSPARENT PRICING</span>
-            <h2 class="brand-font" style="font-size: 28px; color: var(--accent); margin-top: 4px;">Urbania Rental Tariff in Chennai</h2>
-            <div style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 6px;">
-              <span style="height: 2px; width: 40px; background: var(--accent); display: inline-block;"></span>
-              <i class="fas fa-crown" style="color: var(--accent); font-size: 14px;"></i>
-              <span style="height: 2px; width: 40px; background: var(--accent); display: inline-block;"></span>
-            </div>
-          </div>
+      </div>
+    </section>
 
-          <div class="table-responsive-wrapper">
-            <table class="master-tariff-table">
-              <thead>
-                <tr>
-                  <th>Vehicle</th>
-                  <th>Seats</th>
-                  <th>50 KM</th>
-                  <th>100 KM</th>
-                  <th>150 KM</th>
-                  <th>Add KM</th>
-                  <th>Add Hrs</th>
-                  <th>Outstation KM</th>
-                  <th>Bata</th>
-                  <th>Per Day</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Force Urbania Luxury</strong></td>
-                  <td>12+1</td>
-                  <td>5000</td>
-                  <td>10000</td>
-                  <td>15000</td>
-                  <td>38</td>
-                  <td>1000</td>
-                  <td>38</td>
-                  <td>1000</td>
-                  <td>300km</td>
-                </tr>
-                <tr>
-                  <td><strong>Force Urbania VIP Recliner</strong></td>
-                  <td>16+1</td>
-                  <td>5000</td>
-                  <td>10000</td>
-                  <td>15000</td>
-                  <td>40</td>
-                  <td>1200</td>
-                  <td>40</td>
-                  <td>1000</td>
-                  <td>300km</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+    <section class="urbania-pricing" aria-labelledby="urbania-tariff-title">
+      <div class="container">
+        <div class="urbania-section-heading">
+          <p>Transparent Pricing</p>
+          <h2 class="brand-font" id="urbania-tariff-title">Urbania Rental Tariff in Chennai</h2>
+          <div class="urbania-table-accent" aria-hidden="true"><i class="fas fa-car"></i></div>
+        </div>
+        <div class="table-responsive-wrapper" role="region" aria-labelledby="urbania-tariff-title" tabindex="0">
+          <table class="master-tariff-table">
+            <thead>
+              <tr>
+                <th scope="col">Vehicle</th>
+                <th scope="col">Seats</th>
+                <th scope="col">50 KM</th>
+                <th scope="col">100 KM</th>
+                <th scope="col">150 KM</th>
+                <th scope="col">Add KM</th>
+                <th scope="col">Add Hrs</th>
+                <th scope="col">Outstation KM</th>
+                <th scope="col">Bata</th>
+                <th scope="col">Per Day</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><img src="../images/urbania/force_urbania_thumb.webp" alt="" width="58" height="35" loading="lazy"><strong>Force Urbania Luxury</strong></th>
+                <td>12+1</td>
+                <td>5000</td>
+                <td>10000</td>
+                <td>15000</td>
+                <td>38</td>
+                <td>1000</td>
+                <td>38</td>
+                <td>1000</td>
+                <td>300km</td>
+              </tr>
+              <tr>
+                <th scope="row"><img src="../images/urbania/force_urbania_thumb.webp" alt="" width="58" height="35" loading="lazy"><strong>Force Urbania VIP Recliner</strong></th>
+                <td>16+1</td>
+                <td>5000</td>
+                <td>10000</td>
+                <td>15000</td>
+                <td>40</td>
+                <td>1200</td>
+                <td>40</td>
+                <td>1000</td>
+                <td>300km</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
         <!-- Tariff Terms Summary -->
-        <div style="background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0; padding: 24px; margin-top: 30px;">
-          <h3 style="font-size: 17px; color: var(--primary); margin-top: 0; margin-bottom: 12px;"><i class="fas fa-info-circle" style="color: var(--accent);"></i> Booking Terms for Force Urbania:</h3>
-          <ul style="font-size: 13.5px; color: #475569; line-height: 1.8; margin: 0; padding-left: 20px;">
+        <div class="urbania-terms">
+          <h3><i class="fas fa-info-circle" aria-hidden="true"></i> Booking Terms for Force Urbania:</h3>
+          <ul>
             <li>Distance and time are calculated from garage to garage in Chennai.</li>
             <li>Outstation tariff is subject to a minimum billing of 300 km per calendar day.</li>
             <li>Toll charges, interstate commercial entry permits, and parking fees are payable as per actuals.</li>
@@ -481,42 +482,32 @@
       </div>
     </section>
 
-    
-    <!-- Cross Linking Hub -->
-    <section class="section-container" style="background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 45px 0;">
+    <section class="urbania-related" aria-labelledby="urbania-related-title">
       <div class="container">
-        <div class="section-head" style="margin-bottom: 28px; text-align: center;">
-          <span class="sub-title" style="color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 12.5px;">EXPLORE MORE SERVICES</span>
-          <h2 class="brand-font" style="font-size: 26px; color: var(--primary); margin-top: 5px;">Related Travel & Rental Options</h2>
+        <div class="urbania-section-heading">
+          <p>Explore More Services</p>
+          <h2 class="brand-font" id="urbania-related-title">Related Travel &amp; Rental Options</h2>
         </div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px;">
-    
-          <a href="chennai-to-tirupati-car-packages.html" style="display: flex; flex-direction: column; gap: 8px; padding: 20px; background: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0; text-decoration: none; transition: transform 0.2s ease, box-shadow 0.2s ease; box-shadow: 0 4px 12px rgba(0,0,0,0.03);" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.08)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.03)'">
-            <div style="display: flex; align-items: center; gap: 10px;">
-              <div style="width: 36px; height: 36px; border-radius: 8px; background: rgba(217, 119, 6, 0.1); display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 16px;">
-                <i class="fas fa-om"></i>
-              </div>
-              <h3 style="font-size: 16px; font-weight: 700; color: var(--primary); margin: 0;">Tirupati Packages</h3>
+        <div class="urbania-related-grid">
+          <a class="urbania-related-card" href="chennai-to-tirupati-car-packages.html">
+            <div class="urbania-related-photo"><img src="../images/temples/temple_tour_3.webp" alt="" loading="lazy"></div>
+            <div class="urbania-related-copy">
+              <h3>Tirupati Packages</h3>
+              <p>Same-day &amp; 2-day darshan car packages from Chennai</p>
+              <span>Explore Details <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
             </div>
-            <p style="font-size: 13px; color: var(--text-muted); margin: 0; line-height: 1.5;">Same-day & 2-day darshan car packages from Chennai</p>
-            <span style="font-size: 12.5px; font-weight: 700; color: var(--accent); margin-top: auto; display: inline-flex; align-items: center; gap: 4px;">Explore Details <i class="fas fa-arrow-right" style="font-size: 10px;"></i></span>
           </a>
-        
-          <a href="temple-tour-packages-chennai.html" style="display: flex; flex-direction: column; gap: 8px; padding: 20px; background: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0; text-decoration: none; transition: transform 0.2s ease, box-shadow 0.2s ease; box-shadow: 0 4px 12px rgba(0,0,0,0.03);" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.08)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.03)'">
-            <div style="display: flex; align-items: center; gap: 10px;">
-              <div style="width: 36px; height: 36px; border-radius: 8px; background: rgba(217, 119, 6, 0.1); display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 16px;">
-                <i class="fas fa-gopuram"></i>
-              </div>
-              <h3 style="font-size: 16px; font-weight: 700; color: var(--primary); margin: 0;">Temple Tour Packages</h3>
+          <a class="urbania-related-card" href="temple-tour-packages-chennai.html">
+            <div class="urbania-related-photo"><img src="../images/temples/temple_tour_card.webp" alt="" loading="lazy"></div>
+            <div class="urbania-related-copy">
+              <h3>Temple Tour Packages</h3>
+              <p>Aarupadai Veedu, Navagraha &amp; South Indian pilgrimage circuits</p>
+              <span>Explore Details <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
             </div>
-            <p style="font-size: 13px; color: var(--text-muted); margin: 0; line-height: 1.5;">Aarupadai Veedu, Navagraha & South Indian pilgrimage circuits</p>
-            <span style="font-size: 12.5px; font-weight: 700; color: var(--accent); margin-top: auto; display: inline-flex; align-items: center; gap: 4px;">Explore Details <i class="fas fa-arrow-right" style="font-size: 10px;"></i></span>
           </a>
-        
         </div>
       </div>
     </section>
-    
   </main>
   <footer>
     <div class="container">
@@ -541,26 +532,25 @@
 
         <!-- Navigation Links Column -->
         <div class="footer-col">
-          <h3>Navigation</h3>
+          <h3>Quick Links</h3>
           <ul class="footer-links">
             <li><a href="../index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
             <li><a href="local-rental-chennai.html"><i class="fas fa-chevron-right"></i> Cab Rental</a></li>
             <li><a href="tour-packages-chennai.html"><i class="fas fa-chevron-right"></i> Tour Packages</a></li>
             <li><a href="chennai-to-tirupati-car-packages.html"><i class="fas fa-chevron-right"></i> Tirupati Packages</a></li>
             <li><a href="temple-tour-packages-chennai.html"><i class="fas fa-chevron-right"></i> Temple Tour Packages</a></li>
-            <li><a href="urbania-rental-chennai.html"><i class="fas fa-chevron-right"></i> Urbania Rental</a></li>
+            <li><a href="urbania-rental-chennai.html" aria-current="page"><i class="fas fa-chevron-right"></i> Urbania Rental</a></li>
             <li><a href="holiday-tour-packages-chennai.html"><i class="fas fa-chevron-right"></i> Holiday Tours</a></li>
             <li><a href="outstation-cab-packages-chennai.html"><i class="fas fa-chevron-right"></i> Outstation</a></li>
             <li><a href="corporate-car-rental-chennai.html"><i class="fas fa-chevron-right"></i> Corporate Bookings</a></li>
             <li><a href="about-us.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
             <li><a href="contact-us.html"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
-            <li><a href="contact-us.html#terms-section"><i class="fas fa-chevron-right"></i> Terms & Conditions</a></li>
           </ul>
         </div>
 
         <!-- Top Yatra Packages Column -->
         <div class="footer-col">
-          <h4>Popular Yatras</h4>
+          <h3>Popular Yatras</h3>
           <ul class="footer-links">
             <li><a href="temple-tour-packages-chennai.html"><i class="fas fa-place-of-worship"></i> South Indian Temple Tour (10D)</a></li>
             <li><a href="chennai-to-tirupati-car-packages.html"><i class="fas fa-gopuram"></i> Tirupati Balaji Darshan (1D)</a></li>
@@ -573,7 +563,7 @@
 
         <!-- Contact & Booking Card Column -->
         <div class="footer-col">
-          <h4>Office</h4>
+          <h3>Get in Touch</h3>
           <div class="footer-contact-card">
             <div class="footer-contact-item" style="margin-bottom: 12px;">
               <i class="fas fa-building" style="color: var(--accent);"></i>
@@ -607,8 +597,9 @@
 
       <!-- Copyright Bar -->
       <div class="copyright-bar">
-        <div>Â© 2026 Shivaputhra Travels. All Rights Reserved.</div>
-        <div style="color: #94a3b8;">Porur, Chennai - 600122 | Licensed & Registered Fleet Operator</div>
+        <div>&copy; 2026 Shivaputhra Travels. All Rights Reserved.</div>
+        <div>Porur, Chennai - 600122 | Licensed &amp; Registered Fleet Operator</div>
+        <a href="contact-us.html#terms-section">Terms &amp; Conditions</a>
       </div>
     </div>
   </footer>
@@ -624,6 +615,7 @@
   </div>
 
   <script src="../js/script.js"></script>
+  <script>setUrbaniaSlide(1);</script>
 </body>
 
 </html>

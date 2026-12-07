@@ -1,0 +1,593 @@
+.cab-rental {
+  --primary: #102a35;
+  --accent: #965000;
+  --cab-teal: #003f43;
+  --cab-tropical: #075b5b;
+  --cab-gold: #f5b82e;
+  --cab-cream: #fff5e8;
+  --cab-paper: #fdf8f1;
+  --cab-line: #eadfd3;
+  --cab-section-space: clamp(44px, 5.5vw, 80px);
+  --cab-shadow: 0 5px 16px rgb(16 42 53 / 9%);
+  background: var(--cab-paper);
+  color: var(--primary);
+}
+
+.cab-rental :focus-visible {
+  outline: 3px solid #bc7500;
+  outline-offset: 2px;
+}
+
+.cab-rental .container {
+  padding-inline: clamp(16px, 3vw, 34px);
+}
+
+/* Airport hero and floating highlights */
+.cab-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #002e34;
+  color: #fff;
+}
+
+.cab-hero-photo {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 66%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  mask-image: linear-gradient(90deg, transparent, #000 42%);
+  z-index: -2;
+}
+
+.cab-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #002e34 30%, rgb(0 46 52 / 88%) 42%, transparent 69%);
+}
+
+.cab-hero-copy {
+  padding-block: clamp(44px, 5.4vw, 80px) clamp(86px, 8vw, 122px);
+}
+
+.cab-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  background: #ffedcb;
+  color: var(--accent);
+}
+
+.cab-hero .cab-badge {
+  font-size: 12.5px;
+  letter-spacing: 1.5px;
+  background: #474829;
+  color: #fff3c6;
+}
+
+.cab-hero .cab-badge i,
+.cab-hero h1 span {
+  color: var(--cab-gold);
+}
+
+.cab-hero h1 {
+  max-width: 15em;
+  margin: 16px 0 20px;
+  color: #fff;
+  font-size: clamp(29px, 4.05vw, 56px);
+  line-height: 1.14;
+  text-wrap: balance;
+}
+
+.cab-hero h1 span {
+  font: inherit;
+  white-space: nowrap;
+}
+
+.cab-hero h1::after {
+  content: "";
+  display: block;
+  width: min(80%, 470px);
+  height: 8px;
+  margin-top: 12px;
+  border-bottom: 2px solid var(--cab-gold);
+  border-radius: 0 0 85% 0;
+}
+
+.cab-hero p {
+  max-width: 49ch;
+  font-size: clamp(15px, 1.28vw, 17px);
+  line-height: 1.7;
+}
+
+.cab-rental .corp-trust-bar {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 25px);
+  margin-top: -34px;
+}
+
+.cab-rental .corp-trust-pill {
+  align-items: center;
+  padding: 16px;
+  gap: 12px;
+  border: 1px solid var(--cab-line);
+  box-shadow: var(--cab-shadow);
+}
+
+.cab-rental .corp-trust-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #fff0d5;
+  color: var(--accent);
+}
+
+/* Service cards */
+.cab-services { padding-top: var(--cab-section-space); }
+
+.cab-section-heading,
+.cab-booking-heading {
+  text-align: center;
+  margin-bottom: clamp(26px, 3vw, 44px);
+}
+
+.cab-section-heading > span {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.cab-section-heading h2,
+.cab-booking-heading h2 {
+  font-size: clamp(26px, 3.2vw, 38px);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.cab-section-heading p,
+.cab-booking-heading p {
+  max-width: 66ch;
+  margin: 12px auto 0;
+  line-height: 1.65;
+}
+
+.cab-section-heading p { font-size: 15px; }
+.cab-booking-heading p { font-size: 14px; }
+
+.cab-section-accent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-block: 10px;
+  color: var(--accent);
+}
+
+.cab-section-accent::before,
+.cab-section-accent::after {
+  content: "";
+  width: 40px;
+  border-top: 1px solid #be7800;
+}
+
+.cab-rental .car-service-pillars-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 2.7vw, 38px);
+  margin: 0;
+}
+
+.cab-rental .car-service-pillar-card {
+  border: 1px solid var(--cab-line);
+  box-shadow: var(--cab-shadow);
+  border-radius: 17px;
+  background: #fffdfa;
+}
+
+.cab-rental .car-service-pillar-card:hover {
+  transform: none;
+  border-color: #e1cbaf;
+}
+
+.cab-rental .car-service-pillar-header {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  isolation: isolate;
+  padding: clamp(23px, 2.5vw, 36px);
+  min-height: clamp(190px, 17vw, 245px);
+}
+
+.cab-rental .car-service-pillar-header.accent-airport {
+  background: linear-gradient(108deg, #00363d 33%, #096569 84%);
+}
+
+.cab-rental .car-service-pillar-header.accent-local {
+  background: linear-gradient(108deg, #713900 28%, #c77c04 81%);
+}
+
+.cab-service-photo {
+  width: 65%;
+  height: 100%;
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  object-fit: cover;
+  object-position: center 36%;
+  mask-image: linear-gradient(90deg, transparent, #000 68%);
+}
+
+.cab-rental .car-service-pillar-badge {
+  margin-bottom: 10px;
+  backdrop-filter: none;
+}
+
+.cab-rental .car-service-pillar-title {
+  font-size: clamp(23px, 2.25vw, 30px);
+  line-height: 1.25;
+  margin-bottom: 10px;
+}
+
+.cab-rental .car-service-pillar-sub {
+  max-width: 32ch;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #fff;
+  text-shadow: 0 1px 5px #102a35;
+}
+
+.cab-rental .car-service-pillar-body {
+  padding: clamp(22px, 2.5vw, 36px);
+}
+
+.cab-rental .car-service-feature-item {
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--primary);
+  margin-bottom: 13px;
+}
+
+.cab-rental .car-service-feature-item i {
+  color: #087c43;
+  font-size: 13px;
+}
+
+.cab-route-heading {
+  margin-top: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.cab-rental .car-service-route-pills {
+  margin: 10px 0 0;
+  gap: 8px;
+}
+
+.cab-rental .route-pill-item {
+  border-radius: 999px;
+  background: #f2eee8;
+  color: var(--primary);
+}
+
+.cab-service-action {
+  margin-top: auto;
+  padding-top: 22px;
+}
+
+.cab-service-action .btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 16px;
+  border-radius: 10px;
+}
+
+.cab-service-action .btn-primary {
+  background: #dfefef;
+  color: var(--cab-teal);
+}
+
+.cab-service-action .btn-accent {
+  background: var(--cab-gold);
+  color: #382400;
+}
+
+.cab-service-action .btn:hover { filter: brightness(.94); }
+
+/* Booking card */
+.cab-booking {
+  scroll-margin-top: 85px;
+  max-width: 1280px;
+  padding-block: var(--cab-section-space);
+}
+
+.cab-booking-layout {
+  display: grid;
+  grid-template-columns: clamp(150px, 14vw, 182px) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.cab-booking-aside {
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--cab-teal);
+  color: #fff;
+}
+
+.cab-booking-aside img {
+  display: block;
+  width: 100%;
+  height: clamp(180px, 18vw, 245px);
+  object-fit: cover;
+  object-position: 54% center;
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+
+.cab-booking-aside ul {
+  display: grid;
+  gap: 13px;
+  list-style: none;
+  padding: 14px 17px 24px;
+}
+
+.cab-booking-aside li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.cab-booking-aside i {
+  color: var(--cab-gold);
+  font-size: 18px;
+}
+
+.cab-rental .car-rental-form-card {
+  margin: 0;
+  max-width: none;
+  min-width: 0;
+  padding: clamp(22px, 3.2vw, 46px);
+  border: 1px solid var(--cab-line);
+  border-radius: 16px;
+  box-shadow: var(--cab-shadow);
+}
+
+.cab-booking-heading { margin-bottom: clamp(23px, 2.4vw, 34px); }
+.cab-booking-heading .cab-badge { margin-bottom: 10px; letter-spacing: 1px; }
+
+.cab-rental .form-section-title {
+  margin-bottom: 13px;
+  padding-bottom: 8px;
+  border-bottom-color: var(--cab-line);
+}
+
+.cab-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px clamp(14px, 1.8vw, 24px);
+  margin-bottom: clamp(24px, 2.3vw, 34px);
+}
+
+.cab-fields-service { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.cab-fields .form-group {
+  margin: 0;
+  min-width: 0;
+}
+
+.cab-fields-wide { grid-column: 1 / -1; }
+
+.cab-fields .form-group label {
+  display: block;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.cab-fields .form-control {
+  background: #fbfaf8;
+  border: 1px solid #c6cdd0;
+  border-radius: 7px;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 9px 12px;
+  font-size: 15px;
+}
+
+.cab-booking-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cab-booking-actions .btn {
+  min-height: 48px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.cab-booking-actions .btn-whatsapp {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.cab-booking-actions .btn-secondary {
+  background: #edf5f4;
+  color: var(--cab-teal);
+}
+
+.cab-rental .cab-booking-actions .btn-whatsapp,
+.cab-rental .footer-contact-card .btn-whatsapp {
+  background: #25d366;
+  color: #002e34;
+}
+
+.cab-rental .cab-booking-actions .btn:hover,
+.cab-rental .footer-contact-card .btn:hover { filter: brightness(.94); }
+
+/* Footer and small-screen layout */
+.cab-rental footer {
+  background: linear-gradient(145deg, var(--cab-teal), #002e34) !important;
+  padding: clamp(34px, 4.4vw, 62px) 0 22px !important;
+}
+
+.cab-rental footer > .container { max-width: 1280px; }
+
+.cab-rental .footer-grid {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr) minmax(0, 1.1fr) minmax(0, 1.5fr);
+  gap: clamp(28px, 3.3vw, 48px);
+  margin-bottom: clamp(26px, 3vw, 42px);
+}
+
+.cab-rental .footer-logo-img { height: 54px; }
+
+.cab-rental .footer-col h3,
+.cab-rental .footer-col h4 {
+  color: #ffdb80;
+  margin: 0 0 16px;
+}
+
+.cab-rental .footer-brand-desc,
+.cab-rental .footer-contact-item,
+.cab-rental .copyright-bar {
+  color: #fff;
+}
+
+.cab-rental .footer-links li { margin-bottom: 11px; }
+
+.cab-rental .footer-links [aria-current="page"] { color: #ffdb80; }
+
+.cab-rental .footer-contact-card {
+  background: rgb(255 255 255 / 4%);
+  border: 1px solid rgb(255 255 255 / 22%);
+  padding: clamp(14px, 1.6vw, 22px);
+  box-shadow: none;
+  min-width: 0;
+}
+
+.cab-rental .footer-contact-item {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  margin-bottom: 14px;
+}
+
+.cab-rental .footer-contact-item a { overflow-wrap: anywhere; }
+
+.cab-rental .copyright-bar {
+  flex-wrap: wrap;
+  padding-top: 18px;
+  border-top: 1px solid rgb(255 255 255 / 28%);
+}
+
+@media (min-width: 1200px) {
+  .cab-rental .accent-airport + .car-service-pillar-body .car-service-route-pills {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 991px) {
+  .cab-rental .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .cab-rental footer { padding-bottom: 75px !important; }
+
+  .cab-rental .mobile-floating-actions {
+    display: flex;
+    left: 50%;
+    right: auto;
+    bottom: 12px;
+    transform: translateX(-50%);
+    gap: 8px;
+    z-index: 900;
+  }
+
+  .cab-rental .mobile-fab {
+    position: relative;
+    inset: auto;
+    width: 44px;
+    height: 44px;
+    font-size: 19px;
+    box-shadow: var(--cab-shadow);
+  }
+
+  .cab-rental .mobile-fab::before { display: none; }
+  .cab-rental .mobile-fab-call { background: var(--cab-tropical); }
+  .cab-rental .mobile-fab-whatsapp { background: #25d366; color: #002e34; }
+}
+
+@media (max-width: 820px) {
+  .cab-hero p { max-width: 44ch; }
+  .cab-rental .corp-trust-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cab-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cab-booking-layout { grid-template-columns: minmax(0, 1fr); }
+  .cab-booking-aside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+  .cab-booking-aside img {
+    height: 136px;
+    mask-image: linear-gradient(90deg, #000 68%, transparent);
+  }
+  .cab-booking-aside ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 16px;
+  }
+}
+
+@media (max-width: 650px) {
+  .cab-hero-photo {
+    position: relative;
+    width: 100%;
+    height: clamp(185px, 50vw, 290px);
+    display: block;
+    mask-image: linear-gradient(#000 65%, transparent);
+  }
+
+  .cab-hero::before { display: none; }
+  .cab-hero-copy { padding-block: 12px 68px; }
+  .cab-hero p { max-width: 49ch; }
+  .cab-rental .car-service-pillars-grid { grid-template-columns: minmax(0, 1fr); }
+  .cab-booking-aside { display: none; }
+  .cab-rental .corp-trust-bar { gap: 10px; margin-top: -23px; }
+  .cab-rental .corp-trust-pill {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px;
+    gap: 8px;
+  }
+  .cab-rental .corp-trust-icon { width: 34px; height: 34px; font-size: 16px; }
+  .cab-fields { grid-template-columns: minmax(0, 1fr); }
+  .cab-fields .form-control { font-size: 16px; }
+  .cab-booking-actions .btn { width: 100%; }
+}
+
+@media (max-width: 480px) {
+  .cab-rental .footer-grid { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cab-rental .corp-trust-pill,
+  .cab-rental .car-service-pillar-card { transition: none; }
+}

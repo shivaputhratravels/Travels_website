@@ -1,0 +1,513 @@
+.tirupati-page {
+  --primary: #102a35;
+  --accent: #965000;
+  --tirupati-teal: #003f43;
+  --tirupati-tropical: #075b5b;
+  --tirupati-gold: #f5b82e;
+  --tirupati-cream: #fff5e8;
+  --tirupati-paper: #fdf8f1;
+  --tirupati-line: #eadfd3;
+  --tirupati-shadow: 0 5px 16px rgb(16 42 53 / 9%);
+  background: var(--tirupati-paper);
+  color: var(--primary);
+}
+
+.tirupati-page :focus-visible {
+  outline: 3px solid #bc7500;
+  outline-offset: 2px;
+}
+
+.tirupati-page .container {
+  padding-inline: clamp(16px, 3vw, 34px);
+}
+
+/* Footer and small-screen layout */
+.tirupati-page footer {
+  background: linear-gradient(145deg, var(--tirupati-teal), #002e34) !important;
+  padding: clamp(34px, 4.4vw, 62px) 0 22px !important;
+}
+
+.tirupati-page footer > .container { max-width: 1280px; }
+
+.tirupati-page .footer-grid {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr) minmax(0, 1.1fr) minmax(0, 1.5fr);
+  gap: clamp(28px, 3.3vw, 48px);
+  margin-bottom: clamp(26px, 3vw, 42px);
+}
+
+.tirupati-page .footer-logo-img { height: 54px; }
+
+.tirupati-page .footer-col h3,
+.tirupati-page .footer-col h4 {
+  color: #ffdb80;
+  margin: 0 0 16px;
+}
+
+.tirupati-page .footer-brand-desc,
+.tirupati-page .footer-tirupati-item,
+.tirupati-page .copyright-bar {
+  color: #fff;
+}
+
+.tirupati-page .footer-links li { margin-bottom: 11px; }
+
+.tirupati-page .footer-links [aria-current="page"] { color: #ffdb80; }
+
+.tirupati-page .footer-tirupati-card {
+  background: rgb(255 255 255 / 4%);
+  border: 1px solid rgb(255 255 255 / 22%);
+  padding: clamp(14px, 1.6vw, 22px);
+  box-shadow: none;
+  min-width: 0;
+}
+
+.tirupati-page .footer-tirupati-item {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  margin-bottom: 14px;
+}
+
+.tirupati-page .footer-tirupati-item a { overflow-wrap: anywhere; }
+
+.tirupati-page .copyright-bar {
+  flex-wrap: wrap;
+  padding-top: 18px;
+  border-top: 1px solid rgb(255 255 255 / 28%);
+}
+
+@media (max-width: 991px) {
+  .tirupati-page .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .tirupati-page footer { padding-bottom: 75px !important; }
+
+  .tirupati-page .mobile-floating-actions {
+    display: flex;
+    left: 50%;
+    right: auto;
+    bottom: 12px;
+    transform: translateX(-50%);
+    gap: 8px;
+    z-index: 900;
+  }
+
+  .tirupati-page .mobile-fab {
+    position: relative;
+    inset: auto;
+    width: 44px;
+    height: 44px;
+    font-size: 19px;
+    box-shadow: var(--tirupati-shadow);
+  }
+
+  .tirupati-page .mobile-fab::before { display: none; }
+  .tirupati-page .mobile-fab-call { background: var(--tirupati-tropical); }
+  .tirupati-page .mobile-fab-whatsapp { background: #25d366; color: #002e34; }
+}
+
+/* Contact hero */
+.tirupati-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #002e34;
+  color: #fff;
+}
+
+.tirupati-hero-photo {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 70%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 66% 61%;
+  mask-image: linear-gradient(90deg, transparent, #000 45%);
+  z-index: -2;
+}
+
+.tirupati-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #002e34 24%, rgb(0 46 52 / 88%) 37%, transparent 68%);
+}
+
+.tirupati-hero-copy {
+  padding-block: clamp(34px, 4vw, 60px) clamp(60px, 6.5vw, 90px);
+}
+
+.tirupati-established {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .065em;
+  text-transform: uppercase;
+}
+
+.tirupati-hero .tirupati-established {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #474829;
+  color: #ffdb80;
+  line-height: 1.4;
+}
+
+.tirupati-hero h1 {
+  max-width: 17em;
+  color: #fff;
+  font-size: clamp(30px, 4.2vw, 57px);
+  font-weight: 700;
+  line-height: 1.12;
+  margin-block: 11px 16px;
+  text-wrap: balance;
+  text-shadow: 0 2px 12px rgb(0 46 52 / 35%);
+}
+
+.tirupati-hero h1 span {
+  color: var(--tirupati-gold);
+  font: inherit;
+  display: inline-block;
+}
+
+.tirupati-hero p {
+  font-size: clamp(14px, 1.25vw, 17px);
+  line-height: 1.65;
+  max-width: 54ch;
+}
+
+.tirupati-wave {
+  position: absolute;
+  inset: auto 0 -1px;
+  width: 100%;
+  height: clamp(27px, 4.5vw, 64px);
+  pointer-events: none;
+}
+
+.tirupati-hero h1 {
+  font-size: clamp(30px, 4.2vw, 56px);
+  line-height: 1.13;
+  margin-bottom: 14px;
+}
+
+.tirupati-hero h1 span { display: block; }
+.tirupati-hero p { max-width: 47ch; }
+.tirupati-hero-copy { padding-bottom: clamp(76px, 7vw, 104px); }
+.tirupati-established a:hover { text-decoration: underline; }
+
+.tirupati-hero-badges,
+.tirupati-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.tirupati-hero-badges { max-width: 690px; }
+.tirupati-page .tirupati-hero-badges .trust-pill {
+  background: #003f43;
+  border-color: rgb(255 255 255 / 35%);
+  color: #fff;
+  padding: 5px 8px;
+}
+.tirupati-hero-badges i { color: var(--tirupati-gold); }
+
+.tirupati-page .tirupati-actions .btn,
+.tirupati-page .pkg-footer button {
+  min-height: 44px;
+  padding: 8px 13px;
+  border-radius: 9px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.tirupati-page .tirupati-actions button,
+.tirupati-page .pkg-footer button {
+  background: #25d366;
+  color: #002e34;
+}
+
+.tirupati-hero .tirupati-actions a {
+  color: #fff;
+  border: 1px solid #ffdb80;
+  background: var(--tirupati-teal);
+}
+
+.tirupati-page .tirupati-actions .btn:hover,
+.tirupati-page .pkg-footer button:hover { filter: brightness(.94); }
+
+.tirupati-highlights {
+  position: relative;
+  margin-top: -43px;
+}
+
+.tirupati-highlights > .container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 1.6vw, 19px);
+}
+
+.tirupati-highlights > .container > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 13px;
+  border: 1px solid var(--tirupati-line);
+  background: #fffdfa;
+  box-shadow: var(--tirupati-shadow);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.tirupati-highlights strong,
+.tirupati-highlights span { display: block; }
+
+.tirupati-highlights span {
+  color: #475569;
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+.tirupati-highlights > .container > div > i,
+.tirupati-benefits > div > div:first-child,
+.tirupati-related-grid a > div > div {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  flex: none;
+  color: var(--accent);
+  background: #ffedcb;
+  border-radius: 10px;
+  font-size: 17px;
+}
+
+.tirupati-section {
+  padding-top: clamp(35px, 4.4vw, 63px);
+}
+
+.tirupati-page main > .tirupati-section:last-child {
+  padding-bottom: clamp(34px, 4.5vw, 58px);
+}
+
+.tirupati-heading,
+.tirupati-page .section-head {
+  text-align: center;
+  margin-bottom: clamp(19px, 2.4vw, 31px);
+}
+
+.tirupati-heading h2,
+.tirupati-page .section-head h2 {
+  font-size: clamp(24px, 2.8vw, 36px);
+  line-height: 1.23;
+  text-wrap: balance;
+  margin: 5px 0 8px;
+}
+
+.tirupati-heading p {
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.tirupati-heading .sub,
+.tirupati-page .section-head .sub-title {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .065em;
+  text-transform: uppercase;
+}
+
+.tirupati-heading .btn {
+  margin-top: 13px;
+  background: #ffedcb;
+  color: var(--primary);
+  border: 0;
+}
+
+.tirupati-page .packages-grid,
+.tirupati-more-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(15px, 2vw, 24px);
+}
+
+.tirupati-more-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.95fr);
+  align-items: start;
+  margin-top: clamp(15px, 2vw, 24px);
+}
+
+.tirupati-page .pkg-card,
+.tirupati-benefits,
+.tirupati-related-grid > a {
+  min-width: 0;
+  border: 1px solid var(--tirupati-line);
+  border-radius: 15px;
+  background: #fffdfa;
+  box-shadow: var(--tirupati-shadow);
+}
+
+.tirupati-page .pkg-img-wrap {
+  height: auto;
+  aspect-ratio: 1.85;
+}
+
+.tirupati-page .pkg-img-badge {
+  right: auto;
+  max-width: calc(100% - 24px);
+  border-radius: 999px;
+  background: var(--tirupati-gold);
+  color: #382500;
+  box-shadow: none;
+}
+
+.tirupati-page .pkg-body {
+  padding: clamp(15px, 1.8vw, 23px);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.tirupati-page .pkg-title {
+  font-size: clamp(17px, 1.7vw, 21px);
+  line-height: 1.23;
+  margin-bottom: 8px;
+}
+
+.tirupati-page .pkg-body > p {
+  color: #475569;
+  margin-bottom: 13px;
+}
+
+.tirupati-page .pkg-features {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.tirupati-page .pkg-features li,
+.tirupati-benefits li {
+  display: block;
+  position: relative;
+  padding-left: 21px;
+  margin: 0;
+}
+
+.tirupati-page .pkg-features li i,
+.tirupati-benefits li i {
+  position: absolute;
+  top: .32em;
+  left: 0;
+  color: var(--accent);
+}
+
+.tirupati-page .pkg-footer {
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 13px;
+  border-color: var(--tirupati-line);
+}
+
+.tirupati-page .pricing-note { display: block; }
+
+.tirupati-benefits {
+  padding: clamp(17px, 2.5vw, 32px);
+  background: #fff5e8;
+}
+
+.tirupati-benefits > div > div:first-child { margin-bottom: 10px; }
+
+.tirupati-benefits h3 {
+  font-size: clamp(21px, 2.35vw, 30px);
+  line-height: 1.25;
+  margin-bottom: 12px;
+}
+
+.tirupati-benefits ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+  gap: 16px 20px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.tirupati-benefits .btn-outline { border-color: var(--accent); }
+
+.tirupati-page .faq-accordion-container {
+  max-width: 935px;
+  margin-inline: auto;
+  display: grid;
+  gap: 11px;
+}
+
+.tirupati-page .faq-item.active { border-color: var(--tirupati-gold); }
+.tirupati-page .faq-item.active .faq-chevron { transform: rotate(180deg); }
+
+.tirupati-related-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(13px, 2vw, 24px);
+}
+
+.tirupati-related-grid > a {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  transition: transform .2s ease;
+}
+
+.tirupati-related-grid > a:hover { transform: translateY(-3px); }
+.tirupati-related-grid a > div { display: flex; align-items: center; gap: 10px; }
+.tirupati-related-grid h3 { font-size: 16px; }
+.tirupati-related-grid p { color: #475569; font-size: 13px; }
+.tirupati-related-grid span { margin-top: auto; font-size: 13px; font-weight: 800; color: var(--accent); }
+
+@media (max-width: 900px) {
+  .tirupati-page .packages-grid,
+  .tirupati-more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .tirupati-benefits ul { grid-template-columns: minmax(0, 1fr); }
+  .tirupati-highlights > .container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 680px) {
+  .tirupati-page .packages-grid,
+  .tirupati-more-grid,
+  .tirupati-related-grid { grid-template-columns: minmax(0, 1fr); }
+
+  .tirupati-page .pkg-footer button { width: 100%; }
+}
+
+@media (max-width: 650px) {
+  .tirupati-hero-photo {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: clamp(170px, 49vw, 280px);
+    object-position: 68% 58%;
+    mask-image: linear-gradient(#000 65%, transparent);
+  }
+
+  .tirupati-hero::before { display: none; }
+  .tirupati-hero-copy { padding-block: 9px 63px; }
+  .tirupati-highlights { margin-top: -26px; }
+  .tirupati-highlights > .container > div { flex-direction: column; align-items: flex-start; }
+  .tirupati-actions .btn { flex: 1 1 160px; }
+}
+
+@media (max-width: 480px) {
+  .tirupati-page .footer-grid { grid-template-columns: minmax(0, 1fr) !important; }
+}

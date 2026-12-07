@@ -59,6 +59,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cinzel:wght@600;700;800&family=Oregano:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/cab-rental.css">
 
   <!-- Schema.org Structured Data -->
   <script type="application/ld+json">
@@ -84,7 +85,8 @@
   </script>
 </head>
 
-<body>  <header>
+<body class="cab-rental">
+  <header class="site-header">
     <div class="container nav-container">
       <div class="logo-wrapper" style="cursor: pointer;" title="Shivaputhra Travels">
         <a href="../index.html" style="display: block; text-decoration: none;">
@@ -94,8 +96,8 @@
 
       <!-- Desktop Links -->
       <ul class="nav-links">
-        <li><a href="../index.html" id="nav-home" ><i class="fas fa-home" style="font-size: 13px;"></i> Home</a></li>
-        <li><a href="urbania-rental-chennai.html" id="nav-urbania" ><i class="fas fa-crown" style="font-size: 13px;"></i> Urbania Rental</a></li>
+        <li><a href="../index.html" id="nav-home"><i class="fas fa-home" style="font-size: 13px;"></i> Home</a></li>
+        <li><a href="urbania-rental-chennai.html" id="nav-urbania"><i class="fas fa-crown" style="font-size: 13px;"></i> Urbania Rental</a></li>
 
         <li class="nav-item-dropdown">
           <a href="local-rental-chennai.html" id="nav-cab-rental" class="active">
@@ -103,7 +105,7 @@
           </a>
           <ul class="dropdown-menu">
             <li>
-              <a href="local-rental-chennai.html">
+              <a href="local-rental-chennai.html" class="active" aria-current="page">
                 <i class="fas fa-car-side" style="color: var(--accent); width: 18px;"></i> Local Rental
               </a>
             </li>
@@ -116,7 +118,7 @@
         </li>
 
         <li class="nav-item-dropdown">
-          <a href="tour-packages-chennai.html" id="nav-packages" >
+          <a href="tour-packages-chennai.html" id="nav-packages">
             <i class="fas fa-map-marked-alt" style="font-size: 13px;"></i> Tour Packages <i class="fas fa-chevron-down dropdown-arrow" style="font-size: 10px; margin-left: 2px;"></i>
           </a>
           <ul class="dropdown-menu">
@@ -138,9 +140,9 @@
           </ul>
         </li>
 
-        <li><a href="corporate-car-rental-chennai.html" id="nav-corporate" ><i class="fas fa-briefcase" style="font-size: 13px;"></i> Corporate Bookings</a></li>
-        <li><a href="about-us.html" id="nav-about" ><i class="fas fa-info-circle" style="font-size: 13px;"></i> About Us</a></li>
-        <li><a href="contact-us.html" id="nav-contact" ><i class="fas fa-envelope" style="font-size: 13px;"></i> Contact Us</a></li>
+        <li><a href="corporate-car-rental-chennai.html" id="nav-corporate"><i class="fas fa-briefcase" style="font-size: 13px;"></i> Corporate Bookings</a></li>
+        <li><a href="about-us.html" id="nav-about"><i class="fas fa-info-circle" style="font-size: 13px;"></i> About Us</a></li>
+        <li><a href="contact-us.html" id="nav-contact"><i class="fas fa-envelope" style="font-size: 13px;"></i> Contact Us</a></li>
       </ul>
 
       <!-- Desktop CTA Button Group -->
@@ -151,7 +153,7 @@
       </div>
 
       <!-- Mobile Hamburger Button -->
-      <button class="mobile-menu-btn" onclick="toggleMobileMenu(true)" aria-label="Open Navigation Menu">
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu(true)" aria-label="Open Navigation Menu" aria-controls="side-drawer" aria-expanded="false">
         <i class="fas fa-bars"></i>
       </button>
     </div>
@@ -159,7 +161,7 @@
 
   <!-- Mobile Side Drawer & Backdrop Overlay -->
   <div class="side-drawer-overlay" id="drawer-overlay" onclick="toggleMobileMenu(false)"></div>
-  <aside class="side-drawer" id="side-drawer">
+  <aside class="side-drawer" id="side-drawer" aria-label="Mobile navigation" inert>
     <div class="drawer-header">
       <div style="cursor: pointer;" title="Shivaputhra Travels">
         <a href="../index.html" style="display: block; text-decoration: none;">
@@ -172,18 +174,18 @@
     </div>
 
     <ul class="drawer-links">
-      <li><a href="../index.html" id="drawer-home" ><i class="fas fa-home" style="color: var(--accent);"></i> Home</a></li>
-      <li><a href="urbania-rental-chennai.html" id="drawer-urbania" ><i class="fas fa-crown" style="color: var(--accent);"></i> Urbania Rental</a></li>
+      <li><a href="../index.html" id="drawer-home"><i class="fas fa-home" style="color: var(--accent);"></i> Home</a></li>
+      <li><a href="urbania-rental-chennai.html" id="drawer-urbania"><i class="fas fa-crown" style="color: var(--accent);"></i> Urbania Rental</a></li>
 
       <li class="drawer-item-dropdown" id="drawer-dropdown-cab">
-        <a href="javascript:void(0)" onclick="toggleMobileSubmenu(event)" id="drawer-cab-rental" role="button" aria-expanded="false" aria-label="Toggle Cab Rental Submenu" class="active" style="cursor: pointer;">
+        <a href="javascript:void(0)" onclick="toggleMobileSubmenu(event)" id="drawer-cab-rental" role="button" aria-controls="drawer-submenu-cab" aria-expanded="false" aria-label="Toggle Cab Rental Submenu"  style="cursor: pointer;" class="active">
           <i class="fas fa-taxi" style="color: var(--accent);"></i>
           <span>Cab Rental</span>
           <i class="fas fa-chevron-down drawer-chevron" style="margin-left: auto; font-size: 11px; transition: transform 0.3s ease;"></i>
         </a>
         <ul class="drawer-submenu" id="drawer-submenu-cab">
           <li>
-            <a href="local-rental-chennai.html">
+            <a href="local-rental-chennai.html" class="active" aria-current="page">
               <i class="fas fa-car-side" style="color: var(--accent); font-size: 12px; width: 16px;"></i> Local Rental
             </a>
           </li>
@@ -196,7 +198,7 @@
       </li>
 
       <li class="drawer-item-dropdown" id="drawer-dropdown-packages">
-        <a href="javascript:void(0)" onclick="toggleMobileSubmenu(event)" id="drawer-packages" role="button" aria-expanded="false" aria-label="Toggle Tour Packages Submenu"  style="cursor: pointer;">
+        <a href="javascript:void(0)" onclick="toggleMobileSubmenu(event)" id="drawer-packages" role="button" aria-controls="drawer-submenu-packages" aria-expanded="false" aria-label="Toggle Tour Packages Submenu"  style="cursor: pointer;">
           <i class="fas fa-map-marked-alt" style="color: var(--accent);"></i>
           <span>Tour Packages</span>
           <i class="fas fa-chevron-down drawer-chevron" style="margin-left: auto; font-size: 11px; transition: transform 0.3s ease;"></i>
@@ -225,9 +227,9 @@
         </ul>
       </li>
 
-      <li><a href="corporate-car-rental-chennai.html" id="drawer-corporate" ><i class="fas fa-briefcase" style="color: var(--accent);"></i> Corporate Bookings</a></li>
-      <li><a href="about-us.html" id="drawer-about" ><i class="fas fa-info-circle" style="color: var(--accent);"></i> About Us</a></li>
-      <li><a href="contact-us.html" id="drawer-contact" ><i class="fas fa-envelope" style="color: var(--accent);"></i> Contact Us</a></li>
+      <li><a href="corporate-car-rental-chennai.html" id="drawer-corporate"><i class="fas fa-briefcase" style="color: var(--accent);"></i> Corporate Bookings</a></li>
+      <li><a href="about-us.html" id="drawer-about"><i class="fas fa-info-circle" style="color: var(--accent);"></i> About Us</a></li>
+      <li><a href="contact-us.html" id="drawer-contact"><i class="fas fa-envelope" style="color: var(--accent);"></i> Contact Us</a></li>
     </ul>
 
     <div class="drawer-footer">
@@ -242,23 +244,16 @@
   <main id="main-content">
   <div id="page-cab-rental" class="page active-page">
     <!-- Cab Rental Hero Banner -->
-    <div class="corp-banner"
-      style="background: linear-gradient(rgba(10,25,47,0.88), rgba(10,25,47,0.92)), url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1600&q=80') center/cover;">
-      <div class="container" style="text-align: center; max-width: 920px;">
-        <span
-          style="display: inline-block; background: rgba(217, 119, 6, 0.22); border: 1px solid rgba(217, 119, 6, 0.45); color: var(--accent); font-weight: 800; font-size: 12.5px; padding: 6px 20px; border-radius: 30px; letter-spacing: 1.5px; margin-bottom: 16px; text-transform: uppercase;">
-          <i class="fas fa-taxi"></i> 24/7 Local City & Airport Mobility
-        </span>
-        <h1 class="brand-font" style="font-size: 38px; line-height: 1.25; margin-bottom: 14px; color: #ffffff;">
-          Local Rental & Airport Transfers in Chennai
-        </h1>
-        <p style="font-size: 16px; color: #cbd5e1; max-width: 780px; margin: 0 auto; line-height: 1.6;">
-          Guaranteed on-time doorstep pickup & drop for Chennai Airport (MAA) transfers and flexible local hourly city
-          packages. Experience zero waiting charges on delayed flights, dedicated meet & greet service, sanitized AC
-          cabs, and transparent flat fares.
-        </p>
+    <section class="cab-hero" aria-labelledby="cab-hero-title">
+      <img class="cab-hero-photo" src="../images/cab-rental/airport.webp"
+        srcset="../images/cab-rental/airport-small.webp 720w, ../images/cab-rental/airport.webp 1376w"
+        sizes="(max-width: 600px) 100vw, 66vw" alt="" width="1376" height="768" fetchpriority="high">
+      <div class="container cab-hero-copy">
+        <span class="cab-badge"><i class="fas fa-taxi" aria-hidden="true"></i> 24/7 Local City &amp; Airport Mobility</span>
+        <h1 class="brand-font" id="cab-hero-title">Local Rental &amp; Airport Transfers <span>in Chennai</span></h1>
+        <p>Guaranteed on-time doorstep pickup &amp; drop for Chennai Airport (MAA) transfers and flexible local hourly city packages. Experience zero waiting charges on delayed flights, dedicated meet &amp; greet service, sanitized AC cabs, and transparent flat fares.</p>
       </div>
-    </div>
+    </section>
 
     <!-- Floating Trust Features Bar -->
     <div class="container">
@@ -295,12 +290,13 @@
     </div>
 
     <!-- 2 Core Local Travel Solution Pillars: Airport Transfer & Local Rental -->
-    <section class="section" style="padding-top: 50px; padding-bottom: 20px;">
+    <section class="cab-services" aria-labelledby="cab-services-title">
       <div class="container">
-        <div class="section-head" style="margin-bottom: 25px;">
+        <div class="cab-section-heading">
           <span class="sub">Chennai City & Airport Mobility</span>
-          <h2 class="brand-font">Local Rental Services We Provide</h2>
-          <p style="color: #64748b; font-size: 15px; max-width: 720px; margin: 8px auto 0;">
+          <h2 class="brand-font" id="cab-services-title">Local Rental Services We Provide</h2>
+          <div class="cab-section-accent" aria-hidden="true"><i class="fas fa-car"></i></div>
+          <p>
             Whether you need a punctual Chennai Airport transfer or an hourly city cab for shopping, business meetings,
             and local sightseeing—we deliver 100% on-time, sanitized, and chauffeur-driven mobility.
           </p>
@@ -311,6 +307,7 @@
           <!-- 1. Airport Transfer -->
           <div class="car-service-pillar-card">
             <div class="car-service-pillar-header accent-airport">
+              <img class="cab-service-photo" src="../images/cab-rental/airport-small.webp" alt="" loading="lazy">
               <span class="car-service-pillar-badge"><i class="fas fa-plane-departure"></i> 24/7 Flight Sync</span>
               <h3 class="car-service-pillar-title"><i class="fas fa-plane-arrival"></i> Airport Transfer</h3>
               <p class="car-service-pillar-sub">Guaranteed on-time doorstep pickup & drop across Chennai for all
@@ -338,8 +335,7 @@
                   rainy weather.</div>
               </div>
 
-              <div
-                style="margin-top: 8px; font-weight: 700; font-size: 12px; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">
+              <div class="cab-route-heading">
                 Popular Airport Routes:</div>
               <div class="car-service-route-pills">
                 <span class="route-pill-item"><i class="fas fa-plane"></i> Chennai Airport ⇄ Central / Egmore</span>
@@ -349,8 +345,8 @@
                   Home</span>
               </div>
 
-              <div style="margin-top: auto; padding-top: 15px;">
-                <button type="button" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 14px;"
+              <div class="cab-service-action">
+                <button type="button" class="btn btn-primary"
                   onclick="selectCabRentalServiceType('Airport Transfer')">
                   <i class="fas fa-plane"></i> Book Airport Transfer
                 </button>
@@ -361,6 +357,7 @@
           <!-- 2. Local Rental -->
           <div class="car-service-pillar-card">
             <div class="car-service-pillar-header accent-local">
+              <img class="cab-service-photo" src="../images/cab-rental/chennai-central.webp" alt="" loading="lazy">
               <span class="car-service-pillar-badge"><i class="fas fa-clock"></i> Flexible Hourly Packages</span>
               <h3 class="car-service-pillar-title"><i class="fas fa-city"></i> Local Rental</h3>
               <p class="car-service-pillar-sub">Chauffeur-driven AC cars for local city shopping, temple darshans,
@@ -387,34 +384,45 @@
                   corporate delegations.</div>
               </div>
 
-              <div
-                style="margin-top: 8px; font-weight: 700; font-size: 12px; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">
+              <div class="cab-route-heading">
                 Standard Local Packages:</div>
               <div class="car-service-route-pills">
                 <span class="route-pill-item"><i class="fas fa-hourglass-half"></i> 5 Hrs / 50 Kms</span>
                 <span class="route-pill-item"><i class="fas fa-hourglass-half"></i> 10 Hrs / 100 Kms</span>
               </div>
 
-              <div style="margin-top: auto; padding-top: 15px;">
-                <button type="button" class="btn btn-accent" style="width: 100%; padding: 12px; font-size: 14px;"
+              <div class="cab-service-action">
+                <button type="button" class="btn btn-accent"
                   onclick="selectCabRentalServiceType('Local Rental')">
                   <i class="fas fa-car-side"></i> Book Local Rental
                 </button>
               </div>
             </div>
           </div>
-</div>
+        </div>
+      </div>
+    </section>
 
-        <!-- Dedicated Local Rental & Airport Booking Form -->
-        <div class="car-rental-form-card" id="cab-rental-booking-form-section">
-          <div style="text-align: center; margin-bottom: 28px;">
-            <span
-              style="display: inline-block; background: rgba(217, 119, 6, 0.12); color: var(--accent); font-weight: 800; font-size: 11px; padding: 4px 14px; border-radius: 20px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px;">
+    <!-- Dedicated Local Rental & Airport Booking Form -->
+    <section class="container cab-booking" id="cab-rental-booking-form-section" aria-labelledby="cab-booking-title">
+      <div class="cab-booking-layout">
+        <aside class="cab-booking-aside" aria-label="Booking benefits">
+          <img src="../images/cab-rental/temple.webp" alt="" loading="lazy">
+          <ul>
+            <li><i class="far fa-check-circle" aria-hidden="true"></i> Quick Booking</li>
+            <li><i class="far fa-check-circle" aria-hidden="true"></i> Transparent Pricing</li>
+            <li><i class="far fa-check-circle" aria-hidden="true"></i> Sanitized Vehicles</li>
+            <li><i class="far fa-check-circle" aria-hidden="true"></i> 24/7 Support</li>
+          </ul>
+        </aside>
+        <div class="car-rental-form-card">
+          <div class="cab-booking-heading">
+            <span class="cab-badge">
               <i class="fas fa-taxi"></i> Instant Local Cab Booking
             </span>
-            <h3 class="brand-font" style="font-size: 28px; color: var(--primary); margin: 0 0 8px;">Book Your Local Rental
-              Online</h3>
-            <p style="color: #64748b; font-size: 14px; margin: 0 auto; max-width: 600px;">
+            <h2 class="brand-font" id="cab-booking-title">Book Your Local Rental
+              Online</h2>
+            <p>
               Get immediate WhatsApp confirmation with fixed pricing, sanitized chauffeur-driven vehicles, and 24/7
               customer support.
             </p>
@@ -425,10 +433,9 @@
             <div class="form-section-title">
               <i class="fas fa-car"></i> 1. Service & Vehicle Selection
             </div>
-            <div
-              style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 22px;">
+            <div class="cab-fields cab-fields-service">
               <div class="form-group">
-                <label style="font-weight: 700; font-size: 13px; color: var(--primary);"><i class="fas fa-layer-group"
+                <label for="rental-service-type"><i class="fas fa-layer-group"
                     style="color: var(--accent); margin-right: 6px;"></i> Service Type *</label>
                 <select class="form-control" id="rental-service-type" aria-label="Rental Service Type" required>
                   <option value="Airport Transfer">Airport Transfer</option>
@@ -437,7 +444,7 @@
               </div>
 
               <div class="form-group">
-                <label style="font-weight: 700; font-size: 13px; color: var(--primary);"><i class="fas fa-taxi"
+                <label for="rental-vehicle"><i class="fas fa-taxi"
                     style="color: var(--accent); margin-right: 6px;"></i> Preferred Vehicle Model *</label>
                 <select class="form-control" id="rental-vehicle" aria-label="Select Rental Vehicle" required>
                   <option value="Honda City (4 Seater)">Honda City (4 Seater Sedan)</option>
@@ -461,17 +468,16 @@
             <div class="form-section-title">
               <i class="fas fa-route"></i> 2. Journey & Timing Details
             </div>
-            <div
-              style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 22px;">
+            <div class="cab-fields">
               <div class="form-group">
-                <label style="font-weight: 700; font-size: 13px; color: var(--primary);"><i class="fas fa-map-pin"
+                <label for="rental-pickup"><i class="fas fa-map-pin"
                     style="color: var(--accent); margin-right: 6px;"></i> Pickup Location / Terminal *</label>
                 <input type="text" class="form-control" id="rental-pickup" aria-label="Rental Pickup Location"
                   placeholder="e.g. MAA Airport Terminal 1 / T. Nagar / Hotel" required />
               </div>
 
               <div class="form-group">
-                <label style="font-weight: 700; font-size: 13px; color: var(--primary);"><i
+                <label for="rental-drop"><i
                     class="fas fa-map-marker-alt" style="color: var(--accent); margin-right: 6px;"></i> Drop /
                   Destination *</label>
                 <input type="text" class="form-control" id="rental-drop" aria-label="Rental Drop Location"
@@ -479,13 +485,13 @@
               </div>
 
               <div class="form-group">
-                <label style="font-weight: 700; font-size: 13px; color: var(--primary);"><i class="fas fa-calendar-alt"
+                <label for="rental-date"><i class="fas fa-calendar-alt"
                     style="color: var(--accent); margin-right: 6px;"></i> Date of Travel *</label>
                 <input type="date" class="form-control" id="rental-date" aria-label="Rental Travel Date" required />
               </div>
 
               <div class="form-group">
-                <label style="font-weight: 700; font-size: 13px; color: var(--primary);"><i class="fas fa-clock"
+                <label for="rental-pickup-time"><i class="fas fa-clock"
                     style="color: var(--accent); margin-right: 6px;"></i> Pickup Time *</label>
                 <select class="form-control" id="rental-pickup-time" aria-label="Rental Pickup Time" required>
                   <option value="" disabled selected>Select Pickup Time</option>
@@ -541,7 +547,7 @@
               </div>
 
               <div class="form-group">
-                <label style="font-weight: 700; font-size: 13px; color: var(--primary);"><i class="fas fa-users"
+                <label for="rental-passengers"><i class="fas fa-users"
                     style="color: var(--accent); margin-right: 6px;"></i> Number of Travelers</label>
                 <select class="form-control" id="rental-passengers" aria-label="Rental Passenger Count">
                   <option value="1 - 2 Passengers">1 - 2 Passengers</option>
@@ -557,22 +563,21 @@
             <div class="form-section-title">
               <i class="fas fa-user-circle"></i> 3. Contact Information & Special Requests
             </div>
-            <div
-              style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 24px;">
+            <div class="cab-fields">
               <div class="form-group">
-                <label style="font-weight: 700; font-size: 13px; color: var(--primary);"><i class="fas fa-user"
+                <label for="rental-name"><i class="fas fa-user"
                     style="color: var(--accent); margin-right: 6px;"></i> Your Full Name *</label>
                 <input type="text" class="form-control" id="rental-name" aria-label="Your Name" placeholder="e.g. Rajesh Sharma" required />
               </div>
 
               <div class="form-group">
-                <label style="font-weight: 700; font-size: 13px; color: var(--primary);"><i class="fab fa-whatsapp"
+                <label for="rental-phone"><i class="fab fa-whatsapp"
                     style="color: #25d366; margin-right: 6px;"></i> WhatsApp / Phone No *</label>
                 <input type="tel" class="form-control" id="rental-phone" aria-label="Your Contact Number" placeholder="e.g. +91 98765 43210" required />
               </div>
 
               <div class="form-group">
-                <label style="font-weight: 700; font-size: 13px; color: var(--primary);"><i class="fas fa-passport"
+                <label for="rental-citizenship"><i class="fas fa-passport"
                     style="color: var(--accent); margin-right: 6px;"></i> Citizenship / Category *</label>
                 <select class="form-control" id="rental-citizenship" aria-label="Citizenship Status" required>
                   <option value="Indian citizen">Indian citizen</option>
@@ -581,8 +586,8 @@
                 </select>
               </div>
 
-              <div class="form-group" style="grid-column: 1 / -1;">
-                <label style="font-weight: 700; font-size: 13px; color: var(--primary);"><i
+              <div class="form-group cab-fields-wide">
+                <label for="rental-notes"><i
                     class="fas fa-clipboard-list" style="color: var(--accent); margin-right: 6px;"></i> Flight Number /
                   Special Instructions (Optional)</label>
                 <input type="text" class="form-control" id="rental-notes" aria-label="Rental Notes or Requests"
@@ -591,13 +596,11 @@
             </div>
 
             <!-- Submit Buttons -->
-            <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 10px;">
-              <button type="submit" class="btn btn-whatsapp"
-                style="padding: 15px 36px; font-weight: 800; font-size: 15px; border-radius: 12px; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.35);">
+            <div class="cab-booking-actions">
+              <button type="submit" class="btn btn-whatsapp">
                 <i class="fab fa-whatsapp" style="font-size: 18px;"></i> Get Instant WhatsApp Cab Booking
               </button>
-              <a href="tel:09444320367" class="btn btn-secondary"
-                style="display: inline-flex; align-items: center; gap: 8px; padding: 15px 30px; font-weight: 700; border-radius: 12px;">
+              <a href="tel:09444320367" class="btn btn-secondary">
                 <i class="fas fa-phone-alt"></i> Call +91 94443 20367 | +91 73389 39339
               </a>
             </div>
@@ -632,10 +635,10 @@
 
         <!-- Navigation Links Column -->
         <div class="footer-col">
-          <h3>Navigation</h3>
+          <h3>Quick Links</h3>
           <ul class="footer-links">
             <li><a href="../index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
-            <li><a href="local-rental-chennai.html"><i class="fas fa-chevron-right"></i> Cab Rental</a></li>
+            <li><a href="local-rental-chennai.html" aria-current="page"><i class="fas fa-chevron-right"></i> Cab Rental</a></li>
             <li><a href="tour-packages-chennai.html"><i class="fas fa-chevron-right"></i> Tour Packages</a></li>
             <li><a href="chennai-to-tirupati-car-packages.html"><i class="fas fa-chevron-right"></i> Tirupati Packages</a></li>
             <li><a href="temple-tour-packages-chennai.html"><i class="fas fa-chevron-right"></i> Temple Tour Packages</a></li>
@@ -664,7 +667,7 @@
 
         <!-- Contact & Booking Card Column -->
         <div class="footer-col">
-          <h4>Office</h4>
+          <h4>Get in Touch</h4>
           <div class="footer-contact-card">
             <div class="footer-contact-item" style="margin-bottom: 12px;">
               <i class="fas fa-building" style="color: var(--accent);"></i>
@@ -698,7 +701,7 @@
 
       <!-- Copyright Bar -->
       <div class="copyright-bar">
-        <div>Â© 2026 Shivaputhra Travels. All Rights Reserved.</div>
+        <div>&copy; 2026 Shivaputhra Travels. All Rights Reserved.</div>
         <div style="color: #94a3b8;">Porur, Chennai - 600122 | Licensed & Registered Fleet Operator</div>
       </div>
     </div>

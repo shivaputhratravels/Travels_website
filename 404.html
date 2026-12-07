@@ -11,22 +11,22 @@
   <link rel="image_src" href="https://www.shivaputhratravels.com/images/urbania/force_urbania.webp" />
   <meta name="theme-color" content="#0a192f" />
   <!-- Favicons for Google Search & Devices -->
-  <link rel="icon" href="images/brand/favicon.ico" sizes="any" />
-  <link rel="icon" type="image/png" sizes="48x48" href="images/brand/favicon-48x48.png" />
-  <link rel="icon" type="image/png" sizes="96x96" href="images/brand/favicon-96x96.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="images/brand/favicon-192x192.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="images/brand/apple-touch-icon.png" />
-  <link rel="shortcut icon" href="images/brand/favicon.ico" /><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="icon" href="/images/brand/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/images/brand/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/images/brand/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/brand/favicon-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/brand/apple-touch-icon.png" />
+  <link rel="shortcut icon" href="/images/brand/favicon.ico" /><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cinzel:wght@600;700;800&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="/css/style.css">
 
   <style>
     .error-page-wrapper {
-      min-height: 100vh;
+      min-height: calc(100vh - 77px);
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -118,10 +118,165 @@
 </head>
 
 <body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <div class="logo-wrapper" style="cursor: pointer;" title="Shivaputhra Travels">
+        <a href="/index.html" style="display: block; text-decoration: none;">
+          <img src="/images/brand/logo.png" alt="Shivaputhra Travels" class="nav-logo-img" width="240" height="84" />
+        </a>
+      </div>
+
+      <!-- Desktop Links -->
+      <ul class="nav-links">
+        <li><a href="/index.html" id="nav-home"><i class="fas fa-home" style="font-size: 13px;"></i> Home</a></li>
+        <li><a href="/pages/urbania-rental-chennai.html" id="nav-urbania"><i class="fas fa-crown" style="font-size: 13px;"></i> Urbania Rental</a></li>
+
+        <li class="nav-item-dropdown">
+          <a href="/pages/local-rental-chennai.html" id="nav-cab-rental">
+            <i class="fas fa-taxi" style="font-size: 13px;"></i> Cab Rental <i class="fas fa-chevron-down dropdown-arrow" style="font-size: 10px; margin-left: 2px;"></i>
+          </a>
+          <ul class="dropdown-menu">
+            <li>
+              <a href="/pages/local-rental-chennai.html">
+                <i class="fas fa-car-side" style="color: var(--accent); width: 18px;"></i> Local Rental
+              </a>
+            </li>
+            <li>
+              <a href="/pages/outstation-cab-packages-chennai.html">
+                <i class="fas fa-route" style="color: var(--accent); width: 18px;"></i> Outstation Cabs
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <li class="nav-item-dropdown">
+          <a href="/pages/tour-packages-chennai.html" id="nav-packages">
+            <i class="fas fa-map-marked-alt" style="font-size: 13px;"></i> Tour Packages <i class="fas fa-chevron-down dropdown-arrow" style="font-size: 10px; margin-left: 2px;"></i>
+          </a>
+          <ul class="dropdown-menu">
+            <li>
+              <a href="/pages/chennai-to-tirupati-car-packages.html">
+                <i class="fas fa-om" style="color: var(--accent); width: 18px;"></i> Tirupati Packages
+              </a>
+            </li>
+            <li>
+              <a href="/pages/temple-tour-packages-chennai.html">
+                <i class="fas fa-gopuram" style="color: var(--accent); width: 18px;"></i> Temple Tour Packages
+              </a>
+            </li>
+            <li>
+              <a href="/pages/holiday-tour-packages-chennai.html">
+                <i class="fas fa-umbrella-beach" style="color: var(--accent); width: 18px;"></i> Holiday Tour Packages
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <li><a href="/pages/corporate-car-rental-chennai.html" id="nav-corporate"><i class="fas fa-briefcase" style="font-size: 13px;"></i> Corporate Bookings</a></li>
+        <li><a href="/pages/about-us.html" id="nav-about"><i class="fas fa-info-circle" style="font-size: 13px;"></i> About Us</a></li>
+        <li><a href="/pages/contact-us.html" id="nav-contact"><i class="fas fa-envelope" style="font-size: 13px;"></i> Contact Us</a></li>
+      </ul>
+
+      <!-- Desktop CTA Button Group -->
+      <div class="nav-cta-group">
+        <a href="tel:09444320367" class="btn-nav-call">
+          <i class="fas fa-phone-alt" style="color: var(--accent);"></i> Call Now
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu(true)" aria-label="Open Navigation Menu" aria-controls="side-drawer" aria-expanded="false">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Side Drawer & Backdrop Overlay -->
+  <div class="side-drawer-overlay" id="drawer-overlay" onclick="toggleMobileMenu(false)"></div>
+  <aside class="side-drawer" id="side-drawer" aria-label="Mobile navigation" inert>
+    <div class="drawer-header">
+      <div style="cursor: pointer;" title="Shivaputhra Travels">
+        <a href="/index.html" style="display: block; text-decoration: none;">
+          <img src="/images/brand/logo.png" alt="Shivaputhra Travels" class="drawer-logo-img" width="190" height="66" />
+        </a>
+      </div>
+      <button class="drawer-close-btn" onclick="toggleMobileMenu(false)" aria-label="Close Navigation Drawer">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <ul class="drawer-links">
+      <li><a href="/index.html" id="drawer-home"><i class="fas fa-home" style="color: var(--accent);"></i> Home</a></li>
+      <li><a href="/pages/urbania-rental-chennai.html" id="drawer-urbania"><i class="fas fa-crown" style="color: var(--accent);"></i> Urbania Rental</a></li>
+
+      <li class="drawer-item-dropdown" id="drawer-dropdown-cab">
+        <a href="javascript:void(0)" onclick="toggleMobileSubmenu(event)" id="drawer-cab-rental" role="button" aria-controls="drawer-submenu-cab" aria-expanded="false" aria-label="Toggle Cab Rental Submenu"  style="cursor: pointer;">
+          <i class="fas fa-taxi" style="color: var(--accent);"></i>
+          <span>Cab Rental</span>
+          <i class="fas fa-chevron-down drawer-chevron" style="margin-left: auto; font-size: 11px; transition: transform 0.3s ease;"></i>
+        </a>
+        <ul class="drawer-submenu" id="drawer-submenu-cab">
+          <li>
+            <a href="/pages/local-rental-chennai.html">
+              <i class="fas fa-car-side" style="color: var(--accent); font-size: 12px; width: 16px;"></i> Local Rental
+            </a>
+          </li>
+          <li>
+            <a href="/pages/outstation-cab-packages-chennai.html">
+              <i class="fas fa-route" style="color: var(--accent); font-size: 12px; width: 16px;"></i> Outstation Cabs
+            </a>
+          </li>
+        </ul>
+      </li>
+
+      <li class="drawer-item-dropdown" id="drawer-dropdown-packages">
+        <a href="javascript:void(0)" onclick="toggleMobileSubmenu(event)" id="drawer-packages" role="button" aria-controls="drawer-submenu-packages" aria-expanded="false" aria-label="Toggle Tour Packages Submenu"  style="cursor: pointer;">
+          <i class="fas fa-map-marked-alt" style="color: var(--accent);"></i>
+          <span>Tour Packages</span>
+          <i class="fas fa-chevron-down drawer-chevron" style="margin-left: auto; font-size: 11px; transition: transform 0.3s ease;"></i>
+        </a>
+        <ul class="drawer-submenu" id="drawer-submenu-packages">
+          <li>
+            <a href="/pages/tour-packages-chennai.html">
+              <i class="fas fa-compass" style="color: var(--accent); font-size: 12px; width: 16px;"></i> All Tour Packages
+            </a>
+          </li>
+          <li>
+            <a href="/pages/chennai-to-tirupati-car-packages.html">
+              <i class="fas fa-om" style="color: var(--accent); font-size: 12px; width: 16px;"></i> Tirupati Packages
+            </a>
+          </li>
+          <li>
+            <a href="/pages/temple-tour-packages-chennai.html">
+              <i class="fas fa-gopuram" style="color: var(--accent); font-size: 12px; width: 16px;"></i> Temple Tour Packages
+            </a>
+          </li>
+          <li>
+            <a href="/pages/holiday-tour-packages-chennai.html">
+              <i class="fas fa-umbrella-beach" style="color: var(--accent); font-size: 12px; width: 16px;"></i> Holiday Tour Packages
+            </a>
+          </li>
+        </ul>
+      </li>
+
+      <li><a href="/pages/corporate-car-rental-chennai.html" id="drawer-corporate"><i class="fas fa-briefcase" style="color: var(--accent);"></i> Corporate Bookings</a></li>
+      <li><a href="/pages/about-us.html" id="drawer-about"><i class="fas fa-info-circle" style="color: var(--accent);"></i> About Us</a></li>
+      <li><a href="/pages/contact-us.html" id="drawer-contact"><i class="fas fa-envelope" style="color: var(--accent);"></i> Contact Us</a></li>
+    </ul>
+
+    <div class="drawer-footer">
+      <a href="tel:09444320367" class="drawer-btn drawer-btn-call">
+        <i class="fas fa-phone-alt"></i> Call Now (+91 94443 20367)
+      </a>
+      <button class="drawer-btn drawer-btn-whatsapp" onclick="openDirectWhatsApp('Mobile Drawer Inquiry')">
+        <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+      </button>
+    </div>
+  </aside>
   <main class="error-page-wrapper">
     <div class="error-card">
       <div style="margin-bottom: 24px;">
-        <img src="images/brand/logo_dark.png" alt="Shivaputhra Travels" width="240" height="84" style="max-height: 70px; width: auto; object-fit: contain;" />
+        <img src="/images/brand/logo_dark.png" alt="Shivaputhra Travels" width="240" height="84" style="max-height: 70px; width: auto; object-fit: contain;" />
       </div>
 
       <div class="error-code">404</div>
@@ -131,23 +286,23 @@
       </p>
 
       <div class="quick-links-grid">
-        <a href="index.html" class="quick-link-btn">
+        <a href="/index.html" class="quick-link-btn">
           <i class="fas fa-home"></i>
           <span>Home</span>
         </a>
-        <a href="pages/chennai-to-tirupati-car-packages.html" class="quick-link-btn">
+        <a href="/pages/chennai-to-tirupati-car-packages.html" class="quick-link-btn">
           <i class="fas fa-om"></i>
           <span>Tirupati Packages</span>
         </a>
-        <a href="pages/temple-tour-packages-chennai.html" class="quick-link-btn">
+        <a href="/pages/temple-tour-packages-chennai.html" class="quick-link-btn">
           <i class="fas fa-gopuram"></i>
           <span>Temple Tours</span>
         </a>
-        <a href="pages/local-rental-chennai.html" class="quick-link-btn">
+        <a href="/pages/local-rental-chennai.html" class="quick-link-btn">
           <i class="fas fa-taxi"></i>
           <span>Cab Rental</span>
         </a>
-        <a href="pages/contact-us.html" class="quick-link-btn">
+        <a href="/pages/contact-us.html" class="quick-link-btn">
           <i class="fas fa-phone-alt"></i>
           <span>Contact Us</span>
         </a>
@@ -163,6 +318,7 @@
       </div>
     </div>
   </main>
+  <script src="/js/script.js"></script>
 </body>
 
 </html>
