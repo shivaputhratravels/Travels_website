@@ -17,7 +17,6 @@ const PAGE_ROUTES = {
   'tirupati-packages': 'pages/chennai-to-tirupati-car-packages.html',
   'temple-packages': 'pages/temple-tour-packages-chennai.html',
   'packages': 'pages/tour-packages-chennai.html',
-  'corporate': 'pages/corporate-car-rental-chennai.html',
   'about': 'pages/about-us.html',
   'contact': 'pages/contact-us.html',
   'terms': 'pages/contact-us.html#terms-section',
@@ -160,28 +159,6 @@ function submitHomeEnquiry() {
                   `Please share vehicle availability and the all-inclusive pricing quote.`;
 
   sendToWhatsApp(message);
-}
-
-// 7. Corporate Form Submission
-function submitCorporateEnquiry() {
-  const company = document.getElementById('corp-company')?.value || "Not specified";
-  const person = document.getElementById('corp-name')?.value || "Corporate Representative";
-  const email = document.getElementById('corp-email')?.value || "Not specified";
-  const phone = document.getElementById('corp-phone')?.value || "Not specified";
-  const fleet = document.getElementById('corp-fleet')?.value || "Executive Fleet";
-  const req = document.getElementById('corp-req')?.value || "Fleet Rates & Tariff";
-
-  const msg = `*CORPORATE MOBILITY ENQUIRY - SHIVAPUTHRA TRAVELS*\n` +
-              `━━━━━━━━━━━━━━━━━━━━━━\n` +
-              `🏢 *Company:* ${company}\n` +
-              `👤 *Contact Person:* ${person}\n` +
-              `✉️ *Work Email:* ${email}\n` +
-              `📞 *Phone / WhatsApp:* ${phone}\n` +
-              `🚗 *Fleet Required:* ${fleet}\n` +
-              `📋 *Requirement Scope:* ${req}\n` +
-              `━━━━━━━━━━━━━━━━━━━━━━\n` +
-              `Please share your official corporate rate card and GST monthly account credit terms.`;
-  sendToWhatsApp(msg);
 }
 
 // 7b. Contact Us Form Submission
@@ -1006,41 +983,11 @@ function startHappyClientsAutoSlide() {
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', () => {
     initMandatoryEntryModal();
-    startCorpClientAutoSlide();
     startHappyClientsAutoSlide();
   });
 } else {
   initMandatoryEntryModal();
-  startCorpClientAutoSlide();
   startHappyClientsAutoSlide();
-}
-
-// Auto-slide corporate client cards on mobile screens
-let corpSlideTimer = null;
-let currentCorpSlide = 0;
-
-function startCorpClientAutoSlide() {
-  if (corpSlideTimer) clearInterval(corpSlideTimer);
-  
-  corpSlideTimer = setInterval(() => {
-    const slider = document.getElementById('corp-clients-slider');
-    if (slider && window.innerWidth <= 768) {
-      const cards = slider.querySelectorAll('.corp-client-card');
-      if (cards.length > 0) {
-        currentCorpSlide = (currentCorpSlide + 1) % cards.length;
-        const targetCard = cards[currentCorpSlide];
-        
-        if (currentCorpSlide === 0) {
-          slider.scrollTo({ left: 0, behavior: 'smooth' });
-        } else {
-          slider.scrollTo({
-            left: targetCard.offsetLeft - 16,
-            behavior: 'smooth'
-          });
-        }
-      }
-    }
-  }, 2500);
 }
 
 // FAQ Accordion Toggle Function

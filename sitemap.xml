@@ -102,15 +102,7 @@
     </image:image>
   </url>
 
-  <!-- 8. Corporate Car Rental Chennai -->
-  <url>
-    <loc>https://www.shivaputhratravels.com/pages/corporate-car-rental-chennai.html</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- 9. About Shivaputhra Travels -->
+  <!-- 8. About Shivaputhra Travels -->
   <url>
     <loc>https://www.shivaputhratravels.com/pages/about-us.html</loc>
     <lastmod>2026-11-11</lastmod>
@@ -118,7 +110,7 @@
     <priority>0.7</priority>
   </url>
 
-  <!-- 10. Contact Shivaputhra Travels -->
+  <!-- 9. Contact Shivaputhra Travels -->
   <url>
     <loc>https://www.shivaputhratravels.com/pages/contact-us.html</loc>
     <lastmod>2026-11-11</lastmod>
